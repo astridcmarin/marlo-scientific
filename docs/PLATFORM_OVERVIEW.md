@@ -166,6 +166,7 @@ The order proposed on 20 November ([roadmap "Now"](PRODUCT_AND_SCIENCE_ROADMAP.m
 5. **Models (lower priority):** selinexor and thalidomide label-consistency plans; carfilzomib reading plan for the FDA and PMDA reviews, then a model to test blind against Badros and Quach.
 6. **Organ-level model:** evidence steps first (decision 0005).
 7. **Later:** decision 0008's blood-count bands; going online (Phase 7).
+8. **Added on 8 December:** evidence features after the pilot (search across labels, label change tracking, approval history, exportable evidence) and six Simulation Lab items (posted results as blind data, individual patient data, qualified PK-Sim models, predictions shown against observed data, parameter uncertainty, and a pause on combination therapy, disease progression and the organ-level model until a model passes a blind check). Detail in the [roadmap](PRODUCT_AND_SCIENCE_ROADMAP.md).
 
 Long-term directions (README): integrated physiology across organ systems, disease progression, combination therapy, and the digital human from body to molecular target.
 
@@ -194,3 +195,4 @@ Long-term directions (README): integrated physiology across organ systems, disea
 - **23 November 2026:** hand-built catalogue growth dropped (decision 0007, amendment).
 - **23 November 2026:** decision 0010 (split combination names in trial-to-drug matching; investigational drugs deferred), from a read-only breakdown of cohort 1's unmatched studies.
 - **23 November 2026:** label pilot built from the 50 labels; review sheet and page ready for the owner.
+- **8 December 2026:** the owner added four evidence features and six Simulation Lab items to the plan (section 5).

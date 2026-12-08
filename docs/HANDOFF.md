@@ -50,6 +50,7 @@ In the proposed order (roadmap "Now"); each item's detail is in the document nam
    - Bortezomib stays closed: the first blind check (3.0n, NCT01801436) has both models under-predicting day 11. Kuan 2012 needs its transcription reading settled before any further check.
 6. **Organ-level model** ([decision 0005](decisions/0005-organ-level-model-lumped-first.md)): evidence steps first. Body map item 17 (reporting the Atlas's swapped renal-artery names) is the owner's call.
 7. **Later:** decision 0008's blood-count bands; going online.
+8. **Added by the owner on 8 December:** four evidence features after the pilot and six Simulation Lab items, listed in the roadmap's "Now" section. The PK-Sim evaluation needs a decision record before any code.
 
 ## Smaller items
 

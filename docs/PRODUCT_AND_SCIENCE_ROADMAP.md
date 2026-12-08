@@ -158,6 +158,22 @@ Decided with the owner on 18 November ([REGROUP_2026-11-18.md](REGROUP_2026-11-1
 6. **Organ-level model:** lumped compartments first ([decision 0005](decisions/0005-organ-level-model-lumped-first.md)). Phased-plan steps 2 and 4, the tissue-distribution evidence and evidence classes on the map, are evidence work and come first; the model and its check follow.
 7. **Later:** decision 0008's blood-count bands; Phase 7, once the release scope is concrete.
 
+**Added by the owner on 8 December 2026**
+
+*Evidence features, after the label pilot passes (in this order unless the owner changes it):*
+- **Search across all labels:** full-text search over the label sections (SQLite FTS5, part of the database decision 0009 chose), each result linked to its section and label version.
+- **Label change tracking:** section-by-section comparison between versions of a label (the insert-only tables already keep every version), a "changed since" view, later alerts on watched drugs.
+- **Approval history:** each ingredient page linked to its Drugs@FDA approval history and FDA review documents.
+- **Exportable evidence:** "cite this" and export (PDF, CSV) on every page: source, version and checksum.
+
+*Simulation Lab, to make a few models credible before adding more:*
+1. **Posted results as blind data:** search the myeloma cohorts for trials with posted pharmacokinetic results, registered in the dataset ledger as unread, as NCT01801436 was for bortezomib.
+2. **Individual patient data:** applications to sponsor data-sharing platforms (Vivli, YODA, CSDR) for one or two key trials; start early, approvals take weeks to months.
+3. **Qualified models:** evaluate Open Systems Pharmacology (PK-Sim) models where they cover the platform's drugs, checked under the platform's own locked plans. A new framework: decision record first.
+4. **Predictions against observed data:** every model page plots the model's band over the observed data it was checked against, with sources.
+5. **Parameter uncertainty:** where a publication reports standard errors or a covariance matrix, bands include it.
+6. **Paused until a model passes a blind check:** combination therapy (Phase 5), disease progression and the organ-level model. Lenalidomide is the first candidate.
+
 **Blocked or waiting:**
 - **Lenalidomide kidney model:** every renal-impairment dataset available has been seen.
 - **Bortezomib exposure:** individual concentrations or a mechanism (Phase 2); the first blind check (3.0n) did not change this. Zhang and Mager 2015 and the 2020 supplement are held unread.
