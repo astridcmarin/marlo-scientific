@@ -37,7 +37,7 @@ class FindingsForDrug(unittest.TestCase):
         every = {r['id'] for a in self.view['areas'] for r in a['rows']}
         unclaimed = every - claimed
         self.assertTrue(unclaimed)
-        self.assertTrue(all(i.startswith('eligibility_') for i in unclaimed), unclaimed)
+        self.assertTrue(all(i.startswith(('eligibility_', 'label_pilot_')) for i in unclaimed), unclaimed)
 
     def test_a_prefix_is_not_a_match(self):
         self.assertFalse(cf.subject_drug_matches('lenalidomide_hughes_2019', 'lenalid'))

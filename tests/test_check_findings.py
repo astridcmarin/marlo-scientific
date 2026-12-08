@@ -126,9 +126,21 @@ class Findings(unittest.TestCase):
             else:
                 self.assertEqual(after[k], before[k], k)
 
+    def test_v15_adds_the_label_pilot_only(self):
+        old_raw = cf.FINDINGS_PATH.with_name('check_findings_v14.json').read_bytes()
+        self.assertEqual(hashlib.sha256(old_raw).hexdigest(), cf.FINDINGS_V14_SHA256)
+        old, new = json.loads(old_raw), json.loads(cf.FINDINGS_PATH.read_bytes())
+        self.assertEqual(new['supersedes']['sha256'], cf.FINDINGS_V14_SHA256)
+        self.assertEqual(new['findings'][:-1], old['findings'])
+        added = new['findings'][-1]
+        self.assertEqual((added['id'], added['outcome']), ('label_pilot_spl_text_v1', 'passed'))
+        self.assertEqual(hashlib.sha256((cf.ROOT / added['report']).read_bytes()).hexdigest(), added['report_file_sha256'])
+        rep = json.loads((cf.ROOT / added['report']).read_text())
+        self.assertEqual((rep['result']['result'], rep['result']['counted'], rep['result']['errors']), ('pass', 80, 0))
+
     def test_v14_adds_the_blind_nct01801436_check_only(self):
         old = json.loads(cf.FINDINGS_PATH.with_name('check_findings_v13.json').read_bytes())
-        new = json.loads(cf.FINDINGS_PATH.read_bytes())
+        new = json.loads(cf.FINDINGS_PATH.with_name('check_findings_v14.json').read_bytes())
         self.assertEqual(new['supersedes']['sha256'], cf.FINDINGS_V13_SHA256)
         self.assertEqual(new['findings'][:-1], old['findings'])
         added = new['findings'][-1]
