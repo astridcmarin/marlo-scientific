@@ -35,6 +35,7 @@ After the pilot (8 December) measured about 52 MB of manifest and 4 GB of tables
 - **How code finds it:** the `MARLO_DATA_DIR` setting (`intelligence_store/data_paths.py`). There is no default: with the setting missing or the drive unplugged, code stops rather than writing elsewhere.
 - **What the repository keeps:** the SHA-256 of every manifest and release file used, so any file on the drive can be checked; the method; the plans and results. Small pinned data stays in `intelligence_store/data/` as before.
 - **Backup is required:** the drive holds the only full copy. A Time Machine backup or a second drive.
+- **Backup in place (10 December 2026):** a second drive, `MarloBackup` (64 GB, APFS, unencrypted: the labels are public), holds `marlo/dailymed`, `marlo/manifests` and `marlo/label-db`, copied with `rsync -a`. The owner's `diff -rq` found the release downloads and manifests identical, and the backup manifest's SHA-256 matches the pinned one (de0bbe3f...). Rerun the copy after every ingest or refresh. Private files (annotations, correspondence) never go on this drive.
 - **The repository and its working copy stay on the iMac's internal disk**, with the cohort database; only the label pipeline's large data moves to the drive.
 
 ## Revisit when

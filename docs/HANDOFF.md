@@ -8,7 +8,7 @@ For the next AI session working on this repository, possibly from a different Cl
 |---|---|
 | Code, pinned data, reviews, plans, results | This repository (`astridcmarin/marlo-scientific`, public). `main` holds everything merged through PR #135 (batch 24); batch 25 (housekeeping) is open. |
 | Source PDFs, labels, registry records, supplements, correspondence, the 3D Atlas files | The owner's iMac: `~/Documents/ai-projects/ai-platforms/marlo-scientific/supplemental-information/` (git-ignored, never committed). `ARTICLES_INDEX.md` there lists every file, with original names in square brackets. |
-| Label pipeline data: DailyMed release files, manifests, label databases (decision 0009, amended 10 December) | The owner's external SSD, volume `MarloData`, folder `marlo/` (encrypted APFS; must be backed up). Code finds it through `MARLO_DATA_DIR`; in the iMac workspace it is mounted at `$HOME/mnt/MarloData`. |
+| Label pipeline data: DailyMed release files, manifests, label databases (decision 0009, amended 10 December) | The owner's external SSD, volume `MarloData`, folder `marlo/` (encrypted APFS), backed up to the `MarloBackup` drive (copy and check commands in LABEL_INGEST_PLAN.md; first verified 10 December). Code finds it through `MARLO_DATA_DIR`; in the iMac workspace it is mounted at `$HOME/mnt/MarloData`. |
 | AI collaboration files (briefs, outputs from the second account) | `supplemental-information/agent-collaborations/` on the iMac |
 | The owner's working annotation files | `instance/` in the iMac repository (git-ignored) |
 | Batch backups | Push the batch branch when its first commit exists; `supplemental-information/bundles/` holds older `git bundle` backups. |

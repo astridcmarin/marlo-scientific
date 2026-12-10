@@ -170,7 +170,7 @@ The order proposed on 20 November ([roadmap "Now"](PRODUCT_AND_SCIENCE_ROADMAP.m
 
 Long-term directions (README): integrated physiology across organ systems, disease progression, combination therapy, and the digital human from body to molecular target.
 
-**Waiting on the owner:** a backup of the MarloData drive; deleting the temporary files noted on 18–20 November; an independent reviewer.
+**Waiting on the owner:** deleting the temporary files noted on 18–20 November; an independent reviewer.
 
 ---
 
@@ -200,3 +200,4 @@ Long-term directions (README): integrated physiology across organ systems, disea
 - **10 December 2026:** decision 0009 amended: label data on the owner's MarloData SSD; `data_paths.py` added.
 - **10 December 2026:** full-ingest plan and tooling (`label_release.py`, `scripts/label_ingest_full.py`).
 - **10 December 2026:** full prescription release ingested (55,195 labels); build report pinned.
+- **10 December 2026:** MarloData backed up to the MarloBackup drive and verified identical.

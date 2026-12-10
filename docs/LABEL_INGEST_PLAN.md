@@ -24,6 +24,17 @@ This is a build, not a new check: the reader is unchanged and its accuracy was m
    Expected time: about half an hour (the pilot built 50 labels in half a second). Outputs on the drive: the manifest, the database, a sample-rebuild database and a build report. Nothing is written to the repository and nothing is overwritten.
 3. **Record (AI session).** The build report, the manifest's checksum and the parts' checksums are pinned in the repository (`intelligence_store/data/`); the manifest and database stay on the drive.
 
+## Backup
+
+After each ingest or refresh, copy the drive's label data to the backup drive and compare (owner's Terminal):
+
+```
+rsync -a --progress /Volumes/MarloData/marlo/dailymed /Volumes/MarloData/marlo/manifests /Volumes/MarloData/marlo/label-db /Volumes/MarloBackup/marlo/
+diff -rq /Volumes/MarloData/marlo/dailymed /Volumes/MarloBackup/marlo/dailymed && diff -rq /Volumes/MarloData/marlo/manifests /Volumes/MarloBackup/marlo/manifests && echo "BACKUP IDENTICAL"
+```
+
+First done on 10 December 2026: identical, and the backup manifest's checksum matches the pinned one. The release downloads matter most: DailyMed replaces the full release monthly, so they cannot be downloaded again.
+
 ## Gates
 
 - **Stop** if any part cannot be opened, if more than 1% of label zips cannot be read, or if the sample rebuild differs. The command exits with the reason; nothing is recorded until it is investigated.
@@ -39,6 +50,6 @@ This is a build, not a new check: the reader is unchanged and its accuracy was m
 
 ## Risks
 
-- **The drive is the only full copy** until it is backed up (decision 0009, amended).
+- **One backup:** the MarloBackup drive (verified 10 December); refresh it after every ingest (see Backup above).
 - **Release structure.** The pilot used per-label zips; the release parts are expected to hold the same zips inside each part. The `check` step confirms this before the long passes, and the code refuses anything else.
 - **Scale.** About 55,000 labels have not been read by this reader; structures absent from the pilot may appear. Unreadable labels are counted and, above 1%, stop the build.
