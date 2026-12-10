@@ -170,7 +170,7 @@ The order proposed on 20 November ([roadmap "Now"](PRODUCT_AND_SCIENCE_ROADMAP.m
 
 Long-term directions (README): integrated physiology across organ systems, disease progression, combination therapy, and the digital human from body to molecular target.
 
-**Waiting on the owner:** downloading the DailyMed prescription release and running the ingest; a backup of the MarloData drive; deleting the temporary files noted on 18–20 November; an independent reviewer.
+**Waiting on the owner:** running the ingest (the release is downloaded: 55,214 label zips); a backup of the MarloData drive; deleting the temporary files noted on 18–20 November; an independent reviewer.
 
 ---
 

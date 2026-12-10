@@ -1,8 +1,12 @@
 """Full DailyMed prescription release: manifest and label tables from the release's part files (decision 0009).
 
 DailyMed publishes the human prescription release as several part files. Each part is a zip that holds one zip
-per label, the same per-label zip the pilot used. This module reads the parts in a fixed order (parts by name,
+per label, the same per-label zip the pilot used. A browser may unzip a part on download into a folder of those
+per-label zips; a folder is read the same way. This module reads the parts in a fixed order (parts by name,
 members by name), so the same files always give the same manifest and the same tables.
+
+A zipped part is identified by the SHA-256 of its file. A folder part is identified by the SHA-256 of its listing:
+one line "member<TAB>sha256 of the member" per label zip, in member order (method folder-listing-v1).
 
 Two passes, as decision 0009 requires:
 1. release_manifest reads every label once and writes the manifest: each part's checksum, and per label its
@@ -24,10 +28,52 @@ from .spl_labels import RX_DOCUMENT_CODE, SplError, read_label, xml_from_zip
 RELEASE_MANIFEST_SCHEMA = 'dailymed-release-manifest-v1'
 
 
+FOLDER_DIGEST_METHOD = 'folder-listing-v1'
+
+
 def label_members(part_path):
-    """Names of the per-label zips inside a release part, in name order."""
+    """Names of the per-label zips inside a release part (a zip, or a folder it was unzipped into), in name order."""
+    part_path = Path(part_path)
+    if part_path.is_dir():
+        return sorted(p.name for p in part_path.iterdir() if p.is_file() and p.name.lower().endswith('.zip'))
     with zipfile.ZipFile(part_path) as z:
         return sorted(n for n in z.namelist() if n.lower().endswith('.zip') and not n.endswith('/'))
+
+
+class _Part:
+    """Read access to one part, zipped or unzipped."""
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self.is_dir = self.path.is_dir()
+        self._zip = None if self.is_dir else zipfile.ZipFile(self.path)
+
+    def read(self, member):
+        return (self.path / member).read_bytes() if self.is_dir else self._zip.read(member)
+
+    def close(self):
+        if self._zip:
+            self._zip.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+
+def _listing_digest(lines):
+    return hashlib.sha256(''.join(f'{m}\t{h}\n' for m, h in lines).encode('utf-8')).hexdigest()
+
+
+def _part_size(path):
+    path = Path(path)
+    return sum(p.stat().st_size for p in path.iterdir() if p.is_file()) if path.is_dir() else path.stat().st_size
+
+
+def list_parts(folder):
+    """The release parts in a folder: zip files and subfolders, by name."""
+    return sorted(p for p in Path(folder).iterdir() if (p.is_dir() or p.suffix.lower() == '.zip') and not p.name.startswith('.'))
 
 
 def check_release(part_paths, sample=50):
@@ -35,7 +81,7 @@ def check_release(part_paths, sample=50):
     its first few labels read as human prescription labels. Reads at most `sample` labels per part."""
     report = []
     for p in sorted(Path(x) for x in part_paths):
-        entry = {'part': p.name, 'bytes': p.stat().st_size}
+        entry = {'part': p.name, 'kind': 'folder' if p.is_dir() else 'zip', 'bytes': _part_size(p)}
         try:
             names = label_members(p)
         except zipfile.BadZipFile as exc:
@@ -43,8 +89,10 @@ def check_release(part_paths, sample=50):
             report.append(entry)
             continue
         entry['label_zips'] = len(names)
+        if not names:
+            entry['error'] = 'no label zips'
         types = {}
-        with zipfile.ZipFile(p) as z:
+        with _Part(p) as z:
             for n in names[:sample]:
                 try:
                     _, xml = xml_from_zip(z.read(n))
@@ -60,13 +108,13 @@ def check_release(part_paths, sample=50):
 def release_manifest(part_paths, created_on, purpose, release_note, progress=None):
     parts, labels, refused, seen = [], [], [], set()
     for p in sorted(Path(x) for x in part_paths):
-        psha = sha256_file(p)
         names = label_members(p)
-        parts.append({'part_name': p.name, 'part_sha256': psha, 'bytes': p.stat().st_size, 'label_zips': len(names)})
-        with zipfile.ZipFile(p) as z:
+        listing = []
+        with _Part(p) as z:
             for i, n in enumerate(names):
                 raw = z.read(n)
                 zsha = hashlib.sha256(raw).hexdigest()
+                listing.append((n, zsha))
                 base = {'part_name': p.name, 'member': n, 'zip_sha256': zsha}
                 try:
                     member, xml = xml_from_zip(raw)
@@ -89,6 +137,12 @@ def release_manifest(part_paths, created_on, purpose, release_note, progress=Non
                                'xml_member': member, 'xml_sha256': lab['xml_sha256'], 'method_version': lab['method_version']})
                 if progress and (i + 1) % 1000 == 0:
                     progress(f'{p.name}: {i + 1} of {len(names)}')
+        if p.is_dir():
+            parts.append({'part_name': p.name, 'kind': 'folder', 'part_sha256': _listing_digest(listing),
+                          'digest_method': FOLDER_DIGEST_METHOD, 'bytes': _part_size(p), 'label_zips': len(names)})
+        else:
+            parts.append({'part_name': p.name, 'kind': 'zip', 'part_sha256': sha256_file(p), 'bytes': _part_size(p),
+                          'label_zips': len(names)})
     return {'schema_version': RELEASE_MANIFEST_SCHEMA, 'label_schema': MANIFEST_SCHEMA, 'created_on': created_on,
             'purpose': purpose, 'source': 'DailyMed full release, human prescription labels', 'release_note': release_note,
             'parts': parts, 'labels': sorted(labels, key=lambda l: (l['set_id'], l['version'])), 'refused': refused}
@@ -112,9 +166,15 @@ def build_from_release(db_path, manifest_raw, part_dir, only=None, progress=None
     done = 0
     for part_name in sorted(by_part):
         path = Path(part_dir) / part_name
-        if sha256_file(path) != shas[part_name]:
+        if path.is_dir():
+            names = label_members(path)
+            with _Part(path) as z:
+                listing = [(n, hashlib.sha256(z.read(n)).hexdigest()) for n in names]
+            if _listing_digest(listing) != shas[part_name]:
+                raise ValueError(f'{part_name} does not match the manifest (its label zips differ).')
+        elif sha256_file(path) != shas[part_name]:
             raise ValueError(f'{part_name} does not match the manifest.')
-        with zipfile.ZipFile(path) as z, con:
+        with _Part(path) as z, con:
             for e in sorted(by_part[part_name], key=lambda x: x['member']):
                 raw = z.read(e['member'])
                 if hashlib.sha256(raw).hexdigest() != e['zip_sha256']:

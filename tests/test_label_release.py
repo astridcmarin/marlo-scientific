@@ -65,6 +65,29 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(sqlite3.DatabaseError):
             full.execute('DELETE FROM label_section')
 
+    def test_unzipped_folder_parts_give_the_same_labels(self):
+        zipped = lr.release_manifest(self.parts, '2026-12-10', 'test', 'synthetic')
+        for p in self.parts:
+            folder = self.d / 'unzipped' / (p.stem + ' [Last Modified 12:9:2026]')
+            folder.mkdir(parents=True)
+            with zipfile.ZipFile(p) as z:
+                for n in z.namelist():
+                    if n.endswith('.zip'):
+                        (folder / Path(n).name).write_bytes(z.read(n))
+        found = lr.list_parts(self.d / 'unzipped')
+        self.assertEqual(len(found), 2)
+        man = lr.release_manifest(found, '2026-12-10', 'test', 'synthetic')
+        strip = lambda m: sorted((l['set_id'], l['version'], l['zip_sha256'], l['xml_sha256']) for l in m['labels'])
+        self.assertEqual(strip(man), strip(zipped))
+        self.assertTrue(all(p['kind'] == 'folder' and p['digest_method'] == 'folder-listing-v1' for p in man['parts']))
+        raw = json.dumps(man).encode()
+        con = lr.build_from_release(self.d / 'f.sqlite', raw, self.d / 'unzipped')
+        self.assertEqual(con.execute('SELECT COUNT(*) FROM label_document').fetchone()[0], 11)
+        extra = found[0] / 'added_later.zip'
+        extra.write_bytes(make_zip(make_spl(set_id=sid(77))))
+        with self.assertRaises(ValueError):
+            lr.build_from_release(self.d / 'g.sqlite', raw, self.d / 'unzipped')
+
     def test_changed_part_is_refused(self):
         raw = json.dumps(lr.release_manifest(self.parts, '2026-12-10', 'test', 'synthetic')).encode()
         write_part(self.d / 'dm_spl_release_human_rx_part1.zip', [(f'2026_{sid(1)}.zip', make_zip(make_spl(set_id=sid(1))))])

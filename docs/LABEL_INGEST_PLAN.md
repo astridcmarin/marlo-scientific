@@ -8,7 +8,7 @@ This is a build, not a new check: the reader is unchanged and its accuracy was m
 
 ## Steps
 
-1. **Download (owner).** From DailyMed's "All drug labels" page, the full release's human prescription parts (six on 20 November; about 54,900 label files and 16.7 GB zipped), into `MarloData/marlo/dailymed/full-rx/`. Nothing else in that folder.
+1. **Download (owner, done 10 December).** From DailyMed's "All drug labels" page, the full release's human prescription parts, into `MarloData/marlo/dailymed/full-rx/`. The browser unzipped each part into a folder of per-label zips; the tooling reads a folder as a part, identified by the SHA-256 of its listing (each member's name and checksum, method `folder-listing-v1`). The six folders, last modified 9 December 2026, hold 55,214 label zips (17.1 GB). A `check` run on 10 December opened all six and read the first 50 of each: 299 human prescription labels and one of another document type (53404-0), which the manifest will refuse with its reason.
 2. **Check, manifest, build (owner's Terminal, one command).** From the repository on the iMac:
 
    ```

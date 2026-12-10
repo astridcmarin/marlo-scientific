@@ -1,6 +1,6 @@
 """Ingest the full DailyMed human prescription release into the label tables (docs/LABEL_INGEST_PLAN.md).
 
-Reads the release part files from $MARLO_DATA_DIR/dailymed/full-rx/, writes the manifest to manifests/ and the
+Reads the release parts (zip files, or the folders a browser unzipped them into) from $MARLO_DATA_DIR/dailymed/full-rx/, writes the manifest to manifests/ and the
 database to label-db/, never into the repository. Run from the repository root:
 
     export MARLO_DATA_DIR=/Volumes/MarloData/marlo
@@ -31,9 +31,9 @@ def log(msg):
 
 
 def parts():
-    ps = sorted(data_paths.subfolder('full_rx').glob('*.zip'))
+    ps = lr.list_parts(data_paths.subfolder('full_rx'))
     if not ps:
-        sys.exit('No release parts (*.zip) in dailymed/full-rx/.')
+        sys.exit('No release parts (zip files or unzipped folders) in dailymed/full-rx/.')
     return ps
 
 
