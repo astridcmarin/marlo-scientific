@@ -95,5 +95,19 @@ class ReleaseTests(unittest.TestCase):
             lr.build_from_release(self.d / 'x.sqlite', raw, self.d)
 
 
+class CurrentReleaseTests(unittest.TestCase):
+    def test_pinned_build_report(self):
+        r = lr.load_build_report()
+        self.assertEqual(r['summary']['labels'], 55195)
+        self.assertEqual(r['summary']['label_zips'], r['summary']['labels'] + r['summary']['refused'])
+        self.assertTrue(r['sample_rebuild']['identical'])
+        self.assertEqual(len(r['parts']), 6)
+        self.assertTrue(r['database']['file'].startswith('labels_' + lr.CURRENT_MANIFEST_SHA256[:12]))
+
+    def test_drive_manifest_is_declared_outside_the_repository(self):
+        from intelligence_store import evidence_index
+        self.assertIn(lr.load_build_report()['manifest']['file'], evidence_index.DATA_DRIVE_FILES)
+
+
 if __name__ == '__main__':
     unittest.main()

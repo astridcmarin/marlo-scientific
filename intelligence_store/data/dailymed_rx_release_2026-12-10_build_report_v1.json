@@ -1,0 +1,85 @@
+{
+  "schema_version": "label-ingest-build-report-v1",
+  "built_on": "2026-12-10",
+  "manifest": {
+    "file": "dailymed_rx_release_2026-12-10_v1.json",
+    "sha256": "de0bbe3fb8a91c0b1e3129a161296bf6501d942de3d06c2d188a574988adbe30",
+    "bytes": 50378171
+  },
+  "parts": [
+    {
+      "part_name": "prescription-1 [Last Modified 12:9:2026]",
+      "kind": "folder",
+      "part_sha256": "f39b786ebfdd5a0e13f1db7968af258039f01d449e65cb2761f71e28a08ddf98",
+      "digest_method": "folder-listing-v1",
+      "bytes": 2005082716,
+      "label_zips": 4827
+    },
+    {
+      "part_name": "prescription-2 [Last Modified 12:9:2026]",
+      "kind": "folder",
+      "part_sha256": "b58785391e29752415001537be47afec79a0f95dcaf9133e41631ea17a5ff88f",
+      "digest_method": "folder-listing-v1",
+      "bytes": 3218333413,
+      "label_zips": 8819
+    },
+    {
+      "part_name": "prescription-3 [Last Modified 12:9:2026]",
+      "kind": "folder",
+      "part_sha256": "d3874b1e544d0904f32b5d7a6144b1f3b2019653a6e5a0465d5eb23f817fbe30",
+      "digest_method": "folder-listing-v1",
+      "bytes": 3218545350,
+      "label_zips": 8911
+    },
+    {
+      "part_name": "prescription-4 [Last Modified 12:9:2026]",
+      "kind": "folder",
+      "part_sha256": "30e7412cfe44e36afbc8b0bebb61739571bd10da89b995a52b812851bd2c1bf9",
+      "digest_method": "folder-listing-v1",
+      "bytes": 3218291143,
+      "label_zips": 9672
+    },
+    {
+      "part_name": "prescription-5 [Last Modified 12:9:2026]",
+      "kind": "folder",
+      "part_sha256": "6d91962e67e302081923392a705138e7d403defc46ff690ee4322d95b36bc934",
+      "digest_method": "folder-listing-v1",
+      "bytes": 3218710141,
+      "label_zips": 14961
+    },
+    {
+      "part_name": "prescription-6 [Last Modified 12:9:2026]",
+      "kind": "folder",
+      "part_sha256": "a72eb04fe9e72e31cdd4f16eaeeac3a0b30470a282ed2dd6b38df88adda0abbe",
+      "digest_method": "folder-listing-v1",
+      "bytes": 3218742146,
+      "label_zips": 8024
+    }
+  ],
+  "release_note": "DailyMed full release, human prescription, last modified 9 December 2026",
+  "database": {
+    "file": "labels_de0bbe3fb8a9.sqlite",
+    "bytes": 3926061056
+  },
+  "summary": {
+    "parts": 6,
+    "label_zips": 55214,
+    "labels": 55195,
+    "refused": 19,
+    "refused_by_reason": {
+      "document type 53404-0": 1,
+      "document type 45129-4": 18
+    },
+    "sections": 2452150,
+    "sections_without_text": 365227,
+    "labels_without_any_text": 0,
+    "brand": 6888,
+    "generic": 44637,
+    "other": 3670,
+    "ingredients": 2947
+  },
+  "sample_rebuild": {
+    "labels": 541,
+    "identical": true
+  }
+}

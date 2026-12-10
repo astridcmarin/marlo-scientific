@@ -27,6 +27,27 @@ from .spl_labels import RX_DOCUMENT_CODE, SplError, read_label, xml_from_zip
 
 RELEASE_MANIFEST_SCHEMA = 'dailymed-release-manifest-v1'
 
+# The ingested release (10 December 2026). The build report is pinned here; the manifest and the database are on the
+# owner's MarloData drive (decision 0009, amended) and are identified by the checksums the report records.
+CURRENT_BUILD_REPORT = Path(__file__).parent / 'data' / 'dailymed_rx_release_2026-12-10_build_report_v1.json'
+CURRENT_BUILD_REPORT_SHA256 = 'faf32fa6796872d0808da7516b4c06a7e4eccc59893dd396e8db244763f0af8b'
+CURRENT_MANIFEST_SHA256 = 'de0bbe3fb8a91c0b1e3129a161296bf6501d942de3d06c2d188a574988adbe30'
+
+
+def load_build_report(path=CURRENT_BUILD_REPORT, expected=CURRENT_BUILD_REPORT_SHA256):
+    raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError('The label release build report is missing or changed.')
+    report = json.loads(raw)
+    if report['manifest']['sha256'] != CURRENT_MANIFEST_SHA256:
+        raise ValueError('The build report names a different manifest.')
+    return report
+
+
+def check_manifest_file(path):
+    """True if a manifest file on the drive is the one the pinned build report names."""
+    return sha256_file(path) == CURRENT_MANIFEST_SHA256
+
 
 FOLDER_DIGEST_METHOD = 'folder-listing-v1'
 

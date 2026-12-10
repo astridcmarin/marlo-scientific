@@ -1,6 +1,6 @@
 # Full label ingest: plan
 
-**Status (10 December 2026):** written; tooling built and tested on made-up release files. Waiting on the owner's download of the release.
+**Status (10 December 2026): done.** The owner ran the ingest on 10 December: 55,195 labels from 55,214 label zips (19 refused as other document types: 18 of type 45129-4, 1 of 53404-0), 2,452,150 sections, 2,947 distinct active ingredients; 6,888 brand, 44,637 generic, 3,670 other; a 1% sample of 541 labels rebuilt identically. The manifest (50.4 MB, sha256 de0bbe3f...) and the database (3.9 GB) are on the MarloData drive; the build report is pinned in the repository (`data/dailymed_rx_release_2026-12-10_build_report_v1.json`).
 
 The first release shows every US prescription label verbatim, one page per active ingredient, with its review state ([decision 0007](decisions/0007-first-release-covers-every-us-labelled-drug.md)). The label pilot passed on 8 December: the reader (method `spl-text-v1`) reproduced 80 of 80 sampled sections ([report](verification/label_pilot_review_v1.json)). This plan takes the same reader to the whole DailyMed human prescription release, with the data on the owner's MarloData drive ([decision 0009](decisions/0009-label-content-in-database-with-pinned-manifest.md), amended 10 December).
 
