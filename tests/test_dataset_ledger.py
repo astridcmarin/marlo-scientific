@@ -255,9 +255,20 @@ class Gate(unittest.TestCase):
             self.assertFalse(dl.is_seen(k), k)
             self.assertEqual(len(d['source_files']), 1, k)
 
+    def test_v23_records_the_label_pilot_only(self):
+        v22 = dl.load_ledger(dl.LEDGER_PATH.with_name('dataset_ledger_v22.json'), dl.LEDGER_V22_SHA256)
+        v23 = dl.load_ledger()
+        self.assertEqual(v23['supersedes']['sha256'], dl.LEDGER_V22_SHA256)
+        self.assertEqual(v23['uses'][:-2], v22['uses'])
+        self.assertEqual({(u['model'], u['dataset'], u['role']) for u in v23['uses'][-2:]},
+                         {('spl_label_reader_v1', 'ninlaro_label', 'tuned_on'),
+                          ('spl_label_reader_v1', 'dailymed_label_pilot_50', 'checked_not_blind')})
+        self.assertEqual(set(v23['datasets']) - set(v22['datasets']), {'dailymed_label_pilot_50'})
+        self.assertTrue(all(v23['datasets'][k] == v22['datasets'][k] for k in v22['datasets']))
+
     def test_v22_records_the_blind_nct01801436_check_only(self):
         v21 = dl.load_ledger(dl.LEDGER_PATH.with_name('dataset_ledger_v21.json'), dl.LEDGER_V21_SHA256)
-        v22 = dl.load_ledger()
+        v22 = dl.load_ledger(dl.LEDGER_PATH.with_name('dataset_ledger_v22.json'), dl.LEDGER_V22_SHA256)
         self.assertEqual(v22['supersedes']['sha256'], dl.LEDGER_V21_SHA256)
         self.assertEqual(v22['uses'][:-2], v21['uses'])
         self.assertEqual({(u['model'], u['role']) for u in v22['uses'][-2:]},

@@ -150,13 +150,29 @@ Decided with the owner on 18 November ([REGROUP_2026-11-18.md](REGROUP_2026-11-1
 **Done 19–20 November:** review rounds 3 and 4 closed; eligibility round two met its bar; carfilzomib's label curve not eligible (Badros 2013 and Quach 2017 stay unread until a published carfilzomib model is chosen to test against them, the owner's choice); evidence-first items 1–7; decisions 0007 and 0008; bortezomib's first blind check (3.0n, both models under-predict day 11).
 
 **Queue, in the order proposed on 20 November:**
-1. **The release pipeline:** the owner answered decision 0007's choices on 20 November; storage is decision 0009 (accepted); then a pilot of about 50 labels on the owner's computer, with sampled review.
+1. **The release pipeline:** decision 0007's choices answered (20 November); storage is decision 0009 (accepted); **the pilot of 50 labels passed on 8 December** (80 of 80 sections; finding `label_pilot_spl_text_v1`). The full set's data will live on the owner's MarloData SSD (decision 0009, amended 10 December). Next: the plan for the full prescription ingest, then the drug pages.
 2. **Eligibility:** an adjudicated two-reader reference under its own plan (round two's 22 disagreements), then an extractor revision tested only on trials posted after the cohort freeze, never on the 200.
-3. ~~Catalogue growth~~ (evidence-first item 8): dropped on 23 November; these drugs come in through the label pipeline (decision 0007, amendment).
+3. ~~Catalogue growth~~ (evidence-first item 8): dropped on 23 November; these drugs come in through the label pipeline (decision 0007, amendment). The trial-to-drug gap it named closes through the pipeline and through splitting combination names under a locked plan ([decision 0010](decisions/0010-trial-drug-matching-splits-combination-names.md)); investigational drugs wait until the first release is done.
 4. **An independent reviewer** for the lenalidomide model and its credibility record.
 5. **Models, lower priority:** selinexor and thalidomide label-consistency plans; a reading plan for the FDA and PMDA carfilzomib reviews (population-model sections only), then a carfilzomib model to test blind against Badros and Quach.
 6. **Organ-level model:** lumped compartments first ([decision 0005](decisions/0005-organ-level-model-lumped-first.md)). Phased-plan steps 2 and 4, the tissue-distribution evidence and evidence classes on the map, are evidence work and come first; the model and its check follow.
 7. **Later:** decision 0008's blood-count bands; Phase 7, once the release scope is concrete.
+
+**Added by the owner on 8 December 2026**
+
+*Evidence features, after the label pilot passes (in this order unless the owner changes it):*
+- **Search across all labels:** full-text search over the label sections (SQLite FTS5, part of the database decision 0009 chose), each result linked to its section and label version.
+- **Label change tracking:** section-by-section comparison between versions of a label (the insert-only tables already keep every version), a "changed since" view, later alerts on watched drugs.
+- **Approval history:** each ingredient page linked to its Drugs@FDA approval history and FDA review documents.
+- **Exportable evidence:** "cite this" and export (PDF, CSV) on every page: source, version and checksum.
+
+*Simulation Lab, to make a few models credible before adding more:*
+1. **Posted results as blind data:** search the myeloma cohorts for trials with posted pharmacokinetic results, registered in the dataset ledger as unread, as NCT01801436 was for bortezomib.
+2. **Individual patient data:** applications to sponsor data-sharing platforms (Vivli, YODA, CSDR) for one or two key trials; start early, approvals take weeks to months.
+3. **Qualified models:** evaluate Open Systems Pharmacology (PK-Sim) models where they cover the platform's drugs, checked under the platform's own locked plans. A new framework: decision record first.
+4. **Predictions against observed data:** every model page plots the model's band over the observed data it was checked against, with sources.
+5. **Parameter uncertainty:** where a publication reports standard errors or a covariance matrix, bands include it.
+6. **Paused until a model passes a blind check:** combination therapy (Phase 5), disease progression and the organ-level model. Lenalidomide is the first candidate.
 
 **Blocked or waiting:**
 - **Lenalidomide kidney model:** every renal-impairment dataset available has been seen.

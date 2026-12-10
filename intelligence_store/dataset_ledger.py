@@ -10,8 +10,10 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LEDGER_PATH = Path(__file__).parent / 'data' / 'dataset_ledger_v22.json'
-LEDGER_SHA256 = 'a9616b510e51c4af85142ba962b5a9839bf93f924a751c942498fc24192bc5d2'
+LEDGER_PATH = Path(__file__).parent / 'data' / 'dataset_ledger_v23.json'
+LEDGER_SHA256 = 'a3844f720ca9cd4bd5fdd14338854a4f16934483d218144d402ce5534dd97151'
+# Superseded, kept unchanged: dataset_ledger_v22.json (v23 records the label ingestion pilot)
+LEDGER_V22_SHA256 = 'a9616b510e51c4af85142ba962b5a9839bf93f924a751c942498fc24192bc5d2'
 # Superseded, kept unchanged: dataset_ledger_v21.json (v22 records the blind NCT01801436 check, 3.0n)
 LEDGER_V21_SHA256 = 'bd80f34a252a51b84369c33a37125750bdfc9862b04ea515bab07887107be35f'
 # Superseded, kept unchanged: dataset_ledger_v20.json (v21 registers NCT01801436's posted results, unread part separate)

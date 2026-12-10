@@ -36,15 +36,15 @@ It is for pharmaceutical and regulatory scientists, clinical researchers, pharma
 
 | | |
 |---|---|
-| Files tracked | 1,113 (after the clean-up of 23 November) |
+| Files tracked | 1,125 (10 December) |
 | Commits on `main` | 491 (5 October to 20 November 2026) |
-| Python modules in `intelligence_store/` | 174 |
-| Pinned data files (`intelligence_store/data/`) | 258 JSON, plus one compressed file and one note |
+| Python modules in `intelligence_store/` | 175 |
+| Pinned data files (`intelligence_store/data/`) | 264 JSON, plus one compressed file and one note |
 | Page modules (`landscape_ui/`, `app/`) and templates | 54 page modules, 112 workspace templates; at least 112 route definitions |
 | Tests | 197 files, 1,641 test functions (about 300 need the database and run in CI) |
 | Database migrations | 9 |
-| Documentation | 167 files, including 9 decision records and 9 AI review records |
-| Locked model checks | 37 (3 passed, 2 consistent, 11 mixed, 7 disagree, 9 failed, 3 inconclusive, 2 not adopted) |
+| Documentation | 170 files, including 10 decision records and 9 AI review records |
+| Locked checks | 38: 37 model and extraction checks (3 passed, 2 consistent, 11 mixed, 7 disagree, 9 failed, 3 inconclusive, 2 not adopted) and the label pilot (passed, 8 December) |
 | Drugs with a drug page and catalogue entry | 10 |
 | Validation flags set to true | none |
 
@@ -56,14 +56,14 @@ It is for pharmaceutical and regulatory scientists, clinical researchers, pharma
 |---|---|---|
 | `app/` | The Flask entry point (`app.py`), the landing page and the public model pages (`/models/...`: findings, credibility records, scopes, extraction review, eligibility, evidence index) | 23 |
 | `landscape_ui/` | The research workspace under `/landscape/`: page modules, templates, CSS and JavaScript for trials, drugs, Patient Lab, Simulation Lab, benchmarking and the body map | 207 |
-| `intelligence_store/` | All scientific and knowledge code (models, checks, extractors, evidence logic) and `data/`, the SHA-256-pinned reference data, plans, reports and review records | 450 |
+| `intelligence_store/` | All scientific and knowledge code (models, checks, extractors, evidence logic) and `data/`, the SHA-256-pinned reference data, plans, reports and review records | 456 |
 | `intelligence_migrations/` | Alembic migrations for the database tables (trial evidence, cohorts, workspaces, watchlists, patient states, educational PK runs) | 13 |
-| `scripts/` | Command-line builders and checks (data index, extraction builders, review pages, smoke tests) | 48 |
+| `scripts/` | Command-line builders and checks (data index, extraction builders, review pages, smoke tests) | 49 |
 | `tests/` | `unittest` tests, run in CI on every pull request | 197 |
 | `examples/` | A synthetic numerical case plan | 1 |
-| `docs/` | Roadmap, handoff, checkpoints, design plans, decision records, verification reports, AI reviews, history | 167 |
+| `docs/` | Roadmap, handoff, checkpoints, design plans, decision records, verification reports, AI reviews, history | 170 |
 
-Outside the repository, on the owner's iMac (git-ignored, never committed): source PDFs, labels, registry records, correspondence and the 3D Atlas files in `supplemental-information/`, and the owner's annotation files in `instance/`.
+Outside the repository, on the owner's iMac (git-ignored, never committed): source PDFs, labels, registry records, correspondence and the 3D Atlas files in `supplemental-information/`, and the owner's annotation files in `instance/`. The label pipeline's large data (DailyMed release files, manifests, label databases) is on the owner's external SSD, volume `MarloData`, found through the `MARLO_DATA_DIR` setting (decision 0009, amended 10 December); the repository pins each file's checksum.
 
 ---
 
@@ -84,7 +84,7 @@ Each area: what it does, where it is, its state, and whose work it started as. "
 ### 3.3 Evidence and review machinery — *built since 13 October*
 - **What:** every locked check in one list with failures shown (`/models/findings`); the dataset ledger of what each model was built from, tuned on or checked against, and whether a check was blind; evidence states for pinned values (owner-reviewed, agreed by two extractions, extracted); owner review rounds of AI extractions; model scorecards, capability levels, enforceable model scopes; ICH M15-structured credibility records and analysis reports; an evidence index; source notes.
 - **Where:** `check_findings.py`, `dataset_ledger.py`, `evidence_states.py`, `extraction_review.py`, `double_extraction.py`, `model_scorecards.py`, `capability_levels.py`, `model_scope.py`, `scope_registry.py`, `credibility_records.py`, `model_analysis_report.py`, `evidence_index.py`, `source_notes.py`.
-- **State:** 37 locked checks; ledger v22 (40 datasets, 13 still unseen); review rounds 1–4 closed. No independent human reviewer yet.
+- **State:** 38 locked checks (findings v15); ledger v23 (41 datasets, 13 still unseen); review rounds 1–4 closed. No independent human reviewer yet.
 
 ### 3.4 Patient Lab (synthetic patients) — *owner (Oct 5–12), extended since*
 - **What (owner):** versioned synthetic patient states with append-only revisions; saved scenarios and comparisons; treatment requests; educational PK runs that are immutable and audited, with sensitivity, metrics, comparisons and HTML/PDF views; model inputs, coverage and binding reviews; a validation-gap register and draft intended use.
@@ -114,7 +114,7 @@ Each area: what it does, where it is, its state, and whose work it started as. "
 ### 3.8 First-release label pipeline — *in progress (20–23 November)*
 - **What:** every US prescription label, verbatim, one page per active ingredient, with its review state (decision 0007, the owner's choices of 20 November); storage in insert-only tables rebuilt from DailyMed files listed in a pinned manifest (decision 0009).
 - **Where:** `spl_labels.py`, `label_store.py`, `label_pilot.py`, `data/label_ingestion_pilot_plan_v1.json` (draft).
-- **State:** reader and tables built and tested (one real label: 97 sections, identical rebuild). The pilot plan was locked on 23 November, with the candidate list from openFDA's Human NDC Directory (56,809 prescription product records with a set ID; 37,608 labels, 4,322 brand and 31,677 generic). The labels were drawn on 23 November (`data/label_pilot_draw_v1.json`). Next: the downloads, the build and the review.
+- **State:** reader and tables built and tested (one real label: 97 sections, identical rebuild). The pilot plan was locked on 23 November, with the candidate list from openFDA's Human NDC Directory (56,809 prescription product records with a set ID; 37,608 labels, 4,322 brand and 31,677 generic). The labels were drawn on 23 November (`data/label_pilot_draw_v1.json`), downloaded by the owner (all 50 accepted, no spare needed) and built: 2,576 sections, identical rebuild, about 0.95 KB of manifest and 73 KB of tables per label (`docs/development/label_pilot_build_v1.json`). **The pilot passed on 8 December:** the owner found 80 of 80 counted sections, and all 100 drawn, matching DailyMed (95% lower bound 0.955; not blind, since the reader was developed on NINLARO, one of the 50; finding `label_pilot_spl_text_v1`). Next: where the full set's manifest is kept (about 52 MB), then the full ingest and the drug pages.
 
 ---
 
@@ -159,23 +159,24 @@ Process records: [REPOSITORY_CHECKPOINT.md](REPOSITORY_CHECKPOINT.md) (latest ve
 
 The order proposed on 20 November ([roadmap "Now"](PRODUCT_AND_SCIENCE_ROADMAP.md), [REGROUP_2026-11-20.md](REGROUP_2026-11-20.md)); the owner has decided item 1's choices and storage.
 
-1. **Release pipeline:** the pilot plan is locked (23 November); draw and download 50 labels; build, measure, review 80 sections; then plan the full prescription ingest and the drug pages.
+1. **Release pipeline:** the pilot passed (8 December); next, where the full set's manifest is kept (about 52 MB, the owner's rule), then the full ingest and drug pages, and the catalogue summaries replaced by label text; build, measure, review 80 sections; then plan the full prescription ingest and the drug pages.
 2. **Eligibility:** the adjudicated two-reader reference, then the extractor revision on post-freeze trials.
-3. ~~Catalogue growth~~: dropped on 23 November; these drugs come in through the label pipeline.
+3. ~~Catalogue growth~~: dropped on 23 November; these drugs come in through the label pipeline. **Trial-to-drug matching:** split combination names and match each part exactly, under a locked plan with a sampled review (decision 0010); investigational drugs after the first release.
 4. **An independent reviewer** for the lenalidomide model.
 5. **Models (lower priority):** selinexor and thalidomide label-consistency plans; carfilzomib reading plan for the FDA and PMDA reviews, then a model to test blind against Badros and Quach.
 6. **Organ-level model:** evidence steps first (decision 0005).
 7. **Later:** decision 0008's blood-count bands; going online (Phase 7).
+8. **Added on 8 December:** evidence features after the pilot (search across labels, label change tracking, approval history, exportable evidence) and six Simulation Lab items (posted results as blind data, individual patient data, qualified PK-Sim models, predictions shown against observed data, parameter uncertainty, and a pause on combination therapy, disease progression and the organ-level model until a model passes a blind check). Detail in the [roadmap](PRODUCT_AND_SCIENCE_ROADMAP.md).
 
 Long-term directions (README): integrated physiology across organ systems, disease progression, combination therapy, and the digital human from body to molecular target.
 
-**Waiting on the owner:** downloading the 70 drawn labels (50 and 20 spares); deleting the temporary files noted on 18–20 November; an independent reviewer.
+**Waiting on the owner:** a backup of the MarloData drive; deleting the temporary files noted on 18–20 November; an independent reviewer.
 
 ---
 
 ## 6. Known gaps and risks
 
-- **Models do not hold up against outside data:** of 37 checks, 5 passed or were consistent. Models stay behind their records; no new model page before a model passes a blind check.
+- **Models do not hold up against outside data:** of the 37 model and extraction checks, 5 passed or were consistent (the label pilot, which passed, is not a model check). Models stay behind their records; no new model page before a model passes a blind check.
 - **One human reviewer:** the owner. No independent review yet.
 - **Two sessions on one repository:** happened on 20 November; the fetch-and-check rule is in `CLAUDE.md`.
 - **Release scale:** the full prescription set is about 55,000 labels; an early estimate puts the manifest near 65 MB, which would trigger the owner's rule to store it elsewhere.
@@ -192,3 +193,8 @@ Long-term directions (README): integrated physiology across organ systems, disea
 - **23 November 2026:** pilot labels drawn; branch clean-up completed by the owner.
 - **23 November 2026:** decision 0007 amended: AI-written catalogue summaries to be replaced by verbatim label sections; the ixazomib summary review dropped.
 - **23 November 2026:** hand-built catalogue growth dropped (decision 0007, amendment).
+- **23 November 2026:** decision 0010 (split combination names in trial-to-drug matching; investigational drugs deferred), from a read-only breakdown of cohort 1's unmatched studies.
+- **23 November 2026:** label pilot built from the 50 labels; review sheet and page ready for the owner.
+- **8 December 2026:** the owner added four evidence features and six Simulation Lab items to the plan (section 5).
+- **8 December 2026:** the label pilot passed (80 of 80); ledger v23, findings v15.
+- **10 December 2026:** decision 0009 amended: label data on the owner's MarloData SSD; `data_paths.py` added.

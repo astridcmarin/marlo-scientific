@@ -1,0 +1,54 @@
+{
+  "schema_version": "label-pilot-review-report-v1",
+  "check": "Label ingestion pilot: verbatim section extraction (method spl-text-v1)",
+  "date": "2026-12-08",
+  "plan": {
+    "file": "intelligence_store/data/label_ingestion_pilot_plan_v1.json",
+    "sha256": "67a6acdc863608eae94720cba0e659be0e33da2601e886240970b1380a1ec78a",
+    "locked_on": "2026-11-23"
+  },
+  "inputs": {
+    "manifest": {
+      "file": "intelligence_store/data/dailymed_label_manifest_pilot_v1.json",
+      "sha256": "ed06be014b4f5932b34ee170fcdbb25eb5ab5b6aad1d9e761aaa7992bf0e436f"
+    },
+    "review_sheet": {
+      "file": "intelligence_store/data/label_pilot_review_sheet_v1.json",
+      "sha256": "8984722c5208023095ab0ede0c41b60df8ff045905170bd58ea133c5d272618c"
+    },
+    "review_record": {
+      "file": "intelligence_store/data/label_pilot_review_record_v1.json",
+      "sha256": "a4464717c41038e7450c4f224e0081acf5c22625dfdeb24e60609ca139dfde5e",
+      "reviewed_by": "the owner",
+      "completed_on": "2026-12-08"
+    },
+    "build_report": "docs/development/label_pilot_build_v1.json"
+  },
+  "result": {
+    "result": "pass",
+    "counted": 80,
+    "errors": 0,
+    "error_kinds": [],
+    "accuracy": 1.0,
+    "lower_bound_95": 0.9549359649323077,
+    "meets_bar": true,
+    "not_reviewable_used": 0
+  },
+  "rule": "Pass if the first 80 reviewable sections in draw order hold at most 2 errors (Clopper-Pearson 95% lower bound at least 0.90).",
+  "all_100_reviewed": {
+    "match": 100,
+    "error": 0,
+    "not_reviewable": 0
+  },
+  "not_blind": {
+    "reason": "The reader was developed on the NINLARO label (set 038f2461, version 18), one of the ten fixed labels: footnote handling was changed after it was run on that label on 20 November. Four of the 80 counted sections come from it.",
+    "sensitivity_without_ninlaro": {
+      "counted": 76,
+      "errors": 0,
+      "lower_bound_95": 0.9526212461330692
+    }
+  },
+  "deviation": "The first review file the owner placed in the pilot folder (SHA-256 9c37590b2e862697666987d95662b3b5e198bf2832204b814c6245862572a611, 8 December) had no answer for section 43, one of the first 80. Section 43 is not marked not reviewable, so no spare could replace it; the owner was asked to answer it, and the second file (pinned here) answers all 100. The result would have been a pass either way.",
+  "what_this_shows": "On 80 sections drawn from 50 US prescription labels (10 chosen, 40 drawn), the reader reproduced the label text, heading and section code as DailyMed shows them, within the plan's stated conventions, in every section the owner compared. It does not show that every section of every label is right, and it says nothing about Highlights, which v1 does not extract.",
+  "on_pass_per_plan": "Script-extracted label text may be shown on drug pages, labelled 'taken from the label by script, not reviewed', and the full prescription ingest is planned."
+}

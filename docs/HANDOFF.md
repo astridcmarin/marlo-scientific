@@ -8,6 +8,7 @@ For the next AI session working on this repository, possibly from a different Cl
 |---|---|
 | Code, pinned data, reviews, plans, results | This repository (`astridcmarin/marlo-scientific`, public). `main` holds everything merged through PR #135 (batch 24); batch 25 (housekeeping) is open. |
 | Source PDFs, labels, registry records, supplements, correspondence, the 3D Atlas files | The owner's iMac: `~/Documents/ai-projects/ai-platforms/marlo-scientific/supplemental-information/` (git-ignored, never committed). `ARTICLES_INDEX.md` there lists every file, with original names in square brackets. |
+| Label pipeline data: DailyMed release files, manifests, label databases (decision 0009, amended 10 December) | The owner's external SSD, volume `MarloData`, folder `marlo/` (encrypted APFS; must be backed up). Code finds it through `MARLO_DATA_DIR`; in the iMac workspace it is mounted at `$HOME/mnt/MarloData`. |
 | AI collaboration files (briefs, outputs from the second account) | `supplemental-information/agent-collaborations/` on the iMac |
 | The owner's working annotation files | `instance/` in the iMac repository (git-ignored) |
 | Batch backups | Push the batch branch when its first commit exists; `supplemental-information/bundles/` holds older `git bundle` backups. |
@@ -40,9 +41,9 @@ The first release leads with sourced evidence; models stay research tools behind
 
 In the proposed order (roadmap "Now"); each item's detail is in the document named.
 
-1. **The release pipeline** ([decision 0007](decisions/0007-first-release-covers-every-us-labelled-drug.md)). Waits on the owner's five choices: prescription only or OTC too; the reference label per ingredient; where ingestion runs (sessions cannot download in bulk); storage (needs its own decision record); trials beyond myeloma. Then a pilot of about 50 labels with sampled review.
+1. **The release pipeline** ([decision 0007](decisions/0007-first-release-covers-every-us-labelled-drug.md)). Waits on the owner's five choices: prescription only or OTC too; the reference label per ingredient; where ingestion runs (sessions cannot download in bulk); storage (needs its own decision record); trials beyond myeloma. The pilot of 50 labels passed on 8 December (80 of 80 sections; `docs/verification/label_pilot_review_v1.json`). The full set's data goes on the owner's MarloData SSD (decision 0009, amended 10 December). Next: the full-ingest plan, then drug pages.
 2. **Eligibility** ([PROTOCOL_BENCHMARKING.md](PROTOCOL_BENCHMARKING.md), [ELIGIBILITY_LLM_EXTRACTOR.md](ELIGIBILITY_LLM_EXTRACTOR.md)). Round two met the bar on 19 November (378 of 400, lower bound 0.9125; `docs/verification/eligibility_second_annotation_v2.json`). Next: an adjudicated annotation version under its own plan for the 22 disagreements. The adjudication tooling (`intelligence_store/eligibility_adjudication.py`, `scripts/eligibility_adjudication_page.py`) was built for round one; check it against plan v2.1 first. **Do not revise either extractor before that,** and test any revision only on trials posted after the cohort freeze.
-3. **Evidence first** ([EVIDENCE_FIRST_PLAN.md](EVIDENCE_FIRST_PLAN.md)). Items 1–7 are done; item 8, hand-built catalogue growth, was dropped on 23 November in favour of the label pipeline. The AI-written catalogue summaries are to be replaced by verbatim label sections once the label pilot passes; their owner review is dropped (decision 0007, amendment of 23 November).
+3. **Evidence first** ([EVIDENCE_FIRST_PLAN.md](EVIDENCE_FIRST_PLAN.md)). Items 1–7 are done; item 8, hand-built catalogue growth, was dropped on 23 November in favour of the label pipeline. Its trial-to-drug gap closes through the pipeline and through splitting combination names under a locked plan, still to be written (decision 0010); investigational drugs wait until the first release is done. The AI-written catalogue summaries are to be replaced by verbatim label sections once the label pilot passes; their owner review is dropped (decision 0007, amendment of 23 November).
 4. **An independent reviewer** for the lenalidomide model (decided 18 November; not started).
 5. **Models, lower priority** ([STATUS_BY_DRUG.md](STATUS_BY_DRUG.md)).
    - Selinexor and thalidomide label-consistency plans.
@@ -50,6 +51,7 @@ In the proposed order (roadmap "Now"); each item's detail is in the document nam
    - Bortezomib stays closed: the first blind check (3.0n, NCT01801436) has both models under-predicting day 11. Kuan 2012 needs its transcription reading settled before any further check.
 6. **Organ-level model** ([decision 0005](decisions/0005-organ-level-model-lumped-first.md)): evidence steps first. Body map item 17 (reporting the Atlas's swapped renal-artery names) is the owner's call.
 7. **Later:** decision 0008's blood-count bands; going online.
+8. **Added by the owner on 8 December:** four evidence features after the pilot and six Simulation Lab items, listed in the roadmap's "Now" section. The PK-Sim evaluation needs a decision record before any code.
 
 ## Smaller items
 
