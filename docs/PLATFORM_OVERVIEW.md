@@ -36,9 +36,9 @@ It is for pharmaceutical and regulatory scientists, clinical researchers, pharma
 
 | | |
 |---|---|
-| Files tracked | 1,125 (10 December) |
+| Files tracked | 1,129 (10 December) |
 | Commits on `main` | 491 (5 October to 20 November 2026) |
-| Python modules in `intelligence_store/` | 175 |
+| Python modules in `intelligence_store/` | 176 |
 | Pinned data files (`intelligence_store/data/`) | 264 JSON, plus one compressed file and one note |
 | Page modules (`landscape_ui/`, `app/`) and templates | 54 page modules, 112 workspace templates; at least 112 route definitions |
 | Tests | 197 files, 1,641 test functions (about 300 need the database and run in CI) |
@@ -113,8 +113,8 @@ Each area: what it does, where it is, its state, and whose work it started as. "
 
 ### 3.8 First-release label pipeline — *in progress (20–23 November)*
 - **What:** every US prescription label, verbatim, one page per active ingredient, with its review state (decision 0007, the owner's choices of 20 November); storage in insert-only tables rebuilt from DailyMed files listed in a pinned manifest (decision 0009).
-- **Where:** `spl_labels.py`, `label_store.py`, `label_pilot.py`, `data/label_ingestion_pilot_plan_v1.json` (draft).
-- **State:** reader and tables built and tested (one real label: 97 sections, identical rebuild). The pilot plan was locked on 23 November, with the candidate list from openFDA's Human NDC Directory (56,809 prescription product records with a set ID; 37,608 labels, 4,322 brand and 31,677 generic). The labels were drawn on 23 November (`data/label_pilot_draw_v1.json`), downloaded by the owner (all 50 accepted, no spare needed) and built: 2,576 sections, identical rebuild, about 0.95 KB of manifest and 73 KB of tables per label (`docs/development/label_pilot_build_v1.json`). **The pilot passed on 8 December:** the owner found 80 of 80 counted sections, and all 100 drawn, matching DailyMed (95% lower bound 0.955; not blind, since the reader was developed on NINLARO, one of the 50; finding `label_pilot_spl_text_v1`). Next: where the full set's manifest is kept (about 52 MB), then the full ingest and the drug pages.
+- **Where:** `spl_labels.py`, `label_store.py`, `label_pilot.py`, `label_release.py`, `data_paths.py`, `scripts/label_ingest_full.py`; plans `data/label_ingestion_pilot_plan_v1.json` and [LABEL_INGEST_PLAN.md](LABEL_INGEST_PLAN.md).
+- **State:** reader and tables built and tested (one real label: 97 sections, identical rebuild). The pilot plan was locked on 23 November, with the candidate list from openFDA's Human NDC Directory (56,809 prescription product records with a set ID; 37,608 labels, 4,322 brand and 31,677 generic). The labels were drawn on 23 November (`data/label_pilot_draw_v1.json`), downloaded by the owner (all 50 accepted, no spare needed) and built: 2,576 sections, identical rebuild, about 0.95 KB of manifest and 73 KB of tables per label (`docs/development/label_pilot_build_v1.json`). **The pilot passed on 8 December:** the owner found 80 of 80 counted sections, and all 100 drawn, matching DailyMed (95% lower bound 0.955; not blind, since the reader was developed on NINLARO, one of the 50; finding `label_pilot_spl_text_v1`). The full set's data lives on the owner's MarloData drive (decision 0009, amended 10 December). The full-ingest plan and tooling are ready ([LABEL_INGEST_PLAN.md](LABEL_INGEST_PLAN.md), `label_release.py`, `scripts/label_ingest_full.py`); next, the owner's download and run, then the drug pages.
 
 ---
 
@@ -170,7 +170,7 @@ The order proposed on 20 November ([roadmap "Now"](PRODUCT_AND_SCIENCE_ROADMAP.m
 
 Long-term directions (README): integrated physiology across organ systems, disease progression, combination therapy, and the digital human from body to molecular target.
 
-**Waiting on the owner:** a backup of the MarloData drive; deleting the temporary files noted on 18–20 November; an independent reviewer.
+**Waiting on the owner:** downloading the DailyMed prescription release and running the ingest; a backup of the MarloData drive; deleting the temporary files noted on 18–20 November; an independent reviewer.
 
 ---
 
@@ -198,3 +198,4 @@ Long-term directions (README): integrated physiology across organ systems, disea
 - **8 December 2026:** the owner added four evidence features and six Simulation Lab items to the plan (section 5).
 - **8 December 2026:** the label pilot passed (80 of 80); ledger v23, findings v15.
 - **10 December 2026:** decision 0009 amended: label data on the owner's MarloData SSD; `data_paths.py` added.
+- **10 December 2026:** full-ingest plan and tooling (`label_release.py`, `scripts/label_ingest_full.py`).

@@ -96,18 +96,23 @@ def build(db_path, manifest_raw, zip_dir):
             lab = read_label(xml)
             if lab['xml_sha256'] != entry['xml_sha256'] or (lab['set_id'], lab['version']) != (entry['set_id'], entry['version']):
                 raise ValueError(f'{entry["zip_name"]}: XML does not match the manifest.')
-            key = (lab['set_id'], lab['version'], lab['method_version'])
-            con.execute('INSERT INTO label_document VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-                        key[:2] + (msha, lab['document_id'], lab['document_type_code'], lab['effective_time'],
-                                   lab['title'], json.dumps(lab['marketing_categories']), lab['category_class'],
-                                   json.dumps(lab['application_numbers']), lab['xml_sha256'], key[2]))
-            for s in lab['sections']:
-                con.execute('INSERT INTO label_section VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-                            key + (s['ord'], s['parent_ord'], s['code'], s['code_system'], s['code_name'],
-                                   s['heading'], s['text'], s['text_sha256'], s['excerpts_skipped']))
-            for i in lab['ingredients']:
-                con.execute('INSERT INTO label_ingredient VALUES (?,?,?,?,?)', key + (i['unii'], i['name']))
+            insert_label(con, lab, msha)
     return con
+
+
+def insert_label(con, lab, manifest_sha256):
+    """Insert one read label (spl_labels.read_label output) into the three tables."""
+    key = (lab['set_id'], lab['version'], lab['method_version'])
+    con.execute('INSERT INTO label_document VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+                key[:2] + (manifest_sha256, lab['document_id'], lab['document_type_code'], lab['effective_time'],
+                           lab['title'], json.dumps(lab['marketing_categories']), lab['category_class'],
+                           json.dumps(lab['application_numbers']), lab['xml_sha256'], key[2]))
+    for s in lab['sections']:
+        con.execute('INSERT INTO label_section VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+                    key + (s['ord'], s['parent_ord'], s['code'], s['code_system'], s['code_name'],
+                           s['heading'], s['text'], s['text_sha256'], s['excerpts_skipped']))
+    for i in lab['ingredients']:
+        con.execute('INSERT INTO label_ingredient VALUES (?,?,?,?,?)', key + (i['unii'], i['name']))
 
 
 def content_digest(con):
