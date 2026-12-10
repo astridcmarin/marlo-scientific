@@ -36,9 +36,9 @@ It is for pharmaceutical and regulatory scientists, clinical researchers, pharma
 
 | | |
 |---|---|
-| Files tracked | 1,123 (8 December) |
+| Files tracked | 1,125 (10 December) |
 | Commits on `main` | 491 (5 October to 20 November 2026) |
-| Python modules in `intelligence_store/` | 174 |
+| Python modules in `intelligence_store/` | 175 |
 | Pinned data files (`intelligence_store/data/`) | 264 JSON, plus one compressed file and one note |
 | Page modules (`landscape_ui/`, `app/`) and templates | 54 page modules, 112 workspace templates; at least 112 route definitions |
 | Tests | 197 files, 1,641 test functions (about 300 need the database and run in CI) |
@@ -63,7 +63,7 @@ It is for pharmaceutical and regulatory scientists, clinical researchers, pharma
 | `examples/` | A synthetic numerical case plan | 1 |
 | `docs/` | Roadmap, handoff, checkpoints, design plans, decision records, verification reports, AI reviews, history | 170 |
 
-Outside the repository, on the owner's iMac (git-ignored, never committed): source PDFs, labels, registry records, correspondence and the 3D Atlas files in `supplemental-information/`, and the owner's annotation files in `instance/`.
+Outside the repository, on the owner's iMac (git-ignored, never committed): source PDFs, labels, registry records, correspondence and the 3D Atlas files in `supplemental-information/`, and the owner's annotation files in `instance/`. The label pipeline's large data (DailyMed release files, manifests, label databases) is on the owner's external SSD, volume `MarloData`, found through the `MARLO_DATA_DIR` setting (decision 0009, amended 10 December); the repository pins each file's checksum.
 
 ---
 
@@ -170,7 +170,7 @@ The order proposed on 20 November ([roadmap "Now"](PRODUCT_AND_SCIENCE_ROADMAP.m
 
 Long-term directions (README): integrated physiology across organ systems, disease progression, combination therapy, and the digital human from body to molecular target.
 
-**Waiting on the owner:** where the full label manifest is kept; deleting the temporary files noted on 18–20 November; an independent reviewer.
+**Waiting on the owner:** a backup of the MarloData drive; deleting the temporary files noted on 18–20 November; an independent reviewer.
 
 ---
 
@@ -197,3 +197,4 @@ Long-term directions (README): integrated physiology across organ systems, disea
 - **23 November 2026:** label pilot built from the 50 labels; review sheet and page ready for the owner.
 - **8 December 2026:** the owner added four evidence features and six Simulation Lab items to the plan (section 5).
 - **8 December 2026:** the label pilot passed (80 of 80); ledger v23, findings v15.
+- **10 December 2026:** decision 0009 amended: label data on the owner's MarloData SSD; `data_paths.py` added.

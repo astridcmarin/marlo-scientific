@@ -120,5 +120,5 @@ Written 4 November 2026. One section per drug the platform holds anything for: w
 The first release will show every US prescription label word for word (decisions 0007 and 0009).
 
 - **Checked:** the label reader passed its pilot. On 80 sections drawn from 50 DailyMed labels, the owner found the text, heading and section code matched DailyMed in all 80, and in all 100 drawn *(finding: label_pilot_spl_text_v1)*. The check is not blind: the reader was developed on one of the 50 labels (NINLARO); without its 4 sections, 76 of 76 match. Highlights are not extracted yet.
-- **Next:** where the manifest of the full set is kept (about 52 MB, too large for the repository), then the full ingest and the drug pages.
+- **Next:** the full prescription ingest, its data kept on the owner's external drive (decision 0009, amended 10 December), then the drug pages.
 

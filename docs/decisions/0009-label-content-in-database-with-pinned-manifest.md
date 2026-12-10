@@ -27,9 +27,19 @@ Option 2:
 - **Database.** SQLite for the pilot and for the owner's computer, as the platform uses now; the existing `DATABASE_URL` setting allows another database when the platform goes online.
 - **What does not change.** The ten hand-built catalogue drugs, their reviewed summaries and every pinned model input stay in versioned JSON files. Label text in the tables never feeds a calculation or a model check without first being reviewed by hand and pinned, as the NINLARO values were.
 
+## Amendment, 10 December 2026: the data lives on the owner's drive
+
+After the pilot (8 December) measured about 52 MB of manifest and 4 GB of tables for the full prescription set, the owner chose to keep them on the iMac's external SSD rather than in the repository, Git Large File Storage or a GitHub Release.
+
+- **Where:** the encrypted APFS volume `MarloData` (1 TB), folder `marlo/`: `dailymed/full-rx/` (DailyMed release files), `dailymed/openfda/` (candidate lists), `manifests/`, `label-db/`. A `README.txt` there says what each holds.
+- **How code finds it:** the `MARLO_DATA_DIR` setting (`intelligence_store/data_paths.py`). There is no default: with the setting missing or the drive unplugged, code stops rather than writing elsewhere.
+- **What the repository keeps:** the SHA-256 of every manifest and release file used, so any file on the drive can be checked; the method; the plans and results. Small pinned data stays in `intelligence_store/data/` as before.
+- **Backup is required:** the drive holds the only full copy. A Time Machine backup or a second drive.
+- **The repository and its working copy stay on the iMac's internal disk**, with the cohort database; only the label pipeline's large data moves to the drive.
+
 ## Revisit when
 
 - The pilot shows the tables or the manifest do not fit (size, rebuild time, or a label structure the parser cannot handle).
 - A full prescription ingest is more than SQLite handles comfortably on the owner's computer.
-- The platform goes online (Phase 7) and the content must be hosted.
+- The platform goes online (Phase 7) and the content must be hosted (the drive is a single-user arrangement).
 - DailyMed changes its release format.
