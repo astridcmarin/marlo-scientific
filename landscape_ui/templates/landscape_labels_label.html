@@ -1,0 +1,19 @@
+{% extends "landscape_base.html" %}
+{% block title %}Label {{ lab.set_id }} · Drug labels{% endblock %}
+{% block content %}
+<p>{% if lab.page_slug %}<a href="{{ url_for('landscape.label_drug_page', slug=lab.page_slug) }}">← {{ lab.page_title }}</a>{% else %}<a href="{{ url_for('landscape.label_unassigned') }}">← Labels not on a page</a>{% endif %}</p>
+<div class="heading-row"><div><p class="eyebrow">{{ lab.marketing_categories|join(', ') or 'No marketing category' }}{% if lab.application_numbers %} · {{ lab.application_numbers|join(', ') }}{% endif %} · {{ lab.labeller }}</p>
+<h1>{{ lab.name or lab.set_id }}</h1>
+<p class="panel-note">Label title: {{ lab.title }}</p>
+<p class="intro">Set ID {{ lab.set_id }}, version {{ lab.version }}, label date {{ lab.date }}. <a href="{{ lab.source_url }}" target="_blank" rel="noopener noreferrer">This version on DailyMed &#8599;</a> · <a href="{{ lab.current_url }}" target="_blank" rel="noopener noreferrer">current version &#8599;</a></p></div></div>
+<section class="panel"><p><strong>{{ lab.review_state }}.</strong> Read by method {{ lab.reader_method }}; the Highlights are not shown. Tables are written between [Table] and [End table], one row per line, cells separated by “ | ”; superscript as ^(text), subscript as _(text); images as [Image].</p>
+<p class="panel-note">{% for c in lab.checks %}{{ c.text }} {% endfor %}The checks measure the reader on samples; they do not make this label reviewed. DailyMed's label is the reference.</p>
+{% if lab.ingredients %}<p>Active ingredients: {% for i in lab.ingredients %}{{ i.name }}{% if i.moiety != i.name %} ({{ i.moiety }}){% endif %}{% if i.in_kit_part %}, in a kit part{% endif %}{{ '; ' if not loop.last }}{% endfor %}</p>{% endif %}
+{% if lab.unassigned_reason %}<p>Not on a drug page: {{ lab.unassigned_reason }}.</p>{% endif %}
+{% if lab.earlier_versions_in_release %}<p class="panel-note">Earlier versions in the same release, not shown: {{ lab.earlier_versions_in_release|join(', ') }}.</p>{% endif %}</section>
+<nav class="drug-hub-jump" aria-label="Sections">{% for s in lab.sections if s.depth == 0 and s.heading %}<a href="#s{{ s.ord }}">{{ s.heading[:60] }}</a>{% endfor %}</nav>
+{% for s in lab.sections %}<section class="label-section" id="s{{ s.ord }}" style="margin-left:{{ s.depth * 1.2 }}rem">
+{% if s.heading %}<h{{ [s.depth + 2, 5]|min }}>{{ s.heading }}</h{{ [s.depth + 2, 5]|min }}>{% endif %}
+{% if s.text %}<div style="white-space:pre-wrap">{{ s.text }}</div>{% endif %}
+</section>{% endfor %}
+{% endblock %}

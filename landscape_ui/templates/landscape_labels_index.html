@@ -1,0 +1,19 @@
+{% extends "landscape_base.html" %}
+{% block title %}Drug labels{% endblock %}
+{% block content %}
+<div class="heading-row"><div><p class="eyebrow">DailyMed · Human prescription labels · Taken from the label by script</p><h1>Drug labels</h1>
+<p class="intro">Every US prescription label in the DailyMed release, one page per active ingredient (its active moiety) or fixed combination. {{ build.pages }} pages from {{ build.labels }} labels, built {{ build.built_on }}.</p></div></div>
+<details class="scope-details"><summary>What these pages are, and what was checked</summary>
+<p>The label text is shown as a script read it from the label file, not reviewed. What the platform has checked:</p>
+<ul>{% for c in checks %}<li>{{ c.text }} <span class="panel-note">Finding {{ c.finding }}</span></li>{% endfor %}</ul>
+<p class="panel-note">Salt forms of one drug share a page (for example metoprolol tartrate and metoprolol succinate). Brand (NDA or BLA) labels come first, grouped by application number; the holder of each application is not yet identified, and repackagers carry the same number. Labels describe products; nothing here is advice on treatment.</p>
+<p class="panel-note"><a href="{{ url_for('landscape.label_unassigned') }}">{{ build.unassigned }} labels</a> name no active ingredient by code and are not on any page.</p></details>
+<form class="analysis-picker" method="get" action="{{ url_for('landscape.label_index') }}"><label for="label-q">Find a drug</label><input id="label-q" name="q" value="{{ q }}" maxlength="120"><button class="button primary" type="submit">Find</button></form>
+<nav class="pagination" aria-label="Initial letter">{% for l in letters %}<a class="button {{ 'primary' if l==letter and not q else 'secondary' }}" href="{{ url_for('landscape.label_index', letter=l) }}">{{ l }}</a>{% endfor %}</nav>
+{% if q or letter %}
+<p>{{ rows|length }} pages{% if q %} matching “{{ q }}”{% else %} under {{ letter }}{% endif %}.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Drug pages"><table class="drug-knowledge-table"><thead><tr><th>Drug</th><th>Labels</th><th>Brand label</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('landscape.label_drug_page', slug=r.slug) }}">{{ r.title }}</a>{% if r.combination %} <span class="panel-note">combination</span>{% endif %}</td><td>{{ r.labels }}</td><td>{{ 'Yes' if r.has_brand else 'No' }}</td></tr>{% else %}<tr><td colspan="3">No page matches.</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p>Choose a letter or search for a drug name.</p>{% endif %}
+{% endblock %}
