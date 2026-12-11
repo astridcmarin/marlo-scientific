@@ -1,0 +1,20 @@
+{% extends "landscape_base.html" %}
+{% block title %}{{ p.title }} · Drug labels{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('landscape.label_index') }}">← All drug labels</a></p>
+<div class="heading-row"><div><p class="eyebrow">{{ 'Fixed combination' if p.combination else 'Active moiety' }} · {{ p.n_labels }} labels in the DailyMed release</p><h1>{{ p.title }}</h1>
+<p class="intro">{% for m in p.moieties %}{{ m.name }} (UNII {{ m.unii }}){{ ', ' if not loop.last }}{% endfor %}</p></div></div>
+<section class="panel"><h2>Forms on this page</h2><p>{% for s in p.substances %}{{ s.name }}{{ ', ' if not loop.last }}{% endfor %}</p>
+{% if p.singles %}<p>Single-drug pages: {% for s in p.singles %}<a href="{{ url_for('landscape.label_drug_page', slug=s.slug) }}">{{ s.title }}</a>{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+{% if p.brand_applications|length > 1 %}<p class="panel-note">Brand labels under {{ p.brand_applications|length }} NDA or BLA applications ({{ p.brand_applications|join(', ') }}). Which company holds each application is not yet identified here.</p>{% endif %}</section>
+<section class="panel"><h2>Trials</h2><p><a href="{{ p.trial_search }}" target="_blank" rel="noopener noreferrer">Search ClinicalTrials.gov for {{ p.title }} &#8599;</a></p><p class="panel-note">A live registry search: unfrozen, unclassified and liable to change. It is not one of the platform's frozen trial cohorts.</p></section>
+{% for g in p.groups %}<section class="panel"><h2>{{ g.title }}</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="{{ g.title }}"><table class="drug-knowledge-table"><thead><tr><th>Label</th><th>Labeller</th>{% if g.group=='brand' %}<th>Application</th>{% endif %}<th>Category</th><th>Label date</th></tr></thead><tbody>
+{% for l in g.labels %}<tr><td><a href="{{ url_for('landscape.label_view', set_id=l.set_id) }}">{{ l.name or l.set_id }}</a></td><td>{{ l.labeller }}</td>{% if g.group=='brand' %}<td>{{ l.application_number or '—' }}</td>{% endif %}<td>{{ l.marketing_categories|join(', ') or '—' }}</td><td>{{ l.date }}</td></tr>{% endfor %}
+</tbody></table></div></section>{% endfor %}
+{% if p.pages > 1 %}<nav class="pagination" aria-label="Label pages">{% if p.page>1 %}<a class="button secondary" href="{{ url_for('landscape.label_drug_page', slug=p.slug, page=p.page-1) }}">Previous</a>{% endif %}<span>Page {{ p.page }} of {{ p.pages }}</span>{% if p.page<p.pages %}<a class="button secondary" href="{{ url_for('landscape.label_drug_page', slug=p.slug, page=p.page+1) }}">Next</a>{% endif %}</nav>{% endif %}
+{% if p.kits %}<section class="panel"><h2>Kits containing {{ p.title }}</h2><p class="panel-note">Kits are placed on the page of everything their label lists as active, which can include accessories such as an alcohol prep pad; they are listed here as well.</p>
+<ul>{% for k in p.kits %}<li><a href="{{ url_for('landscape.label_view', set_id=k.set_id) }}">{{ k.name or k.set_id }}</a> · {{ k.labeller }} · on <a href="{{ url_for('landscape.label_drug_page', slug=k.placed_on_slug) }}">{{ k.placed_on_title }}</a></li>{% endfor %}</ul></section>{% endif %}
+{% if p.combinations %}<section class="panel"><h2>Combinations containing {{ p.title }}</h2><ul>{% for c in p.combinations %}<li><a href="{{ url_for('landscape.label_drug_page', slug=c.slug) }}">{{ c.title }}</a> ({{ c.labels }} labels)</li>{% endfor %}</ul></section>{% endif %}
+<p class="panel-note">Label text on these pages: {{ p.review_state }}. {% for c in p.checks %}{{ c.text }} {% endfor %}</p>
+{% endblock %}

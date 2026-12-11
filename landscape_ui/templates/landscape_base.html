@@ -38,13 +38,14 @@
       {%- set guide_active = E == 'landscape.lenalidomide_guide' %}
       {%- set dose_active = E == 'landscape.lenalidomide_dose_optimisation' %}
       {%- set model_output_active = dose_active or guide_active or E in ['landscape.special_populations', 'landscape.ixazomib_exposure_page'] or E.startswith('landscape.label_exposure') %}
+      {%- set labels_active = E in ['landscape.label_index', 'landscape.label_drug_page', 'landscape.label_view', 'landscape.label_unassigned'] %}
       {%- set drug_active = E in ['landscape.drug_knowledge', 'landscape.drug_knowledge_detail', 'landscape.special_populations', 'landscape.mechanisms'] %}
       {%- set safety_active = E in ['landscape.safety', 'landscape.safety_evidence'] %}
       {%- set interaction_active = E in ['landscape.interactions', 'landscape.interaction_evidence'] %}
       {%- set regulatory_active = E in ['landscape.regulatory', 'landscape.regulatory_evidence', 'landscape.regulatory_profile'] %}
       {%- set watchlist_active = E in ['landscape.watchlists', 'landscape.watchlist', 'landscape.watchlist_trial'] %}
       {%- set workspace_active = E in ['landscape.workspace', 'landscape.workspace_brief'] %}
-      {%- set other_active = experiments_active or models_active or patient_active or disease_active or benchmark_active or protocol_active or sites_active or guide_active or dose_active or drug_active or safety_active or interaction_active or regulatory_active or watchlist_active or workspace_active or body_map_active %}
+      {%- set other_active = experiments_active or models_active or patient_active or disease_active or benchmark_active or protocol_active or sites_active or guide_active or dose_active or drug_active or safety_active or interaction_active or regulatory_active or labels_active or watchlist_active or workspace_active or body_map_active %}
       {%- set nav_sections = [
         ('Diseases and trials', [
           ('Trial explorer', url_for('home'), False, '⌕'),
@@ -54,6 +55,7 @@
           ('Site feasibility', url_for('landscape.sites', cohort_id=nav_cohort), sites_active, '◎'),
           ('Eligibility benchmarking', url_for('landscape.eligibility_benchmark'), benchmark_active, '✓')]),
         ('Drugs &amp; regulatory', [
+          ('Drug labels', url_for('landscape.label_index'), labels_active, '◇'),
           ('Drug knowledge', url_for('landscape.drug_knowledge', cohort_id=nav_cohort), drug_active, '◇'),
           ('Lenalidomide guide', url_for('landscape.lenalidomide_guide'), guide_active, '◇'),
           ('Lenalidomide dose view', url_for('landscape.lenalidomide_dose_optimisation'), dose_active, '◇'),
