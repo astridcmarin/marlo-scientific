@@ -50,6 +50,10 @@ class KitCheckTests(unittest.TestCase):
         # (a starter pack, draws 10, 22 and 27) shows it as found in the product.
         self.assertEqual(sum(1 for it in sheet['items'] if not any(i['in_kit_part'] for i in it['active_ingredients'])), 3)
 
+    def test_result_reproduces(self):
+        r = kc.evaluate(kc.load_review_record()['items'])
+        self.assertEqual((r['result'], r['counted'], r['errors'], r['not_reviewable_used']), ('pass', 20, 0, 0))
+
     def test_rule(self):
         items = [{'draw': i, 'verdict': 'match', 'error_kind': None} for i in range(1, 31)]
         self.assertEqual(kc.evaluate(items)['result'], 'pass')

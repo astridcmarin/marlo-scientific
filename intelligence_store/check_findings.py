@@ -13,8 +13,10 @@ from .dataset_ledger import BLIND_ROLES, LEDGER_SHA256, load_ledger
 from .patient_state import digest
 
 ROOT = Path(__file__).resolve().parent.parent
-FINDINGS_PATH = Path(__file__).parent / 'data' / 'check_findings_v15.json'
-FINDINGS_SHA256 = '63853d80d3dfd6688c2aa1bf82a625cb9b0a7a9ee2e19760078abf71d32f846c'
+FINDINGS_PATH = Path(__file__).parent / 'data' / 'check_findings_v16.json'
+FINDINGS_SHA256 = 'd8bee3f90f9aea0f76371be27cd0aa70c1f5fc966dcec8e0420d2b4abdf700a1'
+# Superseded, kept unchanged: check_findings_v15.json (v16 adds the kit ingredient check)
+FINDINGS_V15_SHA256 = '63853d80d3dfd6688c2aa1bf82a625cb9b0a7a9ee2e19760078abf71d32f846c'
 # Superseded, kept unchanged: check_findings_v14.json (v15 adds the label ingestion pilot result)
 FINDINGS_V14_SHA256 = '20447d34f9494d3a3e4b39b702a3bbcea76dbc9846a4a648b2ad71f6000795b1'
 # Superseded, kept unchanged: check_findings_v13.json (v14 adds the blind NCT01801436 bortezomib result)

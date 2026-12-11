@@ -17,6 +17,8 @@ PLAN_SHA256 = '7fbcce040fb35922993b86bf52ed46dd7bc6f8da6dfb1d5e659996866a93e7af'
 # The draw of 11 December 2026 (after the plan was committed), with the review sheet built from it.
 REVIEW_SHEET_PATH = Path(__file__).parent / 'data' / 'label_kit_check_review_sheet_v1.json'
 REVIEW_SHEET_SHA256 = '402d96f241713c8e56ea94359c9c0f0c744151fdfd9f90e52f6b841f67cfaddb'
+REVIEW_RECORD_PATH = Path(__file__).parent / 'data' / 'label_kit_check_review_record_v1.json'
+REVIEW_RECORD_SHA256 = 'a7739453ac0cd124f11c0baebb758d21208a5ef26e2fa2d3d9a24789c7ffb44e'  # the owner's review, 11 December
 SEED = 20261211
 N_REVIEW = 20
 N_SPARE = 10
@@ -39,6 +41,17 @@ def load_review_sheet(path=REVIEW_SHEET_PATH, expected=REVIEW_SHEET_SHA256):
     if sheet['plan_sha256'] != PLAN_SHA256 or sheet['seed'] != SEED:
         raise ValueError('The review sheet was not drawn under the locked plan.')
     return sheet
+
+
+def load_review_record(path=REVIEW_RECORD_PATH, expected=REVIEW_RECORD_SHA256):
+    raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError('The kit check review record is missing or changed.')
+    record = json.loads(raw)
+    drawn = [(it['draw'], it['set_id'], it['version']) for it in load_review_sheet()['items']]
+    if [(it['draw'], it['set_id'], it['version']) for it in record['items']] != drawn:
+        raise ValueError('The review record does not answer the drawn kits.')
+    return record
 
 
 def kit_frame(con):

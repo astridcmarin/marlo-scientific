@@ -1,0 +1,246 @@
+{
+ "schema_version": "label-kit-check-review-record-v1",
+ "reviewed_by": "owner",
+ "items": [
+  {
+   "draw": 1,
+   "set_id": "d9d2d0a1-b336-40ee-b4cc-b3d876ca91b9",
+   "version": 10,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 2,
+   "set_id": "3de6bb95-3673-45c4-bf11-90ec858c37d9",
+   "version": 12,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 3,
+   "set_id": "2b698784-a57e-0df4-e054-00144ff88e88",
+   "version": 1,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 4,
+   "set_id": "822e56c6-562f-4299-bf4f-eaee0c0f2b7a",
+   "version": 14,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 5,
+   "set_id": "82a170b6-fd2c-48ad-97dc-bd4e9c85f53e",
+   "version": 1,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 6,
+   "set_id": "b2a5b110-7537-4ffc-bf0a-f0fe13379c9d",
+   "version": 9,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 7,
+   "set_id": "b716fd2a-b186-447a-85bd-6302284d14e5",
+   "version": 8,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 8,
+   "set_id": "35c00546-6e31-1b2c-e063-6294a90a2f35",
+   "version": 1,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 9,
+   "set_id": "5f0b397c-256a-0163-35c7-e9401705b439",
+   "version": 101,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 10,
+   "set_id": "beb528b7-dea2-4fec-b0d4-58d4e83d746b",
+   "version": 3,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 11,
+   "set_id": "5c32df04-cf50-45d5-9260-308ba585c407",
+   "version": 3,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 12,
+   "set_id": "d9c291e0-cd0d-43d2-87b4-defefd531942",
+   "version": 3,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 13,
+   "set_id": "61207a91-8b3c-4231-b98f-3cb9f4a4be09",
+   "version": 10,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 14,
+   "set_id": "96af95c4-ed8b-450b-920b-bc12678f3584",
+   "version": 2,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 15,
+   "set_id": "3c247e9d-fff8-40e8-a9d3-88adee3426e2",
+   "version": 1,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 16,
+   "set_id": "de9a2d1b-15f6-453f-b36b-1c2a43c4918d",
+   "version": 11,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 17,
+   "set_id": "9e8e429c-1960-4acd-8bc5-5002d4c6a6ac",
+   "version": 1,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 18,
+   "set_id": "3c627313-948f-4867-b64a-8e9adc40c405",
+   "version": 1,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 19,
+   "set_id": "1f3ead9b-4794-4e5d-e063-6394a90ad049",
+   "version": 1,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 20,
+   "set_id": "89a98b7c-d36b-6016-e053-2a95a90aa31b",
+   "version": 1,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 21,
+   "set_id": "76f677b5-48f0-4fda-90c5-34756d7ea87b",
+   "version": 1,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 22,
+   "set_id": "9e5c0ef3-3179-4d7b-bc76-901473c73ce8",
+   "version": 23,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 23,
+   "set_id": "829e3bd1-fb1c-4613-9db3-9a89ef8e2c0c",
+   "version": 11,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 24,
+   "set_id": "151048e4-849c-4a66-bf18-c0351e8eefeb",
+   "version": 4,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 25,
+   "set_id": "9c008384-379d-48d3-b5a5-9809ed0f655c",
+   "version": 5,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 26,
+   "set_id": "752f525e-1838-4058-9ab7-2c2d91f86dfd",
+   "version": 12,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 27,
+   "set_id": "82ef58ef-ce46-434e-bf99-89fce51094f1",
+   "version": 6,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 28,
+   "set_id": "4ade84c1-e172-443f-aac7-0e8407aaa7de",
+   "version": 8,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 29,
+   "set_id": "3c1e14e6-476b-4f40-b231-69662f543867",
+   "version": 3,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 30,
+   "set_id": "5c5f2307-8679-4e34-9bcd-c22219b14a15",
+   "version": 3,
+   "verdict": "match",
+   "error_kind": null,
+   "note": null
+  }
+ ]
+}
