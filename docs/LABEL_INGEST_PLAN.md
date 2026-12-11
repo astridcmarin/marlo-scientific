@@ -29,7 +29,7 @@ This is a build, not a new check: the reader is unchanged and its accuracy was m
 After each ingest or refresh, copy the drive's label data to the backup drive and compare (owner's Terminal):
 
 ```
-rsync -a --progress /Volumes/MarloData/marlo/dailymed /Volumes/MarloData/marlo/manifests /Volumes/MarloData/marlo/label-db /Volumes/MarloBackup/marlo/
+rsync -a --progress /Volumes/MarloData/marlo/dailymed /Volumes/MarloData/marlo/manifests /Volumes/MarloData/marlo/label-db /Volumes/MarloData/marlo/label-pages /Volumes/MarloBackup/marlo/
 diff -rq /Volumes/MarloData/marlo/dailymed /Volumes/MarloBackup/marlo/dailymed && diff -rq /Volumes/MarloData/marlo/manifests /Volumes/MarloBackup/marlo/manifests && echo "BACKUP IDENTICAL"
 ```
 

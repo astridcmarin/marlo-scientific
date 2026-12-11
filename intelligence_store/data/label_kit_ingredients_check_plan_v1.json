@@ -1,0 +1,44 @@
+{
+ "schema_version": "label-kit-ingredients-check-plan-v1",
+ "plan_version": "label-kit-ingredients-check-plan-v1.0",
+ "recorded_on": "2026-12-11",
+ "status": "locked_before_computation",
+ "locked_on": "2026-12-11",
+ "decisions": [
+  "0007 (every US prescription label, verbatim, one page per active ingredient)",
+  "DRUG_PAGES_PLAN.md (approved by the owner on 11 December 2026: one page per active moiety)"
+ ],
+ "questions": [
+  "Does method spl-ingredients-v2 read a kit's active ingredients and their active moieties as the label states them, so that the kit is placed on the right drug pages?"
+ ],
+ "not_this": [
+  "Not a check of any model; nothing here feeds a calculation.",
+  "Labels that are not kits are not reviewed here: the build's equality gate showed that every one gives the same ingredient substances as spl-text-v1, whose output the label pilot covered.",
+  "Not a review of the label text; that is the label pilot's finding (label_pilot_spl_text_v1).",
+  "No drug page is shown until this check passes."
+ ],
+ "inputs": {
+  "build_report": "intelligence_store/data/drug_pages_build_report_2026-12-11_v1.json (sha256 b3265fc6cdd88e22d0939a729e3ccd0bced29bd1a11f43ce5b085900696e51e0)",
+  "pages_database": "pages_de0bbe3fb8a9_v1.sqlite on the owner's MarloData drive, index digest c29e3bf41317668b2cd53af7dfa97085ad6c8cd93414539bea0adfe7b985bbe4 (recorded in the build report)",
+  "label_database": "labels_de0bbe3fb8a9.sqlite on the same drive (titles and marketing data for the review sheet)"
+ },
+ "frame": "Every kit as placed on the pages: the newest version in the release of each set ID whose active ingredients include one found in a kit part (kit_check.kit_frame). 1,223 labels in the release are kits; the frame is the placed ones among them.",
+ "draw": "kit_check.draw_kits with seed 20261211: 30 kits in draw order. The first 20 reviewable are counted; the last 10 are spares, used in order only to replace kits marked not_reviewable.",
+ "what_the_owner_checks": "For each kit, against the same set ID and version on DailyMed (the page's 'Ingredients and Appearance' tables, one per part): (1) every ingredient listed as active in the label's products and parts is in the sheet, and nothing is in the sheet that the label does not list as active; (2) each ingredient's active moiety is the one the label states (its 'basis of strength' substance); (3) the kit is placed on the page named for all its moieties and listed on the page of each single moiety that has one. Verdict match or error; an error carries one kind: ingredient_missing, ingredient_not_active, moiety_wrong, not_on_a_page_it_belongs_to or other. Mark not_reviewable only if DailyMed cannot show that version.",
+ "not_errors": [
+  "Accessories that the label itself codes as active (for example an alcohol prep pad's isopropyl alcohol) are in the sheet by design; the kit is placed by what the label states (DRUG_PAGES_PLAN.md).",
+  "Ingredient names are shown as the label writes them, in capitals."
+ ],
+ "rule": "Pass if all 20 counted kits match (Clopper-Pearson two-sided 95% lower bound 0.832; one error gives 0.751). Fail with one or more errors. Incomplete if fewer than 20 kits are reviewable among the 30 drawn.",
+ "on_pass": "Drug pages may be shown, with kits placed as built; every label section keeps the label 'Taken from the label by script, not reviewed'.",
+ "on_fail": "No drug page is shown. The error kinds guide a new method version of the ingredient reader, which needs a new build and a new locked check on newly drawn kits.",
+ "record": "The completed review sheet is pinned as a data file; the check gets a dataset ledger use (checked_not_blind: kit examples were seen in the dry run of 11 December) and a findings line.",
+ "known_limits": [
+  "20 kits measure the reader on kits only at a coarse level: a pass is compatible with an error rate up to about 17% (95% lower bound 0.832).",
+  "297 labels have no active ingredient coded by UNII even in their parts; they are listed as unassigned and are outside this check."
+ ],
+ "before_lock": [
+  "Every step run on made-up labels (tests/test_label_pages.py and tests/test_kit_check.py).",
+  "The reader run, outside the build, on all 1,353 labels without spl-text-v1 ingredients and 1,500 others (dry run of 11 December); kits were seen there, so the check is not blind."
+ ]
+}

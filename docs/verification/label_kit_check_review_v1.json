@@ -1,0 +1,48 @@
+{
+  "schema_version": "label-kit-check-review-report-v1",
+  "check": "Kit ingredient check for the drug pages: active ingredients and moieties of kits (method spl-ingredients-v2)",
+  "date": "2026-12-11",
+  "plan": {
+    "file": "intelligence_store/data/label_kit_ingredients_check_plan_v1.json",
+    "sha256": "7fbcce040fb35922993b86bf52ed46dd7bc6f8da6dfb1d5e659996866a93e7af",
+    "locked_on": "2026-12-11"
+  },
+  "inputs": {
+    "build_report": {
+      "file": "intelligence_store/data/drug_pages_build_report_2026-12-11_v1.json",
+      "sha256": "b3265fc6cdd88e22d0939a729e3ccd0bced29bd1a11f43ce5b085900696e51e0"
+    },
+    "review_sheet": {
+      "file": "intelligence_store/data/label_kit_check_review_sheet_v1.json",
+      "sha256": "402d96f241713c8e56ea94359c9c0f0c744151fdfd9f90e52f6b841f67cfaddb",
+      "frame_size": 1168,
+      "seed": 20261211
+    },
+    "review_record": {
+      "file": "intelligence_store/data/label_kit_check_review_record_v1.json",
+      "sha256": "a7739453ac0cd124f11c0baebb758d21208a5ef26e2fa2d3d9a24789c7ffb44e",
+      "reviewed_by": "the owner",
+      "completed_on": "2026-12-11"
+    }
+  },
+  "result": {
+    "result": "pass",
+    "counted": 20,
+    "errors": 0,
+    "error_kinds": [],
+    "accuracy": 1.0,
+    "lower_bound_95": 0.8315665290169147,
+    "not_reviewable_used": 0
+  },
+  "rule": "Pass if all 20 counted kits match (Clopper-Pearson two-sided 95% lower bound 0.832).",
+  "all_30_reviewed": {
+    "match": 30,
+    "error": 0,
+    "not_reviewable": 0
+  },
+  "review_timing": "The review page was written to the owner's folder at about 16:09 UTC on 11 December and the completed record saved at 16:17 UTC: about 8 minutes for 30 kits. Recorded as a fact about the review, not a judgement of it.",
+  "commit_order": "Plan committed in 19a87c6, draw and review sheet in 632f817, this result after both.",
+  "not_blind": "The reader was run, before the plan, on all 1,353 labels without spl-text-v1 ingredients (a dry run of 11 December); kits in the frame were among them, and three kit placements were looked at. The reader was not changed after the dry run; the page index gained the kit cross-listing.",
+  "what_this_shows": "For 20 kits drawn from the 1,168 placed on the pages, and the 10 spares, the active ingredients and moieties read by spl-ingredients-v2 matched the label on DailyMed, and each kit was on the pages it belongs to, in every kit the owner compared. With 20 kits the 95% lower bound is 0.832: a pass is compatible with an error rate up to about 17%. It says nothing about the 297 labels with no coded active ingredient.",
+  "on_pass_per_plan": "Drug pages may be shown, with kits placed as built; every label section keeps the label 'Taken from the label by script, not reviewed'."
+}
