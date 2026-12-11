@@ -21,7 +21,7 @@ import re
 import sqlite3
 from pathlib import Path
 
-from .label_release import RELEASE_MANIFEST_SCHEMA, _Part, _listing_digest, label_members, sample_keys
+from .label_release import CURRENT_MANIFEST_SHA256, RELEASE_MANIFEST_SCHEMA, _Part, _listing_digest, label_members, sample_keys
 from .label_store import sha256_file
 from .spl_labels import ACTIVE_CLASS_CODES, NS, UNII, V3, SplError, _attr, _clean, parse_xml, xml_from_zip
 
@@ -32,6 +32,26 @@ GROUPS = (BRAND, AUTHORISED_GENERIC, GENERIC, OTHER)
 GROUP_TITLES = {BRAND: 'NDA and BLA labels', AUTHORISED_GENERIC: 'Authorised generics',
                 GENERIC: 'ANDA labels (generics)', OTHER: 'Other labels (unapproved, medical gases, export only and others)'}
 REVIEW_STATE = 'Taken from the label by script, not reviewed'
+
+# The page build of 11 December 2026 (owner's iMac). The report is pinned here; the pages database is on the MarloData
+# drive beside the label database and is identified by the index digest the report records.
+CURRENT_BUILD_REPORT = Path(__file__).parent / 'data' / 'drug_pages_build_report_2026-12-11_v1.json'
+CURRENT_BUILD_REPORT_SHA256 = 'b3265fc6cdd88e22d0939a729e3ccd0bced29bd1a11f43ce5b085900696e51e0'
+CURRENT_INDEX_DIGEST = 'c29e3bf41317668b2cd53af7dfa97085ad6c8cd93414539bea0adfe7b985bbe4'
+
+
+def load_build_report(path=CURRENT_BUILD_REPORT, expected=CURRENT_BUILD_REPORT_SHA256):
+    raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError('The drug pages build report is missing or changed.')
+    report = json.loads(raw)
+    if report['manifest']['sha256'] != CURRENT_MANIFEST_SHA256:
+        raise ValueError('The drug pages build report names a different release manifest.')
+    if report['index_digest'] != CURRENT_INDEX_DIGEST or report['gates']['v1_equality_failures'] \
+            or not report['gates']['sample_rebuild']['identical']:
+        raise ValueError('The drug pages build report does not record a passed build.')
+    return report
+
 
 SCHEMA = """
 CREATE TABLE label_ingredient_v2 (

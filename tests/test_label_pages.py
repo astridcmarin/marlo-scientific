@@ -196,6 +196,13 @@ class LabelPagesTests(unittest.TestCase):
         self.assertEqual(r['moieties_with_more_than_one_substance'], 1)
         self.assertEqual(r['pages_with_more_than_one_brand_application'], 1)
 
+    def test_pinned_build_report(self):
+        r = lp.load_build_report()
+        self.assertEqual((r['summary']['labels_read'], r['summary']['pages'], r['summary']['labels_placed'],
+                          r['summary']['labels_unassigned']), (55195, 2819, 52589, 297))
+        self.assertEqual(r['summary']['labels_placed'] + r['summary']['labels_unassigned'], 52886)  # set IDs in the release
+        self.assertEqual(r['method_version'], lp.METHOD_VERSION)
+
     def test_group_rules(self):
         self.assertEqual(lp.page_group(['ANDA', 'NDA']), 'brand')
         self.assertEqual(lp.page_group(['ANDA', 'NDA AUTHORIZED GENERIC']), 'authorised_generic')

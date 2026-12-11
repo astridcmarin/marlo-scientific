@@ -1,0 +1,65 @@
+{
+  "schema_version": "drug-pages-build-report-v1",
+  "built_on": "2026-12-11",
+  "method_version": "spl-ingredients-v2",
+  "index_version": "drug-page-index-v1",
+  "manifest": {
+    "file": "dailymed_rx_release_2026-12-10_v1.json",
+    "sha256": "de0bbe3fb8a91c0b1e3129a161296bf6501d942de3d06c2d188a574988adbe30"
+  },
+  "label_database": "labels_de0bbe3fb8a9.sqlite",
+  "database": {
+    "file": "pages_de0bbe3fb8a9_v1.sqlite",
+    "bytes": 38125568
+  },
+  "gates": {
+    "v1_equality_failures": 0,
+    "v1_equality_examples": [],
+    "sample_rebuild": {
+      "labels": 541,
+      "identical": true
+    }
+  },
+  "summary": {
+    "labels_read": 55195,
+    "kits_with_part_ingredients": 1223,
+    "labels_without_labeller_name": 4,
+    "ingredient_rows": 70130,
+    "distinct_substances": 3044,
+    "distinct_moieties": 2686,
+    "ingredient_rows_moiety_not_stated": 0,
+    "moieties_with_more_than_one_substance": 323,
+    "pages": 2819,
+    "single_moiety_pages": 1862,
+    "combination_pages": 957,
+    "labels_placed": 52589,
+    "labels_unassigned": 297,
+    "kits_on_combination_pages": 672,
+    "kit_listings_on_single_pages": 1313,
+    "pages_with_brand_label": 1963,
+    "pages_with_more_than_one_brand_application": 514,
+    "largest_pages": [
+      [
+        "OXYGEN",
+        1013
+      ],
+      [
+        "GABAPENTIN",
+        595
+      ],
+      [
+        "METOPROLOL",
+        479
+      ],
+      [
+        "DICLOFENAC",
+        465
+      ],
+      [
+        "METFORMIN",
+        455
+      ]
+    ]
+  },
+  "index_digest": "c29e3bf41317668b2cd53af7dfa97085ad6c8cd93414539bea0adfe7b985bbe4"
+}
