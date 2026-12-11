@@ -1,6 +1,6 @@
 # Drug pages from the label release: plan
 
-**Status (11 December 2026): approved by the owner ("i approve", 11 December), with both recommended options: one page per active moiety, salt forms grouped on it, and brand labels grouped by application number with the holder named later. Steps 1 to 3 are done (below); step 4, the kit check, is next.**
+**Status (11 December 2026): approved by the owner ("i approve", 11 December), with both recommended options: one page per active moiety, salt forms grouped on it, and brand labels grouped by application number with the holder named later. Steps 1 to 3 are done (below); the kit check plan is locked (step 4) and its draw is next.**
 
 The first release shows every US prescription label verbatim, one page per active ingredient, the original NDA or BLA holder's label first, with its review state ([decision 0007](decisions/0007-first-release-covers-every-us-labelled-drug.md)). The labels are in the database on the MarloData drive: 55,195 labels from the release of 9 December 2026, read by method `spl-text-v1`, which passed the label pilot ([ingest plan](LABEL_INGEST_PLAN.md)). This plan turns that database into pages.
 
@@ -40,7 +40,7 @@ The `spl-ingredients-v2` reader was run, outside the build, on all 1,353 labels 
 
 ## Check: kit ingredients (locked plan, owner review)
 
-The ingredient lists of kits are new reader output, and they decide which page a kit appears on. Before the pages are shown, a locked plan draws 20 kit labels at random. The owner compares each kit's active ingredients and moieties with its DailyMed page, and checks that the kit is listed on the page of each of its moieties. Pass: 20 of 20 correct, a one-sided 95% lower bound of 0.86. Otherwise the reader is fixed and a new sample is drawn. The plan is registered in the dataset ledger and the findings file before the draw, as the label pilot was. Non-kit labels are covered by the equality gate above, not by review.
+The ingredient lists of kits are new reader output, and they decide which page a kit appears on. Before the pages are shown, a locked plan draws 20 kit labels at random. The owner compares each kit's active ingredients and moieties with its DailyMed page, and checks that the kit is listed on the page of each of its moieties. Pass: 20 of 20 correct (Clopper–Pearson two-sided 95% lower bound 0.832, the convention of the label pilot). Otherwise the reader is fixed and a new sample is drawn. The plan is registered in the dataset ledger and the findings file before the draw, as the label pilot was. Non-kit labels are covered by the equality gate above, not by review.
 
 ## Pages
 
@@ -69,7 +69,7 @@ Once the kit check passes, their AI-written safety and interaction summaries are
    ```
 
    **Done (11 December):** both gates passed (no label differs from `spl-text-v1`; the 1% sample of 541 labels rebuilt identically). 55,195 labels read; 1,223 kits with ingredients in their parts; 2,686 distinct moieties from 3,044 substances (323 moieties have more than one salt form or substance). **2,819 pages: 1,862 single moieties, 957 combinations.** 52,589 set IDs placed (newest version each), 297 unassigned (no active ingredient coded); 672 kits on combination pages, listed 1,313 times on single-moiety pages. 1,963 pages have an NDA or BLA label; 514 have more than one brand application. Largest pages: oxygen (1,013 labels), gabapentin, metoprolol, diclofenac, metformin. The pages database (38 MB) is on the drive; the report is pinned (`data/drug_pages_build_report_2026-12-11_v1.json`, `label_pages.load_build_report`). Add `label-pages` to the backup copy.
-4. Kit check: plan locked and committed, draw, owner review, result committed (two commits).
+4. Kit check: **plan locked 11 December** (`data/label_kit_ingredients_check_plan_v1.json`, `intelligence_store/kit_check.py`: seed 20261211, 30 kits drawn, first 20 reviewable counted, pass only if all 20 match); then the draw, the owner's review, and the result committed after the plan.
 5. Pages, the review state, and the catalogue summaries replaced.
 
 ## Not in this plan
