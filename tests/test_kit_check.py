@@ -38,6 +38,18 @@ class KitCheckTests(unittest.TestCase):
         self.assertEqual(sorted(i['name'] for i in acc['active_ingredients']), ['ISOPROPYL ALCOHOL', 'METOPROLOL TARTRATE'])
         self.assertTrue(acc['compare_with'].endswith(f'version={acc["version"]}'))
 
+    def test_pinned_draw(self):
+        sheet = kc.load_review_sheet()
+        self.assertEqual([it['draw'] for it in sheet['items']], list(range(1, 31)))
+        self.assertEqual(sheet['frame_size'], 1168)
+        self.assertEqual(len({it['set_id'] for it in sheet['items']}), 30)
+        for it in sheet['items']:
+            self.assertIsNone(it['verdict'])
+            self.assertTrue(it['active_ingredients'])
+        # in_kit_part records where the reader first met an ingredient: a kit whose parts repeat a product's ingredient
+        # (a starter pack, draws 10, 22 and 27) shows it as found in the product.
+        self.assertEqual(sum(1 for it in sheet['items'] if not any(i['in_kit_part'] for i in it['active_ingredients'])), 3)
+
     def test_rule(self):
         items = [{'draw': i, 'verdict': 'match', 'error_kind': None} for i in range(1, 31)]
         self.assertEqual(kc.evaluate(items)['result'], 'pass')

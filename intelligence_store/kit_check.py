@@ -14,6 +14,9 @@ from .label_pilot import lower_bound
 PLAN_FILE = 'label_kit_ingredients_check_plan_v1.json'
 PLAN_PATH = Path(__file__).parent / 'data' / PLAN_FILE
 PLAN_SHA256 = '7fbcce040fb35922993b86bf52ed46dd7bc6f8da6dfb1d5e659996866a93e7af'  # locked 11 December 2026
+# The draw of 11 December 2026 (after the plan was committed), with the review sheet built from it.
+REVIEW_SHEET_PATH = Path(__file__).parent / 'data' / 'label_kit_check_review_sheet_v1.json'
+REVIEW_SHEET_SHA256 = '402d96f241713c8e56ea94359c9c0f0c744151fdfd9f90e52f6b841f67cfaddb'
 SEED = 20261211
 N_REVIEW = 20
 N_SPARE = 10
@@ -26,6 +29,16 @@ def load_plan(path=PLAN_PATH, expected=None):
     if hashlib.sha256(raw).hexdigest() != (expected or PLAN_SHA256):
         raise ValueError('The kit ingredient check plan is missing or changed.')
     return json.loads(raw)
+
+
+def load_review_sheet(path=REVIEW_SHEET_PATH, expected=REVIEW_SHEET_SHA256):
+    raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError('The kit check review sheet is missing or changed.')
+    sheet = json.loads(raw)
+    if sheet['plan_sha256'] != PLAN_SHA256 or sheet['seed'] != SEED:
+        raise ValueError('The review sheet was not drawn under the locked plan.')
+    return sheet
 
 
 def kit_frame(con):

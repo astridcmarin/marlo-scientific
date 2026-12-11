@@ -1,0 +1,1098 @@
+{
+ "schema_version": "label-kit-check-review-sheet-v1",
+ "plan_sha256": "7fbcce040fb35922993b86bf52ed46dd7bc6f8da6dfb1d5e659996866a93e7af",
+ "build_report_sha256": "b3265fc6cdd88e22d0939a729e3ccd0bced29bd1a11f43ce5b085900696e51e0",
+ "index_digest": "c29e3bf41317668b2cd53af7dfa97085ad6c8cd93414539bea0adfe7b985bbe4",
+ "drawn_on": "2026-12-11",
+ "seed": 20261211,
+ "method": "kit_check.draw_kits and kit_check.review_sheet, run on the owner's iMac against the pages and label databases on the MarloData drive",
+ "frame_size": 1168,
+ "counted": "the first 20 reviewable kits in draw order; draws 21 to 30 are spares",
+ "items": [
+  {
+   "draw": 1,
+   "set_id": "d9d2d0a1-b336-40ee-b4cc-b3d876ca91b9",
+   "version": 10,
+   "label_title": "These highlights do not include all the information needed to use TRI-LO-MILI® safely and effectively. See full prescribing information for TRI-LO-MILI.\nTRI-LO-MILI (norgestimate and ethinyl estradiol) tablets for oral use\nInitial U.S. Approval: 1989",
+   "labeller": "Aurobindo Pharma Limited",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA205762"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "C291HFX4DY",
+     "name": "NORGESTIMATE",
+     "moiety_unii": "C291HFX4DY",
+     "moiety_name": "NORGESTIMATE",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "ETHINYL ESTRADIOL and NORGESTIMATE",
+   "also_listed_on": [],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d9d2d0a1-b336-40ee-b4cc-b3d876ca91b9&version=10",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 2,
+   "set_id": "3de6bb95-3673-45c4-bf11-90ec858c37d9",
+   "version": 12,
+   "label_title": "Lidocaine Patch and Menthol",
+   "labeller": "V2 Pharma, LLC",
+   "marketing_categories": [
+    "UNAPPROVED DRUG OTHER"
+   ],
+   "application_numbers": [],
+   "active_ingredients": [
+    {
+     "unii": "98PI200987",
+     "name": "LIDOCAINE",
+     "moiety_unii": "98PI200987",
+     "moiety_name": "LIDOCAINE",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "L7T10EIP3A",
+     "name": "menthol",
+     "moiety_unii": "L7T10EIP3A",
+     "moiety_name": "MENTHOL",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "LIDOCAINE and MENTHOL",
+   "also_listed_on": [
+    "LIDOCAINE"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3de6bb95-3673-45c4-bf11-90ec858c37d9&version=12",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 3,
+   "set_id": "2b698784-a57e-0df4-e054-00144ff88e88",
+   "version": 1,
+   "label_title": "",
+   "labeller": "Patchwerx Labs, Inc.",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA088042"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "92RU3N3Y1O",
+     "name": "DIMETHICONE",
+     "moiety_unii": "92RU3N3Y1O",
+     "moiety_name": "DIMETHICONE",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "F446C597KA",
+     "name": "TRIAMCINOLONE ACETONIDE",
+     "moiety_unii": "F446C597KA",
+     "moiety_name": "TRIAMCINOLONE ACETONIDE",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "DIMETHICONE and TRIAMCINOLONE ACETONIDE",
+   "also_listed_on": [
+    "TRIAMCINOLONE ACETONIDE"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=2b698784-a57e-0df4-e054-00144ff88e88&version=1",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 4,
+   "set_id": "822e56c6-562f-4299-bf4f-eaee0c0f2b7a",
+   "version": 14,
+   "label_title": "These highlights do not include all the information needed to use RIVELSA safely and effectively. See full prescribing information for RIVELSA.\nRIVELSA^(®) (levonorgestrel/ethinyl estradiol and ethinyl estradiol) tablets, for oral use\nInitial U.S. Approval: 1982",
+   "labeller": "Teva Pharmaceuticals USA, Inc.",
+   "marketing_categories": [
+    "NDA AUTHORIZED GENERIC"
+   ],
+   "application_numbers": [
+    "NDA204061"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "5W7SIA7YZW",
+     "name": "LEVONORGESTREL",
+     "moiety_unii": "5W7SIA7YZW",
+     "moiety_name": "LEVONORGESTREL",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "ETHINYL ESTRADIOL and LEVONORGESTREL",
+   "also_listed_on": [
+    "LEVONORGESTREL"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=822e56c6-562f-4299-bf4f-eaee0c0f2b7a&version=14",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 5,
+   "set_id": "82a170b6-fd2c-48ad-97dc-bd4e9c85f53e",
+   "version": 1,
+   "label_title": "Diclostream",
+   "labeller": "Upstream Pharma, LLC",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA203818"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "QTG126297Q",
+     "name": "DICLOFENAC SODIUM",
+     "moiety_unii": "144O8QL0L1",
+     "moiety_name": "DICLOFENAC",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "L7T10EIP3A",
+     "name": "MENTHOL, UNSPECIFIED FORM",
+     "moiety_unii": "L7T10EIP3A",
+     "moiety_name": "MENTHOL",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "DICLOFENAC and MENTHOL",
+   "also_listed_on": [
+    "DICLOFENAC"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=82a170b6-fd2c-48ad-97dc-bd4e9c85f53e&version=1",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 6,
+   "set_id": "b2a5b110-7537-4ffc-bf0a-f0fe13379c9d",
+   "version": 9,
+   "label_title": "These highlights do not include all the information needed to use MESALAMINE RECTAL SUSPENSION ENEMA safely and effectively. See full prescribing information for MESALAMINE RECTAL SUSPENSION ENEMA.\nMESALAMINE rectal suspension enema\nInitial U.S. Approval: 1987",
+   "labeller": "Padagis Israel Pharmaceuticals Ltd",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA076751"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "4Q81I59GXC",
+     "name": "MESALAMINE",
+     "moiety_unii": "4Q81I59GXC",
+     "moiety_name": "MESALAMINE",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "MESALAMINE",
+   "also_listed_on": [],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b2a5b110-7537-4ffc-bf0a-f0fe13379c9d&version=9",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 7,
+   "set_id": "b716fd2a-b186-447a-85bd-6302284d14e5",
+   "version": 8,
+   "label_title": "Pimtrea^(TM)\n^()\nDesogestrel and Ethinyl Estradiol Tablets, USP and Ethinyl Estradiol Tablets, USP 0.15 mg/0.02 mg and 0.01 mg",
+   "labeller": "Northstar Rx LLC",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA091247"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "81K9V7M3A3",
+     "name": "DESOGESTREL",
+     "moiety_unii": "81K9V7M3A3",
+     "moiety_name": "DESOGESTREL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "DESOGESTREL and ETHINYL ESTRADIOL",
+   "also_listed_on": [],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b716fd2a-b186-447a-85bd-6302284d14e5&version=8",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 8,
+   "set_id": "35c00546-6e31-1b2c-e063-6294a90a2f35",
+   "version": 1,
+   "label_title": "59088-700 LIDOCAINE HCL 3%- HYDROCORTISONE ACETATE 1%",
+   "labeller": "PureTek Corporation",
+   "marketing_categories": [
+    "UNAPPROVED DRUG OTHER"
+   ],
+   "application_numbers": [],
+   "active_ingredients": [
+    {
+     "unii": "3X7931PO74",
+     "name": "HYDROCORTISONE ACETATE",
+     "moiety_unii": "WI4X0X7BPJ",
+     "moiety_name": "HYDROCORTISONE",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "V13007Z41A",
+     "name": "LIDOCAINE HYDROCHLORIDE",
+     "moiety_unii": "98PI200987",
+     "moiety_name": "LIDOCAINE",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "HYDROCORTISONE and LIDOCAINE",
+   "also_listed_on": [
+    "HYDROCORTISONE",
+    "LIDOCAINE"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=35c00546-6e31-1b2c-e063-6294a90a2f35&version=1",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 9,
+   "set_id": "5f0b397c-256a-0163-35c7-e9401705b439",
+   "version": 101,
+   "label_title": "These highlights do not include all the information needed to use LOJAIMIESS safely and effectively. See full prescribing information for LOJAIMIESS.\nLOJAIMIESS® (levonorgestrel and ethinyl estradiol tablets, USP and ethinyl estradiol tablets, USP), for oral use\nInitial U.S. Approval: 1982",
+   "labeller": "Xiromed, LLC.",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA205131"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "5W7SIA7YZW",
+     "name": "LEVONORGESTREL",
+     "moiety_unii": "5W7SIA7YZW",
+     "moiety_name": "LEVONORGESTREL",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "ETHINYL ESTRADIOL and LEVONORGESTREL",
+   "also_listed_on": [
+    "LEVONORGESTREL"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5f0b397c-256a-0163-35c7-e9401705b439&version=101",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 10,
+   "set_id": "beb528b7-dea2-4fec-b0d4-58d4e83d746b",
+   "version": 3,
+   "label_title": "Junel^(®) 21 Day\n(norethindrone acetate and ethinyl estradiol tablets, USP)\nJunel ^(®) Fe 28 Day\n(norethindrone acetate and ethinyl estradiol tablets, USP and ferrous fumarate tablets*)\n*Ferrous fumarate tablets are not USP for dissolution and assay.",
+   "labeller": "Physicians Total Care, Inc.",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA076064",
+    "ANDA076081",
+    "ANDA076381"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 0
+    },
+    {
+     "unii": "9S44LIC7OJ",
+     "name": "NORETHINDRONE ACETATE",
+     "moiety_unii": "T18F433X4S",
+     "moiety_name": "NORETHINDRONE",
+     "in_kit_part": 0
+    }
+   ],
+   "placed_on_page": "ETHINYL ESTRADIOL and NORETHINDRONE",
+   "also_listed_on": [
+    "NORETHINDRONE"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=beb528b7-dea2-4fec-b0d4-58d4e83d746b&version=3",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 11,
+   "set_id": "5c32df04-cf50-45d5-9260-308ba585c407",
+   "version": 3,
+   "label_title": "Fossaoprin SPG2 Injection System",
+   "labeller": "IT3 Medical LLC",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA088327"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "7TQO7W3VT8",
+     "name": "BUPIVACAINE HYDROCHLORIDE",
+     "moiety_unii": "Y8335394RO",
+     "moiety_name": "BUPIVACAINE",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "ND2M416302",
+     "name": "ISOPROPYL ALCOHOL",
+     "moiety_unii": "ND2M416302",
+     "moiety_name": "ISOPROPYL ALCOHOL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "V13007Z41A",
+     "name": "LIDOCAINE HYDROCHLORIDE",
+     "moiety_unii": "98PI200987",
+     "moiety_name": "LIDOCAINE",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "BUPIVACAINE and ISOPROPYL ALCOHOL and LIDOCAINE",
+   "also_listed_on": [
+    "BUPIVACAINE",
+    "LIDOCAINE"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5c32df04-cf50-45d5-9260-308ba585c407&version=3",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 12,
+   "set_id": "d9c291e0-cd0d-43d2-87b4-defefd531942",
+   "version": 3,
+   "label_title": "These highlights do not include all the information needed to use CERETEC safely and effectively. See full prescribing information for CERETEC.\nCERETEC (kit for the preparation of technetium Tc 99m exametazime injection) for intravenous use.\nInitial U.S. Approval: 1988",
+   "labeller": "Medi-Physics, Inc. dba GE Healthcare",
+   "marketing_categories": [
+    "NDA"
+   ],
+   "application_numbers": [
+    "NDA019829"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "EVS87XF13W",
+     "name": "Cobaltous Chloride",
+     "moiety_unii": "AI1MR454XG",
+     "moiety_name": "COBALTOUS CATION",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "3B744AG22N",
+     "name": "Technetium Tc-99m Exametazime",
+     "moiety_unii": "3B744AG22N",
+     "moiety_name": "Technetium Tc-99m Exametazime",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "COBALTOUS CATION and TECHNETIUM TC-99M EXAMETAZIME",
+   "also_listed_on": [
+    "TECHNETIUM TC-99M EXAMETAZIME"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d9c291e0-cd0d-43d2-87b4-defefd531942&version=3",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 13,
+   "set_id": "61207a91-8b3c-4231-b98f-3cb9f4a4be09",
+   "version": 10,
+   "label_title": "Aubra EQ®\n(Levonorgestrel and Ethinyl Estradiol Tablets USP) 0.1 mg/0.02 mg\nRx only\nPatients should be counseled that oral contraceptives do not protect against transmission of HIV (AIDS) and other sexually transmitted diseases (STDs) such as chlamydia, genital herpes, genital warts, gonorrhea, hepatitis B, and syphilis.",
+   "labeller": "Afaxys Pharma, LLC",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA206886"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "5W7SIA7YZW",
+     "name": "LEVONORGESTREL",
+     "moiety_unii": "5W7SIA7YZW",
+     "moiety_name": "LEVONORGESTREL",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "ETHINYL ESTRADIOL and LEVONORGESTREL",
+   "also_listed_on": [
+    "LEVONORGESTREL"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=61207a91-8b3c-4231-b98f-3cb9f4a4be09&version=10",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 14,
+   "set_id": "96af95c4-ed8b-450b-920b-bc12678f3584",
+   "version": 2,
+   "label_title": "These highlights do not include all the information needed to use YASMIN safely and effectively. See full prescribing information for YASMIN.\nYASMIN (drospirenone/\nethinyl\nestradiol) tablets, for oral use\nInitial U.S. Approval: 2001",
+   "labeller": "Physicians Total Care, Inc.",
+   "marketing_categories": [
+    "NDA"
+   ],
+   "application_numbers": [
+    "NDA021098"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "N295J34A25",
+     "name": "DROSPIRENONE",
+     "moiety_unii": "N295J34A25",
+     "moiety_name": "DROSPIRENONE",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "DROSPIRENONE and ETHINYL ESTRADIOL",
+   "also_listed_on": [
+    "DROSPIRENONE"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=96af95c4-ed8b-450b-920b-bc12678f3584&version=2",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 15,
+   "set_id": "3c247e9d-fff8-40e8-a9d3-88adee3426e2",
+   "version": 1,
+   "label_title": "Zenchent® 0.4/35 (Norethindrone and Ethinyl Estradiol Tablets USP, 0.4 mg/0.035 mg, 28-Day)",
+   "labeller": "Physicians Total Care, Inc.",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA078323"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "T18F433X4S",
+     "name": "NORETHINDRONE",
+     "moiety_unii": "T18F433X4S",
+     "moiety_name": "NORETHINDRONE",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "ETHINYL ESTRADIOL and NORETHINDRONE",
+   "also_listed_on": [
+    "NORETHINDRONE"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3c247e9d-fff8-40e8-a9d3-88adee3426e2&version=1",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 16,
+   "set_id": "de9a2d1b-15f6-453f-b36b-1c2a43c4918d",
+   "version": 11,
+   "label_title": "Rx only",
+   "labeller": "Northstar Rx LLC",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA091234"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "81K9V7M3A3",
+     "name": "DESOGESTREL",
+     "moiety_unii": "81K9V7M3A3",
+     "moiety_name": "DESOGESTREL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "DESOGESTREL and ETHINYL ESTRADIOL",
+   "also_listed_on": [],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=de9a2d1b-15f6-453f-b36b-1c2a43c4918d&version=11",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 17,
+   "set_id": "9e8e429c-1960-4acd-8bc5-5002d4c6a6ac",
+   "version": 1,
+   "label_title": "Aviane^(®) - 28 DAY\n(levonorgestrel and ethinyl estradiol tablets, USP)",
+   "labeller": "Rebel Distributors Corp",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA075796"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "5W7SIA7YZW",
+     "name": "LEVONORGESTREL",
+     "moiety_unii": "5W7SIA7YZW",
+     "moiety_name": "LEVONORGESTREL",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "ETHINYL ESTRADIOL and LEVONORGESTREL",
+   "also_listed_on": [
+    "LEVONORGESTREL"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9e8e429c-1960-4acd-8bc5-5002d4c6a6ac&version=1",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 18,
+   "set_id": "3c627313-948f-4867-b64a-8e9adc40c405",
+   "version": 1,
+   "label_title": "Pro-C-Dure 6 Kit",
+   "labeller": "Asclemed USA, Inc.",
+   "marketing_categories": [
+    "UNAPPROVED DRUG OTHER"
+   ],
+   "application_numbers": [],
+   "active_ingredients": [
+    {
+     "unii": "F446C597KA",
+     "name": "TRIAMCINOLONE ACETONIDE",
+     "moiety_unii": "F446C597KA",
+     "moiety_name": "TRIAMCINOLONE ACETONIDE",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "TRIAMCINOLONE ACETONIDE",
+   "also_listed_on": [],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3c627313-948f-4867-b64a-8e9adc40c405&version=1",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 19,
+   "set_id": "1f3ead9b-4794-4e5d-e063-6394a90ad049",
+   "version": 1,
+   "label_title": "Chateal EQ\n^(®)(Levonorgestrel and Ethinyl Estradiol Tablets USP, 0.15 mg/0.03 mg)\nRx only",
+   "labeller": "Redpharm Drug",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA206866"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "5W7SIA7YZW",
+     "name": "LEVONORGESTREL",
+     "moiety_unii": "5W7SIA7YZW",
+     "moiety_name": "LEVONORGESTREL",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "ETHINYL ESTRADIOL and LEVONORGESTREL",
+   "also_listed_on": [
+    "LEVONORGESTREL"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1f3ead9b-4794-4e5d-e063-6394a90ad049&version=1",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 20,
+   "set_id": "89a98b7c-d36b-6016-e053-2a95a90aa31b",
+   "version": 1,
+   "label_title": "",
+   "labeller": "NuCare Pharmaceuticals,Inc.",
+   "marketing_categories": [
+    "NDA AUTHORIZED GENERIC"
+   ],
+   "application_numbers": [
+    "NDA020554"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "143NQ3779B",
+     "name": "CALCIPOTRIENE",
+     "moiety_unii": "143NQ3779B",
+     "moiety_name": "CALCIPOTRIENE",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "92RU3N3Y1O",
+     "name": "DIMETHICONE",
+     "moiety_unii": "92RU3N3Y1O",
+     "moiety_name": "DIMETHICONE",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "CALCIPOTRIENE and DIMETHICONE",
+   "also_listed_on": [
+    "CALCIPOTRIENE"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=89a98b7c-d36b-6016-e053-2a95a90aa31b&version=1",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 21,
+   "set_id": "76f677b5-48f0-4fda-90c5-34756d7ea87b",
+   "version": 1,
+   "label_title": "These highlights do not include all the information needed to use Seasonique safely and effectively. See full prescribing information for Seasonique.\nSeasonique (levonorgestrel/ethinyl estradiol tablets and ethinyl estradiol tablets) for oral use\nInitial U.S. Approval: 1982",
+   "labeller": "Physicians Total Care, Inc.",
+   "marketing_categories": [
+    "NDA"
+   ],
+   "application_numbers": [
+    "NDA021840"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "5W7SIA7YZW",
+     "name": "LEVONORGESTREL",
+     "moiety_unii": "5W7SIA7YZW",
+     "moiety_name": "LEVONORGESTREL",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "ETHINYL ESTRADIOL and LEVONORGESTREL",
+   "also_listed_on": [
+    "LEVONORGESTREL"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=76f677b5-48f0-4fda-90c5-34756d7ea87b&version=1",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 22,
+   "set_id": "9e5c0ef3-3179-4d7b-bc76-901473c73ce8",
+   "version": 23,
+   "label_title": "These highlights do not include all the information needed to use VARENICLINE TABLETS safely and effectively. See full prescribing information for VARENICLINE TABLETS.\nVARENICLINE tablets, for oral use\nInitial U.S. Approval: 2006",
+   "labeller": "Par Health USA, LLC",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA201785"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "82269ASB48",
+     "name": "VARENICLINE TARTRATE",
+     "moiety_unii": "W6HS99O8ZO",
+     "moiety_name": "VARENICLINE",
+     "in_kit_part": 0
+    }
+   ],
+   "placed_on_page": "VARENICLINE",
+   "also_listed_on": [],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9e5c0ef3-3179-4d7b-bc76-901473c73ce8&version=23",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 23,
+   "set_id": "829e3bd1-fb1c-4613-9db3-9a89ef8e2c0c",
+   "version": 11,
+   "label_title": "These highlights do not include all the information needed to use BUPIVACAINE HYDROCHLORIDE INJECTION safely and effectively. See full prescribing information for BUPIVACAINE HYDROCHLORIDE INJECTION.\nBUPIVACAINE HYDROCHLORIDE injection, for infiltration, perineural, caudal, epidural, or retrobulbar use\nInitial U.S. Approval: 1972",
+   "labeller": "Asclemed USA, Inc.",
+   "marketing_categories": [
+    "UNAPPROVED DRUG OTHER"
+   ],
+   "application_numbers": [],
+   "active_ingredients": [
+    {
+     "unii": "7TQO7W3VT8",
+     "name": "BUPIVACAINE HYDROCHLORIDE",
+     "moiety_unii": "Y8335394RO",
+     "moiety_name": "BUPIVACAINE",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "V13007Z41A",
+     "name": "LIDOCAINE HYDROCHLORIDE",
+     "moiety_unii": "98PI200987",
+     "moiety_name": "LIDOCAINE",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "85H0HZU99M",
+     "name": "POVIDONE-IODINE",
+     "moiety_unii": "9679TC07X4",
+     "moiety_name": "IODINE",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "F446C597KA",
+     "name": "TRIAMCINOLONE ACETONIDE",
+     "moiety_unii": "F446C597KA",
+     "moiety_name": "TRIAMCINOLONE ACETONIDE",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "BUPIVACAINE and IODINE and LIDOCAINE and TRIAMCINOLONE ACETONIDE",
+   "also_listed_on": [
+    "BUPIVACAINE",
+    "IODINE",
+    "LIDOCAINE",
+    "TRIAMCINOLONE ACETONIDE"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=829e3bd1-fb1c-4613-9db3-9a89ef8e2c0c&version=11",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 24,
+   "set_id": "151048e4-849c-4a66-bf18-c0351e8eefeb",
+   "version": 4,
+   "label_title": "These highlights do not include all the information needed to use DROSPIRENONE AND ETHINYL ESTRADIOL TABLETS safely and effectively. See full prescribing information for DROSPIRENONE AND ETHINYL ESTRADIOL tablets.\nDROSPIRENONE AND ETHINYL ESTRADIOL tablets, for oral use\nInitial U.S. Approval: 2001",
+   "labeller": "Proficient Rx LP",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA204296"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "N295J34A25",
+     "name": "DROSPIRENONE",
+     "moiety_unii": "N295J34A25",
+     "moiety_name": "DROSPIRENONE",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "DROSPIRENONE and ETHINYL ESTRADIOL",
+   "also_listed_on": [
+    "DROSPIRENONE"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=151048e4-849c-4a66-bf18-c0351e8eefeb&version=4",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 25,
+   "set_id": "9c008384-379d-48d3-b5a5-9809ed0f655c",
+   "version": 5,
+   "label_title": "These highlights do not include all the information needed to use EBANGA™ safely and effectively. See full prescribing information for EBANGA.\nEBANGA (ansuvimab-zykl) for injection, for intravenous use\nInitial U.S. Approval: 2020",
+   "labeller": "Ridgeback Biotherapeutics, LP",
+   "marketing_categories": [
+    "BLA"
+   ],
+   "application_numbers": [
+    "BLA761172"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "TG8IQ19NG2",
+     "name": "ANSUVIMAB",
+     "moiety_unii": "TG8IQ19NG2",
+     "moiety_name": "ANSUVIMAB",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "ANSUVIMAB",
+   "also_listed_on": [],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9c008384-379d-48d3-b5a5-9809ed0f655c&version=5",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 26,
+   "set_id": "752f525e-1838-4058-9ab7-2c2d91f86dfd",
+   "version": 12,
+   "label_title": "Kurvelo&trade; (levonorgestrel and ethinyl estradiol tablets USP, 0.15 mg/30 mcg)Rx only",
+   "labeller": "Lupin Pharmaceuticals, Inc.",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA091408"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "5W7SIA7YZW",
+     "name": "LEVONORGESTREL",
+     "moiety_unii": "5W7SIA7YZW",
+     "moiety_name": "LEVONORGESTREL",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "ETHINYL ESTRADIOL and LEVONORGESTREL",
+   "also_listed_on": [
+    "LEVONORGESTREL"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=752f525e-1838-4058-9ab7-2c2d91f86dfd&version=12",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 27,
+   "set_id": "82ef58ef-ce46-434e-bf99-89fce51094f1",
+   "version": 6,
+   "label_title": "These highlights do not include all the information needed to use TOLVAPTAN TABLETS safely and effectively. See full prescribing information for TOLVAPTAN TABLETS.\nTOLVAPTAN tablets, for oral use\nInitial U.S. Approval: 2009",
+   "labeller": "Ascend Laboratories, LLC",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA220147"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "21G72T1950",
+     "name": "Tolvaptan",
+     "moiety_unii": "21G72T1950",
+     "moiety_name": "Tolvaptan",
+     "in_kit_part": 0
+    }
+   ],
+   "placed_on_page": "TOLVAPTAN",
+   "also_listed_on": [],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=82ef58ef-ce46-434e-bf99-89fce51094f1&version=6",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 28,
+   "set_id": "4ade84c1-e172-443f-aac7-0e8407aaa7de",
+   "version": 8,
+   "label_title": "NYLIA 7/7/7",
+   "labeller": "A-S Medication Solutions",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA207054"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "T18F433X4S",
+     "name": "NORETHINDRONE",
+     "moiety_unii": "T18F433X4S",
+     "moiety_name": "NORETHINDRONE",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "ETHINYL ESTRADIOL and NORETHINDRONE",
+   "also_listed_on": [
+    "NORETHINDRONE"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4ade84c1-e172-443f-aac7-0e8407aaa7de&version=8",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 29,
+   "set_id": "3c1e14e6-476b-4f40-b231-69662f543867",
+   "version": 3,
+   "label_title": "Obagi Nu-Derm Clear\n(Hydroquinone USP, 4%)\nSkin Bleaching Cream\nObagi Nu-Derm Blender^(®)\n(Hydroquinone USP, 4%)\nSkin Bleaching Cream\nObagi Nu-Derm Sunfader^(®)\n(Hydroquinone USP, 4%,\nOctinoxate USP, 7.5%\nand Oxybenzone USP, 5.5%)\nSkin Bleaching Cream with Sunscreens",
+   "labeller": "Obagi Cosmeceuticals LLC",
+   "marketing_categories": [
+    "UNAPPROVED DRUG OTHER"
+   ],
+   "application_numbers": [],
+   "active_ingredients": [
+    {
+     "unii": "XV74C1N1AE",
+     "name": "HYDROQUINONE",
+     "moiety_unii": "XV74C1N1AE",
+     "moiety_name": "HYDROQUINONE",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "4Y5P7MUD51",
+     "name": "OCTINOXATE",
+     "moiety_unii": "4Y5P7MUD51",
+     "moiety_name": "OCTINOXATE",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "SOI2LOH54Z",
+     "name": "ZINC OXIDE",
+     "moiety_unii": "SOI2LOH54Z",
+     "moiety_name": "ZINC OXIDE",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "HYDROQUINONE and OCTINOXATE and ZINC OXIDE",
+   "also_listed_on": [
+    "HYDROQUINONE",
+    "OCTINOXATE"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3c1e14e6-476b-4f40-b231-69662f543867&version=3",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 30,
+   "set_id": "5c5f2307-8679-4e34-9bcd-c22219b14a15",
+   "version": 3,
+   "label_title": "Blisovi^(TM) Fe 1.5/30\n(norethindrone acetate and ethinyl estradiol tablets USP and ferrous fumarate tablets*)\n1.5 mg/0.03 mg\n*Ferrous fumarate tablets are not USP for dissolution",
+   "labeller": "Lupin Pharmaceuticals, Inc.",
+   "marketing_categories": [
+    "ANDA"
+   ],
+   "application_numbers": [
+    "ANDA201585"
+   ],
+   "active_ingredients": [
+    {
+     "unii": "423D2T571U",
+     "name": "ETHINYL ESTRADIOL",
+     "moiety_unii": "423D2T571U",
+     "moiety_name": "ETHINYL ESTRADIOL",
+     "in_kit_part": 1
+    },
+    {
+     "unii": "9S44LIC7OJ",
+     "name": "NORETHINDRONE ACETATE",
+     "moiety_unii": "T18F433X4S",
+     "moiety_name": "NORETHINDRONE",
+     "in_kit_part": 1
+    }
+   ],
+   "placed_on_page": "ETHINYL ESTRADIOL and NORETHINDRONE",
+   "also_listed_on": [
+    "NORETHINDRONE"
+   ],
+   "compare_with": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5c5f2307-8679-4e34-9bcd-c22219b14a15&version=3",
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  }
+ ]
+}
