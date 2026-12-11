@@ -17,6 +17,7 @@ SUBFOLDERS = {
     'openfda': ('dailymed', 'openfda'),
     'manifests': ('manifests',),
     'label_db': ('label-db',),
+    'label_pages': ('label-pages',),
 }
 
 

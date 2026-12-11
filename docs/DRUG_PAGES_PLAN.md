@@ -1,6 +1,6 @@
 # Drug pages from the label release: plan
 
-**Status (10 December 2026): proposed, for the owner's approval.** Nothing in this plan has been built.
+**Status (11 December 2026): approved by the owner ("i approve", 11 December), with both recommended options: one page per active moiety, salt forms grouped on it, and brand labels grouped by application number with the holder named later. Steps 1 and 2 are done (below); step 3, the build on the iMac, is next.**
 
 The first release shows every US prescription label verbatim, one page per active ingredient, the original NDA or BLA holder's label first, with its review state ([decision 0007](decisions/0007-first-release-covers-every-us-labelled-drug.md)). The labels are in the database on the MarloData drive: 55,195 labels from the release of 9 December 2026, read by method `spl-text-v1`, which passed the label pilot ([ingest plan](LABEL_INGEST_PLAN.md)). This plan turns that database into pages.
 
@@ -14,14 +14,14 @@ The first release shows every US prescription label verbatim, one page per activ
 
 The section text, the counts and the pilot result are unaffected by the two gaps above. Both affect only which page a label is listed on.
 
-## Decisions for the owner (recommended option first)
+## Decisions (the owner chose the recommended option for both, 11 December)
 
 1. **Page unit: active moiety (recommended) or ingredient substance as now.** By moiety, a drug's salt forms and esters share one page (metoprolol tartrate and metoprolol succinate on the metoprolol page, shown as separate groups); by substance, each salt has its own page. Moiety matches how trials name drugs, so it also helps trial links (decision 0010). It needs the ingredient pass below.
 2. **Brand label first: by application number, holder named later (recommended), or guess the holder now.** The release does not say which labeller holds an application; repackagers carry the same NDA or BLA number. The page groups NDA and BLA labels by application number, newest first, and says the holder is not yet identified. The holder is named when the approval history (Drugs@FDA, roadmap item 5 of 8 December) is added. Guessing from labeller names is not offered.
 
 ## Build
 
-1. **Ingredient pass, method `spl-ingredients-v2` (iMac, about 30 minutes).** It re-reads every label in the pinned manifest, checksums first, and records for each label: active ingredients from products and kit parts, each ingredient's active moiety (UNII and name), and the labeller's name. Rows go to a new database on the drive, `MarloData/marlo/label-pages/pages_de0bbe3fb8a9_v1.sqlite`, insert-only like the label tables. The 3.9 GB label database is not changed, so its backup stays valid.
+1. **Ingredient pass, method `spl-ingredients-v2` (iMac, about 45 minutes: the release is read three times, for the checksums, the pass and the 1% sample).** It re-reads every label in the pinned manifest, checksums first, and records for each label: active ingredients from products and kit parts, each ingredient's active moiety (UNII and name), and the labeller's name. Rows go to a new database on the drive, `MarloData/marlo/label-pages/pages_de0bbe3fb8a9_v1.sqlite`, insert-only like the label tables. The 3.9 GB label database is not changed, so its backup stays valid.
 2. **Page index (same run).** From the ingredient pass: one page per moiety set (a single moiety or a fixed combination); each label listed on exactly one page; single-moiety pages list the combination pages that contain them. Order on a page: NDA and BLA labels grouped by application number; then authorised generics; then ANDA labels; then others (unapproved, medical gases, export only, and so on); newest effective date first within each group. A content digest over the index tables is recorded, as for the label tables.
 3. **Gates (automatic, stop if failed).**
    - Every label that is not a kit gives the same ingredient substances under v2 as under `spl-text-v1`.
@@ -29,9 +29,18 @@ The section text, the counts and the pilot result are unaffected by the two gaps
    - A 1% rebuild gives identical rows.
 4. **Reported, not stopping.** Labels still without an active ingredient (listed on an "unassigned labels" page with the reason); pages by size; kits read; moieties that merge more than one substance.
 
+## Dry run on real labels (11 December, before the build)
+
+The `spl-ingredients-v2` reader was run, outside the build, on all 1,353 labels with no ingredient under `spl-text-v1` and on 1,500 other labels drawn at random (seed 7):
+
+- **Equality:** all 1,500 labels that are not kits gave exactly the substances `spl-text-v1` gave; no kit lost one.
+- **Kits:** 1,056 of the 1,353 are kits whose ingredients the new reader finds; 297 still have no active ingredient coded by UNII and will be listed as unassigned.
+- **Accessories coded as active.** Some kits code accessories as active ingredients: the LUPRON DEPOT kit lists isopropyl alcohol (its prep pad) beside leuprolide acetate. Deciding which parts are accessories would be a judgement the label does not state. So each kit is placed on the page of all its moieties, as the label states them, and is also listed on the single-moiety page of each (for LUPRON DEPOT, the leuprolide page). The kit check below covers both.
+- Every label read states an active moiety for every active ingredient; 4 of the 1,353 have no labeller name.
+
 ## Check: kit ingredients (locked plan, owner review)
 
-The ingredient lists of kits are new reader output, and they decide which page a kit appears on. Before the pages are shown, a locked plan draws 20 kit labels at random. The owner compares each kit's active ingredients and moieties with its DailyMed page. Pass: 20 of 20 correct, a one-sided 95% lower bound of 0.86. Otherwise the reader is fixed and a new sample is drawn. The plan is registered in the dataset ledger and the findings file before the draw, as the label pilot was. Non-kit labels are covered by the equality gate above, not by review.
+The ingredient lists of kits are new reader output, and they decide which page a kit appears on. Before the pages are shown, a locked plan draws 20 kit labels at random. The owner compares each kit's active ingredients and moieties with its DailyMed page, and checks that the kit is listed on the page of each of its moieties. Pass: 20 of 20 correct, a one-sided 95% lower bound of 0.86. Otherwise the reader is fixed and a new sample is drawn. The plan is registered in the dataset ledger and the findings file before the draw, as the label pilot was. Non-kit labels are covered by the equality gate above, not by review.
 
 ## Pages
 
@@ -49,9 +58,17 @@ Once the kit check passes, their AI-written safety and interaction summaries are
 
 ## Order of work
 
-1. Regression tests: current catalogue drug page output and the model inputs that read catalogue values.
-2. `spl-ingredients-v2` reader and page index builder, tested on the pilot fixtures in the repository.
-3. Owner runs the ingredient pass and page build on the iMac; the build report is pinned in the repository.
+1. **Done (11 December):** regression test of the ten catalogue drugs' data (`tests/test_catalogue_regression_before_drug_pages.py`). It pins each entry's aliases, source, mechanism, safety and interaction references and the drug knowledge report built from them. Values that feed calculations come from their own pinned files, which this plan does not touch.
+2. **Done (11 December):** `spl-ingredients-v2` reader and page index builder (`intelligence_store/label_pages.py`, `scripts/label_pages_build.py`, `tests/test_label_pages.py`, on made-up labels).
+3. Owner runs the ingredient pass and page build on the iMac:
+
+   ```
+   export MARLO_DATA_DIR=/Volumes/MarloData/marlo
+   mkdir -p "$MARLO_DATA_DIR/label-pages"
+   .venv/bin/python scripts/label_pages_build.py
+   ```
+
+   The build report is then pinned in the repository.
 4. Kit check: plan locked and committed, draw, owner review, result committed (two commits).
 5. Pages, the review state, and the catalogue summaries replaced.
 
