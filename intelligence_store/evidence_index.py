@@ -33,8 +33,14 @@ def _resolve(name, here):
     return name
 
 
+# Files kept on the owner's MarloData drive, not in git (decision 0009, amended 10 December 2026). A pinned file may
+# cite them with their checksum; like source documents, they are recorded, not checked here.
+DATA_DRIVE_FILES = frozenset({'dailymed_rx_release_2026-12-10_v1.json'})
+
+
 def _looks_like_repo_file(ref):
-    return ' ' not in ref and ref.endswith(('.json', '.json.gz', '.md', '.py', '.csv')) and not ref.startswith('supplemental-information')
+    return (' ' not in ref and ref.endswith(('.json', '.json.gz', '.md', '.py', '.csv'))
+            and not ref.startswith('supplemental-information') and ref not in DATA_DRIVE_FILES)
 
 
 def _walk(node, pointer=''):

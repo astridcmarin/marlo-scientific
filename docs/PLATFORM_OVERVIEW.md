@@ -36,10 +36,10 @@ It is for pharmaceutical and regulatory scientists, clinical researchers, pharma
 
 | | |
 |---|---|
-| Files tracked | 1,125 (10 December) |
+| Files tracked | 1,130 (10 December) |
 | Commits on `main` | 491 (5 October to 20 November 2026) |
-| Python modules in `intelligence_store/` | 175 |
-| Pinned data files (`intelligence_store/data/`) | 264 JSON, plus one compressed file and one note |
+| Python modules in `intelligence_store/` | 176 |
+| Pinned data files (`intelligence_store/data/`) | 265 JSON, plus one compressed file and one note |
 | Page modules (`landscape_ui/`, `app/`) and templates | 54 page modules, 112 workspace templates; at least 112 route definitions |
 | Tests | 197 files, 1,641 test functions (about 300 need the database and run in CI) |
 | Database migrations | 9 |
@@ -56,7 +56,7 @@ It is for pharmaceutical and regulatory scientists, clinical researchers, pharma
 |---|---|---|
 | `app/` | The Flask entry point (`app.py`), the landing page and the public model pages (`/models/...`: findings, credibility records, scopes, extraction review, eligibility, evidence index) | 23 |
 | `landscape_ui/` | The research workspace under `/landscape/`: page modules, templates, CSS and JavaScript for trials, drugs, Patient Lab, Simulation Lab, benchmarking and the body map | 207 |
-| `intelligence_store/` | All scientific and knowledge code (models, checks, extractors, evidence logic) and `data/`, the SHA-256-pinned reference data, plans, reports and review records | 456 |
+| `intelligence_store/` | All scientific and knowledge code (models, checks, extractors, evidence logic) and `data/`, the SHA-256-pinned reference data, plans, reports and review records | 459 |
 | `intelligence_migrations/` | Alembic migrations for the database tables (trial evidence, cohorts, workspaces, watchlists, patient states, educational PK runs) | 13 |
 | `scripts/` | Command-line builders and checks (data index, extraction builders, review pages, smoke tests) | 49 |
 | `tests/` | `unittest` tests, run in CI on every pull request | 197 |
@@ -113,8 +113,8 @@ Each area: what it does, where it is, its state, and whose work it started as. "
 
 ### 3.8 First-release label pipeline — *in progress (20–23 November)*
 - **What:** every US prescription label, verbatim, one page per active ingredient, with its review state (decision 0007, the owner's choices of 20 November); storage in insert-only tables rebuilt from DailyMed files listed in a pinned manifest (decision 0009).
-- **Where:** `spl_labels.py`, `label_store.py`, `label_pilot.py`, `data/label_ingestion_pilot_plan_v1.json` (draft).
-- **State:** reader and tables built and tested (one real label: 97 sections, identical rebuild). The pilot plan was locked on 23 November, with the candidate list from openFDA's Human NDC Directory (56,809 prescription product records with a set ID; 37,608 labels, 4,322 brand and 31,677 generic). The labels were drawn on 23 November (`data/label_pilot_draw_v1.json`), downloaded by the owner (all 50 accepted, no spare needed) and built: 2,576 sections, identical rebuild, about 0.95 KB of manifest and 73 KB of tables per label (`docs/development/label_pilot_build_v1.json`). **The pilot passed on 8 December:** the owner found 80 of 80 counted sections, and all 100 drawn, matching DailyMed (95% lower bound 0.955; not blind, since the reader was developed on NINLARO, one of the 50; finding `label_pilot_spl_text_v1`). Next: where the full set's manifest is kept (about 52 MB), then the full ingest and the drug pages.
+- **Where:** `spl_labels.py`, `label_store.py`, `label_pilot.py`, `label_release.py`, `data_paths.py`, `scripts/label_ingest_full.py`; plans `data/label_ingestion_pilot_plan_v1.json` and [LABEL_INGEST_PLAN.md](LABEL_INGEST_PLAN.md).
+- **State:** reader and tables built and tested (one real label: 97 sections, identical rebuild). The pilot plan was locked on 23 November, with the candidate list from openFDA's Human NDC Directory (56,809 prescription product records with a set ID; 37,608 labels, 4,322 brand and 31,677 generic). The labels were drawn on 23 November (`data/label_pilot_draw_v1.json`), downloaded by the owner (all 50 accepted, no spare needed) and built: 2,576 sections, identical rebuild, about 0.95 KB of manifest and 73 KB of tables per label (`docs/development/label_pilot_build_v1.json`). **The pilot passed on 8 December:** the owner found 80 of 80 counted sections, and all 100 drawn, matching DailyMed (95% lower bound 0.955; not blind, since the reader was developed on NINLARO, one of the 50; finding `label_pilot_spl_text_v1`). The full set's data lives on the owner's MarloData drive (decision 0009, amended 10 December). **The full prescription release was ingested on 10 December** ([LABEL_INGEST_PLAN.md](LABEL_INGEST_PLAN.md)): 55,195 labels from 55,214 label zips (19 refused as other document types: 18 of type 45129-4, 1 of 53404-0), 2,452,150 sections, 2,947 distinct active ingredients; 6,888 brand, 44,637 generic, 3,670 other; a 1% sample of 541 labels rebuilt identically. The manifest (50.4 MB, sha256 de0bbe3f...) and the database (3.9 GB) are on the MarloData drive; the build report is pinned in the repository (`data/dailymed_rx_release_2026-12-10_build_report_v1.json`). Next: the drug pages.
 
 ---
 
@@ -159,7 +159,7 @@ Process records: [REPOSITORY_CHECKPOINT.md](REPOSITORY_CHECKPOINT.md) (latest ve
 
 The order proposed on 20 November ([roadmap "Now"](PRODUCT_AND_SCIENCE_ROADMAP.md), [REGROUP_2026-11-20.md](REGROUP_2026-11-20.md)); the owner has decided item 1's choices and storage.
 
-1. **Release pipeline:** the pilot passed (8 December); next, where the full set's manifest is kept (about 52 MB, the owner's rule), then the full ingest and drug pages, and the catalogue summaries replaced by label text; build, measure, review 80 sections; then plan the full prescription ingest and the drug pages.
+1. **Release pipeline:** the pilot passed (8 December) and the full prescription release was ingested (10 December, 55,195 labels); next, the drug pages, and the catalogue summaries replaced by label text; build, measure, review 80 sections; then plan the full prescription ingest and the drug pages.
 2. **Eligibility:** the adjudicated two-reader reference, then the extractor revision on post-freeze trials.
 3. ~~Catalogue growth~~: dropped on 23 November; these drugs come in through the label pipeline. **Trial-to-drug matching:** split combination names and match each part exactly, under a locked plan with a sampled review (decision 0010); investigational drugs after the first release.
 4. **An independent reviewer** for the lenalidomide model.
@@ -170,7 +170,7 @@ The order proposed on 20 November ([roadmap "Now"](PRODUCT_AND_SCIENCE_ROADMAP.m
 
 Long-term directions (README): integrated physiology across organ systems, disease progression, combination therapy, and the digital human from body to molecular target.
 
-**Waiting on the owner:** a backup of the MarloData drive; deleting the temporary files noted on 18–20 November; an independent reviewer.
+**Waiting on the owner:** deleting the temporary files noted on 18–20 November; an independent reviewer.
 
 ---
 
@@ -198,3 +198,6 @@ Long-term directions (README): integrated physiology across organ systems, disea
 - **8 December 2026:** the owner added four evidence features and six Simulation Lab items to the plan (section 5).
 - **8 December 2026:** the label pilot passed (80 of 80); ledger v23, findings v15.
 - **10 December 2026:** decision 0009 amended: label data on the owner's MarloData SSD; `data_paths.py` added.
+- **10 December 2026:** full-ingest plan and tooling (`label_release.py`, `scripts/label_ingest_full.py`).
+- **10 December 2026:** full prescription release ingested (55,195 labels); build report pinned.
+- **10 December 2026:** MarloData backed up to the MarloBackup drive and verified identical.
