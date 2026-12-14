@@ -35,25 +35,28 @@ GROUP_TITLES = {BRAND: 'NDA and BLA labels', AUTHORISED_GENERIC: 'Authorised gen
                 GENERIC: 'ANDA labels (generics)', OTHER: 'Other labels (unapproved, medical gases, export only and others)'}
 REVIEW_STATE = 'Taken from the label by script, not reviewed'
 
-# The page build of 11 December 2026 (owner's iMac). The report is pinned here; the pages database is on the MarloData
-# drive beside the label database and is identified by the index digest the report records.
-CURRENT_BUILD_REPORT = Path(__file__).parent / 'data' / 'drug_pages_build_report_2026-12-11_v1.json'
-CURRENT_BUILD_REPORT_SHA256 = 'b3265fc6cdd88e22d0939a729e3ccd0bced29bd1a11f43ce5b085900696e51e0'
-CURRENT_INDEX_DIGEST = 'c29e3bf41317668b2cd53af7dfa97085ad6c8cd93414539bea0adfe7b985bbe4'
+# The page index in use: v2 of 14 December 2026 (one page per active ingredient as coded), built in the Claude
+# workspace on the owner's iMac from the v1 database's ingredient rows. The report is pinned here; the pages database is
+# on the MarloData drive beside the label database and is identified by the index digest the report records.
+CURRENT_BUILD_REPORT = Path(__file__).parent / 'data' / 'drug_pages_build_report_2026-12-14_v2.json'
+CURRENT_BUILD_REPORT_SHA256 = 'ebefc9cf16728f9e16ef355beaf86da7111abf3f1f23089755d319cd6620c759'
+CURRENT_INDEX_DIGEST = 'f2157dcef6c29ce6afee046afbd3ee191a1b55502559332f59cb625f0766e6c3'
+V1_INDEX_DIGEST = 'c29e3bf41317668b2cd53af7dfa97085ad6c8cd93414539bea0adfe7b985bbe4'
 # Index v1 (one page per stated active moiety), kept as the source of the ingredient rows that index v2 copies.
 V1_BUILD_REPORT = Path(__file__).parent / 'data' / 'drug_pages_build_report_2026-12-11_v1.json'
 V1_BUILD_REPORT_SHA256 = 'b3265fc6cdd88e22d0939a729e3ccd0bced29bd1a11f43ce5b085900696e51e0'
 
 
-def load_build_report(path=CURRENT_BUILD_REPORT, expected=CURRENT_BUILD_REPORT_SHA256):
+def load_build_report(path=CURRENT_BUILD_REPORT, expected=CURRENT_BUILD_REPORT_SHA256, index_digest=None):
     raw = Path(path).read_bytes()
     if hashlib.sha256(raw).hexdigest() != expected:
         raise ValueError('The drug pages build report is missing or changed.')
     report = json.loads(raw)
     if report['manifest']['sha256'] != CURRENT_MANIFEST_SHA256:
         raise ValueError('The drug pages build report names a different release manifest.')
-    if report['index_digest'] != CURRENT_INDEX_DIGEST or report['gates']['v1_equality_failures'] \
-            or not report['gates']['sample_rebuild']['identical']:
+    copied = report['gates'].get('ingredient_rows_copied_identical', {'identical': True})['identical']
+    if report['index_digest'] != (index_digest or CURRENT_INDEX_DIGEST) or report['gates']['v1_equality_failures'] \
+            or not report['gates']['sample_rebuild']['identical'] or not copied:
         raise ValueError('The drug pages build report does not record a passed build.')
     return report
 

@@ -196,12 +196,17 @@ class LabelPagesTests(unittest.TestCase):
         self.assertEqual(r['moieties_with_more_than_one_substance'], 1)
         self.assertEqual(r['pages_with_more_than_one_brand_application'], 1)
 
-    def test_pinned_build_report(self):
+    def test_pinned_build_reports(self):
         r = lp.load_build_report()
-        self.assertEqual((r['summary']['labels_read'], r['summary']['pages'], r['summary']['labels_placed'],
-                          r['summary']['labels_unassigned']), (55195, 2819, 52589, 297))
-        self.assertEqual(r['summary']['labels_placed'] + r['summary']['labels_unassigned'], 52886)  # set IDs in the release
+        self.assertEqual((r['index_version'], r['summary']['labels_read'], r['summary']['pages'], r['summary']['labels_placed'],
+                          r['summary']['labels_unassigned']), ('drug-page-index-v2', 55195, 3093, 52589, 297))
+        self.assertTrue(r['gates']['ingredient_rows_copied_identical']['identical'])
+        v1 = lp.load_build_report(lp.V1_BUILD_REPORT, lp.V1_BUILD_REPORT_SHA256, lp.V1_INDEX_DIGEST)
+        self.assertEqual(r['source_pages_database']['index_digest'], v1['index_digest'])
+        self.assertEqual((v1['summary']['pages'], v1['summary']['labels_placed'] + v1['summary']['labels_unassigned']), (2819, 52886))
         self.assertEqual(r['method_version'], lp.METHOD_VERSION)
+        with self.assertRaises(ValueError):
+            lp.load_build_report(lp.V1_BUILD_REPORT, lp.V1_BUILD_REPORT_SHA256)  # v1 is not the index in use
 
     def test_substance_index_v2(self):
         con = lp.copy_ingredients(self.pages_db, self.d / 'pages_v2.sqlite')

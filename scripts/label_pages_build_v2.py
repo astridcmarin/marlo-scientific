@@ -7,7 +7,6 @@ ingredient pass's rows unchanged into label-pages/pages_<manifest>_v2.sqlite, ch
 source, builds the substance index and writes the build report beside it. No label is read again and nothing is
 overwritten. Takes seconds.
 """
-import hashlib
 import json
 import sqlite3
 import sys
@@ -21,9 +20,7 @@ from intelligence_store import data_paths, label_pages as lp, label_release as l
 
 
 def main():
-    v1 = json.loads(lp.V1_BUILD_REPORT.read_bytes())
-    if hashlib.sha256(lp.V1_BUILD_REPORT.read_bytes()).hexdigest() != lp.V1_BUILD_REPORT_SHA256:
-        sys.exit('The v1 build report in the repository has changed; stop.')
+    v1 = lp.load_build_report(lp.V1_BUILD_REPORT, lp.V1_BUILD_REPORT_SHA256, lp.V1_INDEX_DIGEST)
     msha = v1['manifest']['sha256']
     if msha != lr.CURRENT_MANIFEST_SHA256:
         sys.exit('The v1 build names a different release manifest; stop.')

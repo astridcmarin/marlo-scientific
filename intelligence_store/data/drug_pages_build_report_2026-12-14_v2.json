@@ -1,0 +1,74 @@
+{
+  "schema_version": "drug-pages-build-report-v1",
+  "built_on": "2026-12-14",
+  "method_version": "spl-ingredients-v2",
+  "index_version": "drug-page-index-v2",
+  "decision": "One page per active ingredient as coded on the label, chosen by the owner on 14 December 2026 because labels state the active moiety inconsistently (docs/DRUG_PAGES_PLAN.md).",
+  "manifest": {
+    "file": "dailymed_rx_release_2026-12-10_v1.json",
+    "sha256": "de0bbe3fb8a91c0b1e3129a161296bf6501d942de3d06c2d188a574988adbe30"
+  },
+  "label_database": "labels_de0bbe3fb8a9.sqlite",
+  "source_pages_database": {
+    "file": "pages_de0bbe3fb8a9_v1.sqlite",
+    "index_digest": "c29e3bf41317668b2cd53af7dfa97085ad6c8cd93414539bea0adfe7b985bbe4"
+  },
+  "database": {
+    "file": "pages_de0bbe3fb8a9_v2.sqlite",
+    "bytes": 38113280
+  },
+  "gates": {
+    "v1_equality_failures": 0,
+    "sample_rebuild": {
+      "labels": 541,
+      "identical": true
+    },
+    "ingredient_rows_copied_identical": {
+      "labels": 55195,
+      "identical": true
+    }
+  },
+  "summary": {
+    "labels_read": 55195,
+    "kits_with_part_ingredients": 1223,
+    "labels_without_labeller_name": 4,
+    "ingredient_rows": 70130,
+    "distinct_substances": 3044,
+    "distinct_moieties": 2686,
+    "ingredient_rows_moiety_not_stated": 0,
+    "moieties_with_more_than_one_substance": 323,
+    "pages": 3093,
+    "single_moiety_pages": 2093,
+    "combination_pages": 1000,
+    "labels_placed": 52589,
+    "labels_unassigned": 297,
+    "kits_on_combination_pages": 671,
+    "kit_listings_on_single_pages": 1198,
+    "pages_with_brand_label": 2093,
+    "pages_with_more_than_one_brand_application": 489,
+    "largest_pages": [
+      [
+        "OXYGEN",
+        1013
+      ],
+      [
+        "GABAPENTIN",
+        594
+      ],
+      [
+        "METFORMIN HYDROCHLORIDE",
+        455
+      ],
+      [
+        "IBUPROFEN",
+        422
+      ],
+      [
+        "LEVOTHYROXINE SODIUM",
+        393
+      ]
+    ]
+  },
+  "index_digest": "f2157dcef6c29ce6afee046afbd3ee191a1b55502559332f59cb625f0766e6c3",
+  "seconds": 29.1
+}
