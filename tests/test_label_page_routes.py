@@ -43,11 +43,12 @@ class LabelPageRoutes(unittest.TestCase):
     def test_drug_page_label_and_unassigned(self):
         from intelligence_store import label_pages_view as v
         pcon, lcon = v.connect(self.env, self.report)
-        slug = next(r['slug'] for r in v.index(pcon) if r['title'] == 'METOPROLOL')
+        slug = next(r['slug'] for r in v.index(pcon) if r['title'] == 'METOPROLOL TARTRATE')
         pcon.close(), lcon.close()
         page = self.get(f'/landscape/labels/{slug}')
-        for text in ('NDA and BLA labels', 'NDA000020', 'Authorised generics', 'ANDA labels', 'METOPROLOL SUCCINATE',
-                     'Kits containing METOPROLOL', 'clinicaltrials.gov/search?intr=METOPROLOL', 'unfrozen'):
+        for text in ('NDA and BLA labels', 'NDA000010', 'Authorised generics', 'ANDA labels', 'METOPROLOL SUCCINATE',
+                     'state the same moiety', 'Kits containing METOPROLOL TARTRATE', 'clinicaltrials.gov/search?intr=METOPROLOL+TARTRATE',
+                     'unfrozen'):
             self.assertIn(text, page)
         self.get(f'/landscape/labels/{slug}?page=2', 404)
         self.get('/landscape/labels/no-such-drug', 404)

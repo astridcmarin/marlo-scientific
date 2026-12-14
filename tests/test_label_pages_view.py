@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from intelligence_store import label_pages as lp
 from intelligence_store import label_pages_view as v
 import test_label_pages as tlp
 
@@ -17,9 +18,11 @@ def make_data_dir():
     (root / 'label-db').mkdir()
     (root / 'label-pages').mkdir()
     shutil.copy(tlp.LabelPagesTests.label_db, root / 'label-db' / 'labels.sqlite')
-    shutil.copy(tlp.LabelPagesTests.pages_db, root / 'label-pages' / 'pages.sqlite')
-    report = {'database': {'file': 'pages.sqlite'}, 'label_database': 'labels.sqlite', 'index_digest': tlp.LabelPagesTests.digest,
-              'built_on': '2026-12-11', 'summary': {'labels_read': 11, 'pages': 5, 'labels_unassigned': 1},
+    con = lp.copy_ingredients(tlp.LabelPagesTests.pages_db, root / 'label-pages' / 'pages.sqlite')
+    digest = lp.build_index(con, tlp.LabelPagesTests.label_db, unit='substance')
+    con.close()
+    report = {'database': {'file': 'pages.sqlite'}, 'label_database': 'labels.sqlite', 'index_digest': digest,
+              'built_on': '2026-12-11', 'summary': {'labels_read': 11, 'pages': 6, 'labels_unassigned': 1},
               'manifest': {'sha256': '0' * 64}}
     tlp.LabelPagesTests.tearDownClass()
     return tmp, {'MARLO_DATA_DIR': str(root)}, report
@@ -47,34 +50,38 @@ class LabelPagesViewTests(unittest.TestCase):
 
     def test_index_filters(self):
         titles = [r['title'] for r in v.index(self.pcon)]
-        self.assertEqual(titles, ['HYDROCHLOROTHIAZIDE and METOPROLOL', 'ISOPROPYL ALCOHOL and METOPROLOL', 'KITAMAB',
-                                  'METOPROLOL', 'NOMOIETYCAINE'])
+        self.assertEqual(titles, ['HYDROCHLOROTHIAZIDE and METOPROLOL TARTRATE', 'ISOPROPYL ALCOHOL and METOPROLOL TARTRATE',
+                                  'KITAMAB', 'METOPROLOL SUCCINATE', 'METOPROLOL TARTRATE', 'NOMOIETYCAINE'])
         self.assertEqual([r['title'] for r in v.index(self.pcon, letter='K')], ['KITAMAB'])
-        self.assertEqual([r['title'] for r in v.index(self.pcon, q='metoprolol')],
-                         ['HYDROCHLOROTHIAZIDE and METOPROLOL', 'ISOPROPYL ALCOHOL and METOPROLOL', 'METOPROLOL'])
-        meto = next(r for r in v.index(self.pcon) if r['title'] == 'METOPROLOL')
-        self.assertEqual((meto['labels'], meto['has_brand'], meto['combination']), (5, True, False))
+        self.assertEqual(len(v.index(self.pcon, q='metoprolol')), 4)
+        tart = next(r for r in v.index(self.pcon) if r['title'] == 'METOPROLOL TARTRATE')
+        self.assertEqual((tart['labels'], tart['has_brand'], tart['combination']), (4, True, False))
+
+    def slug(self, title):
+        return next(r['slug'] for r in v.index(self.pcon) if r['title'] == title)
 
     def test_drug_page(self):
-        slug = next(r['slug'] for r in v.index(self.pcon) if r['title'] == 'METOPROLOL')
-        p = v.drug_page(self.pcon, self.lcon, slug)
+        p = v.drug_page(self.pcon, self.lcon, self.slug('METOPROLOL TARTRATE'))
         self.assertEqual([g['group'] for g in p['groups']], ['brand', 'authorised_generic', 'generic', 'other'])
-        self.assertEqual([l['application_number'] for l in p['groups'][0]['labels']], ['NDA000020', 'NDA000010'])
-        self.assertEqual(p['brand_applications'], ['NDA000010', 'NDA000020'])
-        self.assertEqual(sorted(s['name'] for s in p['substances']), ['METOPROLOL SUCCINATE', 'METOPROLOL TARTRATE'])
-        self.assertEqual([c['title'] for c in p['combinations']], ['HYDROCHLOROTHIAZIDE and METOPROLOL', 'ISOPROPYL ALCOHOL and METOPROLOL'])
-        self.assertEqual([(k['set_id'], k['placed_on_title']) for k in p['kits']], [(tlp.sid(10), 'ISOPROPYL ALCOHOL and METOPROLOL')])
-        self.assertEqual(p['trial_search'], 'https://clinicaltrials.gov/search?intr=METOPROLOL')
+        self.assertEqual([l['application_number'] for l in p['groups'][0]['labels']], ['NDA000010'])
+        self.assertEqual([(m['moiety'], m['labels']) for m in p['stated_moieties']], [('METOPROLOL', 4)])
+        self.assertEqual([(r['title'], r['via']) for r in p['related']], [('METOPROLOL SUCCINATE', 'METOPROLOL')])
+        self.assertEqual([c['title'] for c in p['combinations']],
+                         ['HYDROCHLOROTHIAZIDE and METOPROLOL TARTRATE', 'ISOPROPYL ALCOHOL and METOPROLOL TARTRATE'])
+        self.assertEqual([(k['set_id'], k['placed_on_title']) for k in p['kits']],
+                         [(tlp.sid(10), 'ISOPROPYL ALCOHOL and METOPROLOL TARTRATE')])
+        self.assertEqual(p['trial_search'], 'https://clinicaltrials.gov/search?intr=METOPROLOL+TARTRATE')
         self.assertEqual(p['review_state'], 'Taken from the label by script, not reviewed')
         self.assertIsNone(v.drug_page(self.pcon, self.lcon, 'no-such-drug'))
-        self.assertIsNone(v.drug_page(self.pcon, self.lcon, slug, page=2))
-        combo = next(r['slug'] for r in v.index(self.pcon) if r['title'] == 'HYDROCHLOROTHIAZIDE and METOPROLOL')
-        self.assertEqual([s['title'] for s in v.drug_page(self.pcon, self.lcon, combo)['singles']], ['METOPROLOL'])
+        self.assertIsNone(v.drug_page(self.pcon, self.lcon, self.slug('METOPROLOL TARTRATE'), page=2))
+        combo = v.drug_page(self.pcon, self.lcon, self.slug('HYDROCHLOROTHIAZIDE and METOPROLOL TARTRATE'))
+        self.assertEqual([s['title'] for s in combo['singles']], ['METOPROLOL TARTRATE'])
+        self.assertEqual(combo['related'], [])
 
     def test_label_view_newest_version_with_earlier_listed(self):
         lab = v.label_view(self.pcon, self.lcon, tlp.sid(3))
         self.assertEqual((lab['version'], lab['earlier_versions_in_release']), (2, [1]))
-        self.assertEqual(lab['page_title'], 'METOPROLOL')
+        self.assertEqual(lab['page_title'], 'METOPROLOL TARTRATE')
         self.assertTrue(any(s['heading'] == '1 INDICATIONS' and s['text'] == 'Text.' for s in lab['sections']))
         self.assertEqual(lab['labeller'], 'Example Pharma Inc.')
         self.assertTrue(lab['source_url'].endswith('version=2'))

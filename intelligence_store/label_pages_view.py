@@ -140,11 +140,24 @@ def drug_page(pcon, lcon, slug, page=1):
     salts = [{'name': n, 'unii': u, 'moiety': m} for u, n, m in pcon.execute(
         'SELECT DISTINCT i.unii, i.name, i.moiety_name FROM label_ingredient_v2 i JOIN drug_page_label l '
         'ON l.set_id = i.set_id AND l.version = i.version WHERE l.page_key=? ORDER BY i.name', (key,))]
+    stated = [{'moiety': n, 'unii': u, 'labels': c} for u, n, c in pcon.execute(
+        'SELECT i.moiety_unii, MIN(i.moiety_name), COUNT(DISTINCT l.set_id) FROM label_ingredient_v2 i JOIN drug_page_label l '
+        'ON l.set_id = i.set_id AND l.version = i.version WHERE l.page_key=? GROUP BY i.moiety_unii '
+        'ORDER BY 3 DESC, 2', (key,))]
+    related = []
+    if n_moieties == 1 and stated:
+        marks = ','.join('?' * len(stated))
+        related = [{'slug': sl, 'title': t, 'labels': c, 'via': m} for sl, t, c, m in pcon.execute(
+            'SELECT d.slug, d.title, d.n_labels, MIN(i.moiety_name) FROM label_ingredient_v2 i JOIN drug_page_label l '
+            'ON l.set_id = i.set_id AND l.version = i.version JOIN drug_page d ON d.page_key = l.page_key '
+            f'WHERE i.moiety_unii IN ({marks}) AND d.n_moieties = 1 AND d.page_key != ? GROUP BY d.page_key ORDER BY d.title',
+            [x['unii'] for x in stated] + [key])]
     names = json.loads(moieties)
     return {'slug': slug, 'title': title, 'moieties': names, 'combination': n_moieties > 1, 'n_labels': n_labels,
             'page': page, 'pages': pages, 'groups': groups, 'brand_applications': brand_apps,
             'kits': [label_row(s, v, placed_on_slug=ps, placed_on_title=pt) for s, v, ps, pt in kits] if page == 1 else [],
             'combinations': combos if page == 1 else [], 'singles': singles, 'substances': salts,
+            'stated_moieties': stated, 'related': related,
             'trial_search': CTGOV_SEARCH.format('+'.join(m['name'].replace(' ', '+') for m in names)),
             'review_state': lp.REVIEW_STATE, 'checks': CHECKS}
 

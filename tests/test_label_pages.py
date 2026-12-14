@@ -203,6 +203,25 @@ class LabelPagesTests(unittest.TestCase):
         self.assertEqual(r['summary']['labels_placed'] + r['summary']['labels_unassigned'], 52886)  # set IDs in the release
         self.assertEqual(r['method_version'], lp.METHOD_VERSION)
 
+    def test_substance_index_v2(self):
+        con = lp.copy_ingredients(self.pages_db, self.d / 'pages_v2.sqlite')
+        self.assertEqual(lp.ingredient_digest(con, self.keys()), lp.ingredient_digest(self.con, self.keys()))
+        digest = lp.build_index(con, self.label_db, unit='substance')
+        titles = [r[0] for r in con.execute('SELECT title FROM drug_page ORDER BY title')]
+        self.assertEqual(titles, ['HYDROCHLOROTHIAZIDE and METOPROLOL TARTRATE', 'ISOPROPYL ALCOHOL and METOPROLOL TARTRATE',
+                                  'KITAMAB', 'METOPROLOL SUCCINATE', 'METOPROLOL TARTRATE', 'NOMOIETYCAINE'])
+        self.assertEqual({r[0] for r in con.execute('SELECT DISTINCT index_version FROM drug_page')}, {'drug-page-index-v2'})
+        placed = con.execute('SELECT COUNT(*) FROM drug_page_label').fetchone()[0]
+        self.assertEqual(placed, self.con.execute('SELECT COUNT(*) FROM drug_page_label').fetchone()[0])
+        self.assertEqual(con.execute("SELECT page_key FROM drug_page_kit").fetchall(), [('TTTTTTTTTT',)])
+        again = lp.copy_ingredients(self.pages_db, self.d / 'pages_v2_again.sqlite')
+        self.assertEqual(lp.build_index(again, self.label_db, unit='substance'), digest)
+        self.assertNotEqual(digest, self.digest)
+        con.close(), again.close()
+
+    def keys(self):
+        return [tuple(r) for r in self.con.execute('SELECT set_id, version FROM label_labeller')]
+
     def test_group_rules(self):
         self.assertEqual(lp.page_group(['ANDA', 'NDA']), 'brand')
         self.assertEqual(lp.page_group(['ANDA', 'NDA AUTHORIZED GENERIC']), 'authorised_generic')

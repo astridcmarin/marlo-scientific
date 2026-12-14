@@ -14,6 +14,19 @@ The first release shows every US prescription label verbatim, one page per activ
 
 The section text, the counts and the pilot result are unaffected by the two gaps above. Both affect only which page a label is listed on.
 
+## Change of page unit (14 December): one page per active ingredient as coded
+
+Linking the ten catalogue drugs showed that labels state the active moiety inconsistently. 141 ingredient substances (about 9,400 ingredient rows) are given more than one moiety by different labels. Examples:
+
+- **Cyclophosphamide:** 35 labels state 4-hydroxycyclophosphamide, a metabolite; 2 state cyclophosphamide anhydrous; 1 states cyclophosphamide. The drug was split over three pages.
+- **Amoxicillin:** 598 labels state amoxicillin anhydrous and 23 state amoxicillin. Lisinopril is split the same way (349 and 29).
+- **Metabolites as moieties:** benazepril labels mostly state benazeprilat, valacyclovir labels acyclovir, fenofibrate labels fenofibric acid.
+- **Inorganic salts** are stated as two ions, so potassium chloride was on a page "CHLORIDE ION and POTASSIUM CATION".
+
+The kit check did not catch this: the reader reports what each label states, correctly. Three options were put to the owner: one page per active ingredient as coded, with links between forms that share a stated moiety; one page per moiety taken from FDA's substance registry instead of the labels (a new outside source, not yet confirmed to contain the relationship); or the v1 pages with a note. The owner chose the first ("I prefer option 1", 14 December).
+
+**Index v2 (`drug-page-index-v2`):** one page per active ingredient UNII, or per set of them (fixed combinations); title from the label's ingredient name. Salts and forms have their own pages: metoprolol tartrate and metoprolol succinate are separate. Each page lists the moieties its labels state and links the other single-ingredient pages whose labels state the same moiety. Kits are placed and cross-listed by the same rule. The ingredient rows are copied unchanged from the v1 database, and the copy is checked identical, so no label is read again. The kit check's findings on reading kit ingredients still apply; page placement follows the same rule, keyed on the ingredient instead of the moiety. The text below describes v1 where it says moiety.
+
 ## Decisions (the owner chose the recommended option for both, 11 December)
 
 1. **Page unit: active moiety (recommended) or ingredient substance as now.** By moiety, a drug's salt forms and esters share one page (metoprolol tartrate and metoprolol succinate on the metoprolol page, shown as separate groups); by substance, each salt has its own page. Moiety matches how trials name drugs, so it also helps trial links (decision 0010). It needs the ingredient pass below.
