@@ -1,0 +1,2075 @@
+{
+ "schema_version": "trial-name-splitting-review-sheet-v1",
+ "plan_sha256": "40105368404da68c45abcc6c4caf39cc0b3d58f06c1d66e2455941484fbabb7d",
+ "seed": 20261215,
+ "report_sha256": "0c16b53222e7c95735e46bfcdcb5ad8e17d99d3c7d67cd93daad7a7098f59dac",
+ "frame_size": 295,
+ "counted": "the first 80 reviewable parts in draw order; draws 81 to 90 are spares",
+ "items": [
+  {
+   "draw": 1,
+   "name_key": "unmapped:lenalidomide, dexamethasone",
+   "part_index": 0,
+   "trial_name": "Lenalidomide, dexamethasone",
+   "all_parts": [
+    "Lenalidomide",
+    "dexamethasone"
+   ],
+   "part": "Lenalidomide",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Lenalidomide",
+    "entity_id": "lenalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01090089",
+   "studies": 3,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 2,
+   "name_key": "unmapped:bortezomib, melphalan, prednisone, thalidomide",
+   "part_index": 1,
+   "trial_name": "Bortezomib, Melphalan, Prednisone, Thalidomide",
+   "all_parts": [
+    "Bortezomib",
+    "Melphalan",
+    "Prednisone",
+    "Thalidomide"
+   ],
+   "part": "Melphalan",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Melphalan",
+    "entity_id": "melphalan"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01063179",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 3,
+   "name_key": "unmapped:thalidomide plus dexamethasone",
+   "part_index": 0,
+   "trial_name": "Thalidomide plus dexamethasone",
+   "all_parts": [
+    "Thalidomide",
+    "dexamethasone"
+   ],
+   "part": "Thalidomide",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "thalidomide",
+    "entity_id": "thalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01296503",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 4,
+   "name_key": "unmapped:elotuzumab, pomalidomide, dexamethasone",
+   "part_index": 2,
+   "trial_name": "Elotuzumab, pomalidomide, dexamethasone",
+   "all_parts": [
+    "Elotuzumab",
+    "pomalidomide",
+    "dexamethasone"
+   ],
+   "part": "dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT04150965",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 5,
+   "name_key": "unmapped:thalidomide/dexamethasone",
+   "part_index": 0,
+   "trial_name": "Thalidomide/Dexamethasone",
+   "all_parts": [
+    "Thalidomide",
+    "Dexamethasone"
+   ],
+   "part": "Thalidomide",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "thalidomide",
+    "entity_id": "thalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00461747",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 6,
+   "name_key": "unmapped:trastuzumab plus pertuzumab",
+   "part_index": 1,
+   "trial_name": "Trastuzumab plus Pertuzumab",
+   "all_parts": [
+    "Trastuzumab",
+    "Pertuzumab"
+   ],
+   "part": "Pertuzumab",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "pertuzumab",
+    "entity_id": "pertuzumab"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03297606",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 7,
+   "name_key": "unmapped:jcarh125 + anakinra",
+   "part_index": 0,
+   "trial_name": "JCARH125 + anakinra",
+   "all_parts": [
+    "JCARH125",
+    "anakinra"
+   ],
+   "part": "JCARH125",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "orvacabtagene autoleucel",
+    "entity_id": "orvacabtagene-autoleucel"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03430011",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 8,
+   "name_key": "unmapped:velcade, thalidomide, and dexamethasone",
+   "part_index": 0,
+   "trial_name": "Velcade, Thalidomide, and Dexamethasone",
+   "all_parts": [
+    "Velcade",
+    "Thalidomide",
+    "Dexamethasone"
+   ],
+   "part": "Velcade",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00573391",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 9,
+   "name_key": "unmapped:bortezomib/dexamethasone",
+   "part_index": 1,
+   "trial_name": "Bortezomib/Dexamethasone",
+   "all_parts": [
+    "Bortezomib",
+    "Dexamethasone"
+   ],
+   "part": "Dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00609817",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 10,
+   "name_key": "unmapped:daratumumab with dexamethasone",
+   "part_index": 1,
+   "trial_name": "Daratumumab with dexamethasone",
+   "all_parts": [
+    "Daratumumab",
+    "dexamethasone"
+   ],
+   "part": "dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03450057",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 11,
+   "name_key": "unmapped:bortezomib + lenalidomide + dexamethasone",
+   "part_index": 0,
+   "trial_name": "Bortezomib + Lenalidomide + Dexamethasone",
+   "all_parts": [
+    "Bortezomib",
+    "Lenalidomide",
+    "Dexamethasone"
+   ],
+   "part": "Bortezomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT07025005",
+   "studies": 2,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 12,
+   "name_key": "unmapped:velcade/thalidomide/dexamethasone",
+   "part_index": 1,
+   "trial_name": "Velcade/Thalidomide/Dexamethasone",
+   "all_parts": [
+    "Velcade",
+    "Thalidomide",
+    "Dexamethasone"
+   ],
+   "part": "Thalidomide",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "thalidomide",
+    "entity_id": "thalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00461747",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 13,
+   "name_key": "unmapped:doxil, melphalan, bortezomib",
+   "part_index": 0,
+   "trial_name": "Doxil, melphalan, bortezomib",
+   "all_parts": [
+    "Doxil",
+    "melphalan",
+    "bortezomib"
+   ],
+   "part": "Doxil",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "pegylated liposomal doxorubicin",
+    "entity_id": "pegylated-liposomal-doxorubicin"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00985907",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 14,
+   "name_key": "unmapped:bortezomib, dexamethasone, rituximab",
+   "part_index": 0,
+   "trial_name": "Bortezomib, Dexamethasone, Rituximab",
+   "all_parts": [
+    "Bortezomib",
+    "Dexamethasone",
+    "Rituximab"
+   ],
+   "part": "Bortezomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00832234",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 15,
+   "name_key": "unmapped:velcade, thalidomide, and dexamethasone",
+   "part_index": 2,
+   "trial_name": "Velcade, Thalidomide, and Dexamethasone",
+   "all_parts": [
+    "Velcade",
+    "Thalidomide",
+    "Dexamethasone"
+   ],
+   "part": "Dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00573391",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 16,
+   "name_key": "unmapped:enalapril and carvedilol",
+   "part_index": 1,
+   "trial_name": "Enalapril and carvedilol",
+   "all_parts": [
+    "Enalapril",
+    "carvedilol"
+   ],
+   "part": "carvedilol",
+   "linked_to": {
+    "kind": "label",
+    "pages": [
+     "CARVEDILOL",
+     "CARVEDILOL PHOSPHATE"
+    ]
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01110824",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 17,
+   "name_key": "unmapped:bendamustine plus bortezomib plus dexamethasone",
+   "part_index": 1,
+   "trial_name": "bendamustine plus bortezomib plus dexamethasone",
+   "all_parts": [
+    "bendamustine",
+    "bortezomib",
+    "dexamethasone"
+   ],
+   "part": "bortezomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01168804",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 18,
+   "name_key": "unmapped:daratumumab, thalidomide and dexamethasone",
+   "part_index": 1,
+   "trial_name": "Daratumumab, thalidomide and dexamethasone",
+   "all_parts": [
+    "Daratumumab",
+    "thalidomide",
+    "dexamethasone"
+   ],
+   "part": "thalidomide",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "thalidomide",
+    "entity_id": "thalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03143036",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 19,
+   "name_key": "unmapped:bortezomib, lenalidomide, dexamethasone",
+   "part_index": 1,
+   "trial_name": "Bortezomib, Lenalidomide, Dexamethasone",
+   "all_parts": [
+    "Bortezomib",
+    "Lenalidomide",
+    "Dexamethasone"
+   ],
+   "part": "Lenalidomide",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Lenalidomide",
+    "entity_id": "lenalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT04277845",
+   "studies": 2,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 20,
+   "name_key": "unmapped:velcade, melphalan, and dexamethasone",
+   "part_index": 1,
+   "trial_name": "Velcade, Melphalan, and Dexamethasone",
+   "all_parts": [
+    "Velcade",
+    "Melphalan",
+    "Dexamethasone"
+   ],
+   "part": "Melphalan",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Melphalan",
+    "entity_id": "melphalan"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00573391",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 21,
+   "name_key": "unmapped:melphalan, velcade, thalidomide, dexamethasone",
+   "part_index": 2,
+   "trial_name": "Melphalan, Velcade, Thalidomide, Dexamethasone",
+   "all_parts": [
+    "Melphalan",
+    "Velcade",
+    "Thalidomide",
+    "Dexamethasone"
+   ],
+   "part": "Thalidomide",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "thalidomide",
+    "entity_id": "thalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00577668",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 22,
+   "name_key": "unmapped:th-302 and dexamethasone",
+   "part_index": 0,
+   "trial_name": "TH-302 and Dexamethasone",
+   "all_parts": [
+    "TH-302",
+    "Dexamethasone"
+   ],
+   "part": "TH-302",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "evofosfamide",
+    "entity_id": "evofosfamide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01522872",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 23,
+   "name_key": "unmapped:busulfan, melphalan and fludarabine",
+   "part_index": 2,
+   "trial_name": "busulfan, melphalan and fludarabine",
+   "all_parts": [
+    "busulfan",
+    "melphalan",
+    "fludarabine"
+   ],
+   "part": "fludarabine",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Fludarabine",
+    "entity_id": "fludarabine"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01131169",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 24,
+   "name_key": "unmapped:scio-469 and bortezomib",
+   "part_index": 0,
+   "trial_name": "SCIO-469 and bortezomib",
+   "all_parts": [
+    "SCIO-469",
+    "bortezomib"
+   ],
+   "part": "SCIO-469",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "talmapimod",
+    "entity_id": "talmapimod"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00087867",
+   "studies": 2,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 25,
+   "name_key": "unmapped:venetoclax, dexamethasone, ixazomib, pomalidomide",
+   "part_index": 3,
+   "trial_name": "Venetoclax, dexamethasone, ixazomib, pomalidomide",
+   "all_parts": [
+    "Venetoclax",
+    "dexamethasone",
+    "ixazomib",
+    "pomalidomide"
+   ],
+   "part": "pomalidomide",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Pomalidomide",
+    "entity_id": "pomalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03732703",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 26,
+   "name_key": "unmapped:enasidenib, dexamethasone, ixazomib, pomalidomide",
+   "part_index": 0,
+   "trial_name": "Enasidenib, dexamethasone, ixazomib, pomalidomide",
+   "all_parts": [
+    "Enasidenib",
+    "dexamethasone",
+    "ixazomib",
+    "pomalidomide"
+   ],
+   "part": "Enasidenib",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "enasidenib",
+    "entity_id": "enasidenib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03732703",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 27,
+   "name_key": "unmapped:bortezomib + dexamethasone",
+   "part_index": 1,
+   "trial_name": "bortezomib + dexamethasone",
+   "all_parts": [
+    "bortezomib",
+    "dexamethasone"
+   ],
+   "part": "dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00861250",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 28,
+   "name_key": "unmapped:bendamustine, velcade and dexamethasone",
+   "part_index": 2,
+   "trial_name": "Bendamustine, Velcade and Dexamethasone",
+   "all_parts": [
+    "Bendamustine",
+    "Velcade",
+    "Dexamethasone"
+   ],
+   "part": "Dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01045681",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 29,
+   "name_key": "unmapped:cc-5013 plus dexamethasone",
+   "part_index": 0,
+   "trial_name": "CC-5013 plus dexamethasone",
+   "all_parts": [
+    "CC-5013",
+    "dexamethasone"
+   ],
+   "part": "CC-5013",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "lenalidomide",
+    "entity_id": "lenalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00424047",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 30,
+   "name_key": "unmapped:dexamethasone, bortezomib, doxorubicin",
+   "part_index": 1,
+   "trial_name": "Dexamethasone, Bortezomib, Doxorubicin",
+   "all_parts": [
+    "Dexamethasone",
+    "Bortezomib",
+    "Doxorubicin"
+   ],
+   "part": "Bortezomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00401804",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 31,
+   "name_key": "unmapped:siltuximab, velcade and dexamethasone",
+   "part_index": 1,
+   "trial_name": "Siltuximab, Velcade and dexamethasone",
+   "all_parts": [
+    "Siltuximab",
+    "Velcade",
+    "dexamethasone"
+   ],
+   "part": "Velcade",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01266811",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 32,
+   "name_key": "unmapped:melphalan, prednisone and thalidomide",
+   "part_index": 0,
+   "trial_name": "Melphalan, Prednisone and Thalidomide",
+   "all_parts": [
+    "Melphalan",
+    "Prednisone",
+    "Thalidomide"
+   ],
+   "part": "Melphalan",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Melphalan",
+    "entity_id": "melphalan"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00689936",
+   "studies": 2,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 33,
+   "name_key": "unmapped:busulfan, melphalan and fludarabine",
+   "part_index": 0,
+   "trial_name": "busulfan, melphalan and fludarabine",
+   "all_parts": [
+    "busulfan",
+    "melphalan",
+    "fludarabine"
+   ],
+   "part": "busulfan",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "busulfan",
+    "entity_id": "busulfan"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01131169",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 34,
+   "name_key": "unmapped:revlimid, melphalan, prednisone, thalidomide",
+   "part_index": 2,
+   "trial_name": "Revlimid, Melphalan, Prednisone, Thalidomide",
+   "all_parts": [
+    "Revlimid",
+    "Melphalan",
+    "Prednisone",
+    "Thalidomide"
+   ],
+   "part": "Prednisone",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "prednisone",
+    "entity_id": "prednisone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00961467",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 35,
+   "name_key": "unmapped:lenalidomide, pioglitazone, dexamethasone, treosulfan",
+   "part_index": 2,
+   "trial_name": "Lenalidomide, Pioglitazone, dexamethasone, treosulfan",
+   "all_parts": [
+    "Lenalidomide",
+    "Pioglitazone",
+    "dexamethasone",
+    "treosulfan"
+   ],
+   "part": "dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01010243",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 36,
+   "name_key": "unmapped:bortezomib, dexamethasone, and thalidomide",
+   "part_index": 1,
+   "trial_name": "bortezomib, dexamethasone, and thalidomide",
+   "all_parts": [
+    "bortezomib",
+    "dexamethasone",
+    "thalidomide"
+   ],
+   "part": "dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00531453",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 37,
+   "name_key": "unmapped:nivolumab plus ipilimumab",
+   "part_index": 0,
+   "trial_name": "Nivolumab plus Ipilimumab",
+   "all_parts": [
+    "Nivolumab",
+    "Ipilimumab"
+   ],
+   "part": "Nivolumab",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "nivolumab",
+    "entity_id": "nivolumab"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03297606",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 38,
+   "name_key": "unmapped:daratumumab, dexamethasone, ixazomib, pomalidomide",
+   "part_index": 1,
+   "trial_name": "Daratumumab, dexamethasone, ixazomib, pomalidomide",
+   "all_parts": [
+    "Daratumumab",
+    "dexamethasone",
+    "ixazomib",
+    "pomalidomide"
+   ],
+   "part": "dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03732703",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 39,
+   "name_key": "unmapped:dabrafenib plus trametinib",
+   "part_index": 1,
+   "trial_name": "Dabrafenib plus Trametinib",
+   "all_parts": [
+    "Dabrafenib",
+    "Trametinib"
+   ],
+   "part": "Trametinib",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "trametinib",
+    "entity_id": "trametinib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT02693535",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 40,
+   "name_key": "unmapped:daratumumab, dexamethasone, ixazomib, pomalidomide",
+   "part_index": 2,
+   "trial_name": "Daratumumab, dexamethasone, ixazomib, pomalidomide",
+   "all_parts": [
+    "Daratumumab",
+    "dexamethasone",
+    "ixazomib",
+    "pomalidomide"
+   ],
+   "part": "ixazomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Ixazomib",
+    "entity_id": "ixazomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03732703",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 41,
+   "name_key": "unmapped:vemurafenib plus cobimetinib",
+   "part_index": 0,
+   "trial_name": "Vemurafenib plus Cobimetinib",
+   "all_parts": [
+    "Vemurafenib",
+    "Cobimetinib"
+   ],
+   "part": "Vemurafenib",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "vemurafenib",
+    "entity_id": "vemurafenib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03297606",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 42,
+   "name_key": "unmapped:carfilzomib, , cyclophosphamide, dexamethasone",
+   "part_index": 1,
+   "trial_name": "Carfilzomib, , Cyclophosphamide, Dexamethasone",
+   "all_parts": [
+    "Carfilzomib",
+    "Cyclophosphamide",
+    "Dexamethasone"
+   ],
+   "part": "Cyclophosphamide",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Cyclophosphamide",
+    "entity_id": "cyclophosphamide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT02217163",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 43,
+   "name_key": "unmapped:belantamab mafodotin, venetoclax",
+   "part_index": 0,
+   "trial_name": "Belantamab mafodotin, Venetoclax",
+   "all_parts": [
+    "Belantamab mafodotin",
+    "Venetoclax"
+   ],
+   "part": "Belantamab mafodotin",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "belantamab mafodotin",
+    "entity_id": "belantamab-mafodotin"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT05853965",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 44,
+   "name_key": "unmapped:cyclophosphamide, prednisone, lenalidomide",
+   "part_index": 2,
+   "trial_name": "Cyclophosphamide, Prednisone, Lenalidomide",
+   "all_parts": [
+    "Cyclophosphamide",
+    "Prednisone",
+    "Lenalidomide"
+   ],
+   "part": "Lenalidomide",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Lenalidomide",
+    "entity_id": "lenalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01093196",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 45,
+   "name_key": "unmapped:daratumumab, thalidomide and dexamethasone",
+   "part_index": 0,
+   "trial_name": "Daratumumab, thalidomide and dexamethasone",
+   "all_parts": [
+    "Daratumumab",
+    "thalidomide",
+    "dexamethasone"
+   ],
+   "part": "Daratumumab",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Daratumumab",
+    "entity_id": "daratumumab"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03143036",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 46,
+   "name_key": "unmapped:thalidomide, cyclophosphamide, dexamethasone",
+   "part_index": 0,
+   "trial_name": "Thalidomide, Cyclophosphamide, Dexamethasone",
+   "all_parts": [
+    "Thalidomide",
+    "Cyclophosphamide",
+    "Dexamethasone"
+   ],
+   "part": "Thalidomide",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "thalidomide",
+    "entity_id": "thalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01532856",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 47,
+   "name_key": "unmapped:bendamustine, velcade and dexamethasone",
+   "part_index": 0,
+   "trial_name": "Bendamustine, Velcade and Dexamethasone",
+   "all_parts": [
+    "Bendamustine",
+    "Velcade",
+    "Dexamethasone"
+   ],
+   "part": "Bendamustine",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "bendamustine",
+    "entity_id": "bendamustine"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01045681",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 48,
+   "name_key": "unmapped:velcade, thalidomide, dexamethasone",
+   "part_index": 0,
+   "trial_name": "Velcade, Thalidomide, Dexamethasone",
+   "all_parts": [
+    "Velcade",
+    "Thalidomide",
+    "Dexamethasone"
+   ],
+   "part": "Velcade",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00111748",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 49,
+   "name_key": "unmapped:daratumumab, ixazomib, dexamethasone",
+   "part_index": 0,
+   "trial_name": "Daratumumab, Ixazomib, Dexamethasone",
+   "all_parts": [
+    "Daratumumab",
+    "Ixazomib",
+    "Dexamethasone"
+   ],
+   "part": "Daratumumab",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Daratumumab",
+    "entity_id": "daratumumab"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03746652",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 50,
+   "name_key": "unmapped:lenalidomide, bendamustine, prednisone",
+   "part_index": 0,
+   "trial_name": "Lenalidomide, Bendamustine, Prednisone",
+   "all_parts": [
+    "Lenalidomide",
+    "Bendamustine",
+    "Prednisone"
+   ],
+   "part": "Lenalidomide",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Lenalidomide",
+    "entity_id": "lenalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01002703",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 51,
+   "name_key": "unmapped:vorinostat, lenalidomide, carfilzomib, dexamethasone",
+   "part_index": 3,
+   "trial_name": "Vorinostat, Lenalidomide, Carfilzomib, Dexamethasone",
+   "all_parts": [
+    "Vorinostat",
+    "Lenalidomide",
+    "Carfilzomib",
+    "Dexamethasone"
+   ],
+   "part": "Dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01297764",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 52,
+   "name_key": "unmapped:belantamab mafodotin, dexamethasone, ixazomib, pomalidomide",
+   "part_index": 2,
+   "trial_name": "Belantamab mafodotin, dexamethasone, ixazomib, pomalidomide",
+   "all_parts": [
+    "Belantamab mafodotin",
+    "dexamethasone",
+    "ixazomib",
+    "pomalidomide"
+   ],
+   "part": "ixazomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Ixazomib",
+    "entity_id": "ixazomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03732703",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 53,
+   "name_key": "unmapped:bortezomib, cyclophosphamide, thalidomide, dexamethasone",
+   "part_index": 0,
+   "trial_name": "Bortezomib, cyclophosphamide, thalidomide, dexamethasone",
+   "all_parts": [
+    "Bortezomib",
+    "cyclophosphamide",
+    "thalidomide",
+    "dexamethasone"
+   ],
+   "part": "Bortezomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03402295",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 54,
+   "name_key": "unmapped:lenalidomide and dexamethasone",
+   "part_index": 1,
+   "trial_name": "Lenalidomide and Dexamethasone",
+   "all_parts": [
+    "Lenalidomide",
+    "Dexamethasone"
+   ],
+   "part": "Dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00807599",
+   "studies": 3,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 55,
+   "name_key": "unmapped:carfilzomib, lenalidomide, dexamethasone, belantamab mafodotin",
+   "part_index": 1,
+   "trial_name": "Carfilzomib, Lenalidomide, Dexamethasone, Belantamab Mafodotin",
+   "all_parts": [
+    "Carfilzomib",
+    "Lenalidomide",
+    "Dexamethasone",
+    "Belantamab Mafodotin"
+   ],
+   "part": "Lenalidomide",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Lenalidomide",
+    "entity_id": "lenalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT04822337",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 56,
+   "name_key": "unmapped:bortezomib; pegylated liposomal doxorubicin",
+   "part_index": 0,
+   "trial_name": "bortezomib; pegylated liposomal doxorubicin",
+   "all_parts": [
+    "bortezomib",
+    "pegylated liposomal doxorubicin"
+   ],
+   "part": "bortezomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00706953",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 57,
+   "name_key": "unmapped:lenalidomide, bortezomib",
+   "part_index": 1,
+   "trial_name": "Lenalidomide, Bortezomib",
+   "all_parts": [
+    "Lenalidomide",
+    "Bortezomib"
+   ],
+   "part": "Bortezomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01191060",
+   "studies": 3,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 58,
+   "name_key": "unmapped:belantamab mafodotin, cyclophosphamide and dexamethasone",
+   "part_index": 1,
+   "trial_name": "Belantamab Mafodotin, Cyclophosphamide and Dexamethasone",
+   "all_parts": [
+    "Belantamab Mafodotin",
+    "Cyclophosphamide",
+    "Dexamethasone"
+   ],
+   "part": "Cyclophosphamide",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Cyclophosphamide",
+    "entity_id": "cyclophosphamide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT04896658",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 59,
+   "name_key": "unmapped:bortezomib/dexamethasone",
+   "part_index": 0,
+   "trial_name": "Bortezomib/Dexamethasone",
+   "all_parts": [
+    "Bortezomib",
+    "Dexamethasone"
+   ],
+   "part": "Bortezomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00609817",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 60,
+   "name_key": "unmapped:bendamustine plus bortezomib plus dexamethasone",
+   "part_index": 0,
+   "trial_name": "bendamustine plus bortezomib plus dexamethasone",
+   "all_parts": [
+    "bendamustine",
+    "bortezomib",
+    "dexamethasone"
+   ],
+   "part": "bendamustine",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "bendamustine",
+    "entity_id": "bendamustine"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01168804",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 61,
+   "name_key": "unmapped:daratumumab, ixazomib, dexamethasone",
+   "part_index": 2,
+   "trial_name": "Daratumumab, Ixazomib, Dexamethasone",
+   "all_parts": [
+    "Daratumumab",
+    "Ixazomib",
+    "Dexamethasone"
+   ],
+   "part": "Dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03746652",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 62,
+   "name_key": "unmapped:melphalan/prednisone/velcade",
+   "part_index": 2,
+   "trial_name": "Melphalan/Prednisone/Velcade",
+   "all_parts": [
+    "Melphalan",
+    "Prednisone",
+    "Velcade"
+   ],
+   "part": "Velcade",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00443235",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 63,
+   "name_key": "unmapped:venetoclax, dexamethasone, ixazomib, pomalidomide",
+   "part_index": 2,
+   "trial_name": "Venetoclax, dexamethasone, ixazomib, pomalidomide",
+   "all_parts": [
+    "Venetoclax",
+    "dexamethasone",
+    "ixazomib",
+    "pomalidomide"
+   ],
+   "part": "ixazomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Ixazomib",
+    "entity_id": "ixazomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03732703",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 64,
+   "name_key": "unmapped:venetoclax, dexamethasone, ixazomib, pomalidomide",
+   "part_index": 0,
+   "trial_name": "Venetoclax, dexamethasone, ixazomib, pomalidomide",
+   "all_parts": [
+    "Venetoclax",
+    "dexamethasone",
+    "ixazomib",
+    "pomalidomide"
+   ],
+   "part": "Venetoclax",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "venetoclax",
+    "entity_id": "venetoclax"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03732703",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 65,
+   "name_key": "unmapped:arsenic trioxide, ascorbic acid and bortezomib",
+   "part_index": 2,
+   "trial_name": "Arsenic Trioxide, Ascorbic Acid and Bortezomib",
+   "all_parts": [
+    "Arsenic Trioxide",
+    "Ascorbic Acid",
+    "Bortezomib"
+   ],
+   "part": "Bortezomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00590603",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 66,
+   "name_key": "unmapped:liposomal doxorubicin/melphalan/bortezomib",
+   "part_index": 2,
+   "trial_name": "Liposomal Doxorubicin/Melphalan/Bortezomib",
+   "all_parts": [
+    "Liposomal Doxorubicin",
+    "Melphalan",
+    "Bortezomib"
+   ],
+   "part": "Bortezomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00516191",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 67,
+   "name_key": "unmapped:cobimetinib, dexamethasone, ixazomib, pomalidomide",
+   "part_index": 2,
+   "trial_name": "Cobimetinib, dexamethasone, ixazomib, pomalidomide",
+   "all_parts": [
+    "Cobimetinib",
+    "dexamethasone",
+    "ixazomib",
+    "pomalidomide"
+   ],
+   "part": "ixazomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Ixazomib",
+    "entity_id": "ixazomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03732703",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 68,
+   "name_key": "unmapped:vemurafenib plus cobimetinib",
+   "part_index": 1,
+   "trial_name": "Vemurafenib plus Cobimetinib",
+   "all_parts": [
+    "Vemurafenib",
+    "Cobimetinib"
+   ],
+   "part": "Cobimetinib",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "cobimetinib",
+    "entity_id": "cobimetinib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03297606",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 69,
+   "name_key": "unmapped:pomalidomide and dexamethasone",
+   "part_index": 1,
+   "trial_name": "Pomalidomide and Dexamethasone",
+   "all_parts": [
+    "Pomalidomide",
+    "Dexamethasone"
+   ],
+   "part": "Dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT02045017",
+   "studies": 2,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 70,
+   "name_key": "unmapped:belantamab mafodotin, cyclophosphamide and dexamethasone",
+   "part_index": 2,
+   "trial_name": "Belantamab Mafodotin, Cyclophosphamide and Dexamethasone",
+   "all_parts": [
+    "Belantamab Mafodotin",
+    "Cyclophosphamide",
+    "Dexamethasone"
+   ],
+   "part": "Dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT04896658",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 71,
+   "name_key": "unmapped:melphalan, prednisone, thalidomide",
+   "part_index": 1,
+   "trial_name": "melphalan, prednisone, thalidomide",
+   "all_parts": [
+    "melphalan",
+    "prednisone",
+    "thalidomide"
+   ],
+   "part": "prednisone",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "prednisone",
+    "entity_id": "prednisone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00644306",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 72,
+   "name_key": "unmapped:cobimetinib, dexamethasone, ixazomib, pomalidomide",
+   "part_index": 1,
+   "trial_name": "Cobimetinib, dexamethasone, ixazomib, pomalidomide",
+   "all_parts": [
+    "Cobimetinib",
+    "dexamethasone",
+    "ixazomib",
+    "pomalidomide"
+   ],
+   "part": "dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03732703",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 73,
+   "name_key": "unmapped:erdafitinib, dexamethasone, ixazomib, pomalidomide",
+   "part_index": 3,
+   "trial_name": "Erdafitinib, dexamethasone, ixazomib, pomalidomide",
+   "all_parts": [
+    "Erdafitinib",
+    "dexamethasone",
+    "ixazomib",
+    "pomalidomide"
+   ],
+   "part": "pomalidomide",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Pomalidomide",
+    "entity_id": "pomalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03732703",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 74,
+   "name_key": "unmapped:ixazomib/pomalidomide/dexamethasone",
+   "part_index": 1,
+   "trial_name": "Ixazomib/Pomalidomide/Dexamethasone",
+   "all_parts": [
+    "Ixazomib",
+    "Pomalidomide",
+    "Dexamethasone"
+   ],
+   "part": "Pomalidomide",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Pomalidomide",
+    "entity_id": "pomalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT03683277",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 75,
+   "name_key": "unmapped:velcade/thalidomide/dexamethasone",
+   "part_index": 2,
+   "trial_name": "Velcade/Thalidomide/Dexamethasone",
+   "all_parts": [
+    "Velcade",
+    "Thalidomide",
+    "Dexamethasone"
+   ],
+   "part": "Dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00461747",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 76,
+   "name_key": "unmapped:carfilzomib, cyclophosphamide, dexamethasone",
+   "part_index": 0,
+   "trial_name": "CARFILZOMIB, CYCLOPHOSPHAMIDE, DEXAMETHASONE",
+   "all_parts": [
+    "CARFILZOMIB",
+    "CYCLOPHOSPHAMIDE",
+    "DEXAMETHASONE"
+   ],
+   "part": "CARFILZOMIB",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Carfilzomib",
+    "entity_id": "carfilzomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01346787",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 77,
+   "name_key": "unmapped:busulfan, and melphalan, and alemtuzumab",
+   "part_index": 0,
+   "trial_name": "busulfan, and melphalan, and alemtuzumab",
+   "all_parts": [
+    "busulfan",
+    "melphalan",
+    "alemtuzumab"
+   ],
+   "part": "busulfan",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "busulfan",
+    "entity_id": "busulfan"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00997386",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 78,
+   "name_key": "unmapped:bortezomib, dexamethasone, and thalidomide",
+   "part_index": 0,
+   "trial_name": "bortezomib, dexamethasone, and thalidomide",
+   "all_parts": [
+    "bortezomib",
+    "dexamethasone",
+    "thalidomide"
+   ],
+   "part": "bortezomib",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00531453",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 79,
+   "name_key": "unmapped:dabrafenib plus trametinib",
+   "part_index": 0,
+   "trial_name": "Dabrafenib plus Trametinib",
+   "all_parts": [
+    "Dabrafenib",
+    "Trametinib"
+   ],
+   "part": "Dabrafenib",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "dabrafenib",
+    "entity_id": "dabrafenib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT02693535",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 80,
+   "name_key": "unmapped:busulfan, and melphalan, and alemtuzumab",
+   "part_index": 1,
+   "trial_name": "busulfan, and melphalan, and alemtuzumab",
+   "all_parts": [
+    "busulfan",
+    "melphalan",
+    "alemtuzumab"
+   ],
+   "part": "melphalan",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Melphalan",
+    "entity_id": "melphalan"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00997386",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 81,
+   "name_key": "unmapped:carfilzomib, lenalidomide, dexamethasone, belantamab mafodotin",
+   "part_index": 3,
+   "trial_name": "Carfilzomib, Lenalidomide, Dexamethasone, Belantamab Mafodotin",
+   "all_parts": [
+    "Carfilzomib",
+    "Lenalidomide",
+    "Dexamethasone",
+    "Belantamab Mafodotin"
+   ],
+   "part": "Belantamab Mafodotin",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "belantamab mafodotin",
+    "entity_id": "belantamab-mafodotin"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT04822337",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 82,
+   "name_key": "unmapped:bortezomib, dexamethasone, thalidomide, and cyclophosphamide",
+   "part_index": 2,
+   "trial_name": "bortezomib, dexamethasone, thalidomide, and cyclophosphamide",
+   "all_parts": [
+    "bortezomib",
+    "dexamethasone",
+    "thalidomide",
+    "cyclophosphamide"
+   ],
+   "part": "thalidomide",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "thalidomide",
+    "entity_id": "thalidomide"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00531453",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 83,
+   "name_key": "unmapped:carfilzomib and dexamethasone",
+   "part_index": 1,
+   "trial_name": "Carfilzomib and Dexamethasone",
+   "all_parts": [
+    "Carfilzomib",
+    "Dexamethasone"
+   ],
+   "part": "Dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01792102",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 84,
+   "name_key": "unmapped:velcade/dexamethasone",
+   "part_index": 0,
+   "trial_name": "Velcade/Dexamethasone",
+   "all_parts": [
+    "Velcade",
+    "Dexamethasone"
+   ],
+   "part": "Velcade",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Bortezomib",
+    "entity_id": "bortezomib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00391157",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 85,
+   "name_key": "unmapped:fludarabine/busulfan",
+   "part_index": 0,
+   "trial_name": "fludarabine/busulfan",
+   "all_parts": [
+    "fludarabine",
+    "busulfan"
+   ],
+   "part": "fludarabine",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Fludarabine",
+    "entity_id": "fludarabine"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT01499147",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 86,
+   "name_key": "unmapped:daratumumab + pomalidomide + dexamethasone",
+   "part_index": 2,
+   "trial_name": "Daratumumab + pomalidomide + dexamethasone",
+   "all_parts": [
+    "Daratumumab",
+    "pomalidomide",
+    "dexamethasone"
+   ],
+   "part": "dexamethasone",
+   "linked_to": {
+    "kind": "catalog",
+    "drug": "Dexamethasone",
+    "entity_id": "dexamethasone"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT07742215",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 87,
+   "name_key": "unmapped:atezolizumab and talazoparib (closed to enrollment)",
+   "part_index": 1,
+   "trial_name": "Atezolizumab and Talazoparib (CLOSED TO ENROLLMENT)",
+   "all_parts": [
+    "Atezolizumab",
+    "Talazoparib (CLOSED TO ENROLLMENT)"
+   ],
+   "part": "Talazoparib (CLOSED TO ENROLLMENT)",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "talazoparib",
+    "entity_id": "talazoparib"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT02693535",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 88,
+   "name_key": "unmapped:hydrocodone/acetaminophen",
+   "part_index": 0,
+   "trial_name": "Hydrocodone/Acetaminophen",
+   "all_parts": [
+    "Hydrocodone",
+    "Acetaminophen"
+   ],
+   "part": "Hydrocodone",
+   "linked_to": {
+    "kind": "label",
+    "pages": [
+     "HYDROCODONE BITARTRATE"
+    ]
+   },
+   "combination_pages": [
+    "ACETAMINOPHEN and HYDROCODONE BITARTRATE"
+   ],
+   "example_study": "https://clinicaltrials.gov/study/NCT03823534",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 89,
+   "name_key": "unmapped:talquetamab and lenalidomide",
+   "part_index": 0,
+   "trial_name": "Talquetamab and Lenalidomide",
+   "all_parts": [
+    "Talquetamab",
+    "Lenalidomide"
+   ],
+   "part": "Talquetamab",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "talquetamab",
+    "entity_id": "talquetamab"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT06461988",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  },
+  {
+   "draw": 90,
+   "name_key": "unmapped:busulfan, and melphalan, and alemtuzumab",
+   "part_index": 2,
+   "trial_name": "busulfan, and melphalan, and alemtuzumab",
+   "all_parts": [
+    "busulfan",
+    "melphalan",
+    "alemtuzumab"
+   ],
+   "part": "alemtuzumab",
+   "linked_to": {
+    "kind": "reviewed",
+    "drug": "alemtuzumab",
+    "entity_id": "alemtuzumab"
+   },
+   "combination_pages": [],
+   "example_study": "https://clinicaltrials.gov/study/NCT00997386",
+   "studies": 1,
+   "verdict": null,
+   "error_kind": null,
+   "note": null
+  }
+ ]
+}
