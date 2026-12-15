@@ -1,0 +1,60 @@
+{
+ "schema_version": "trial-name-splitting-check-plan-v1",
+ "plan_version": "trial-name-splitting-check-plan-v1.0",
+ "recorded_on": "2026-12-15",
+ "status": "locked_before_computation",
+ "locked_on": "2026-12-15",
+ "decisions": [
+  "0010 (trial-to-drug matching splits combination names; investigational drugs wait)",
+  "Owner's choices of 15 December 2026: every part must match; '/' is a separator; partly matched names shown, not linked; fixed-combination products also linked to their combination page (\"perfect, I approve this\")."
+ ],
+ "questions": [
+  "When a trial's drug name is split on the fixed separators and every part matches exactly, does each part refer to the drug it is linked to?"
+ ],
+ "not_this": [
+  "Not a check of any model; nothing here feeds a calculation.",
+  "Names matched today by drug-aliases-v1.2 are not changed and not reviewed here (tests/test_alias_matching_regression.py pins them).",
+  "Partly matched names are not linked and not sampled.",
+  "Investigational code names and cell therapies stay unmatched (decision 0010)."
+ ],
+ "method": {
+  "module": "intelligence_store/name_splitting.py",
+  "method_version": "drug-aliases-split-v1",
+  "separators": [
+   ",",
+   ";",
+   "+",
+   "&",
+   "/",
+   "and",
+   "plus",
+   "with"
+  ],
+  "rule": "Applied only to names drug-aliases-v1.2 leaves unmatched. Every part must equal, after intervention_names.name_key, a catalogue alias, an owner-reviewed formatting-group name, or a label term (ingredient name or stated active moiety of a single-ingredient drug page), in that order of precedence. All parts matched: split-matched, studies linked. Some parts matched: partly matched, shown only. Combination page linked when one label-page candidate per part together form a combination drug page."
+ },
+ "inputs": {
+  "cohort": "Cohort 1, Multiple Myeloma, drug-biologic scope, as frozen in the owner's instance/intelligence.db (3,085 studies with a drug name; 2,411 formatting groups; read-only)",
+  "matching_today": "drug-aliases-v1.2 with drug_aliases_v2.json (sha256 e8e3bf07cc57b0fa365afebc024b38fd6b86762ce2c31504e261ed7eb7373ac8) and formatting_group_mappings_v1.json (sha256 0e251f32f4ecf7e8675fa4d14c2032bb542b5f1288b3195c400f53d58ce4f337)",
+  "label_terms": "pages_de0bbe3fb8a9_v2.sqlite on the MarloData drive, index digest f2157dcef6c29ce6afee046afbd3ee191a1b55502559332f59cb625f0766e6c3 (drug-page-index-v2)"
+ },
+ "frame": "Every part of every split-matched name in cohort 1 (name_splitting.part_frame), in a fixed order.",
+ "draw": "name_splitting.draw_parts with seed 20261215: 90 parts in draw order. The first 80 reviewable are counted; the last 10 are spares, used in order only to replace parts marked not_reviewable.",
+ "what_the_owner_checks": "For each drawn part: the trial's full drug name as registered (an example study is linked), the part, and what it is linked to (a catalogue drug, an owner-reviewed drug, or label drug pages, plus any combination page). Verdict match if the part, as written, names that drug (a brand, generic, salt or abbreviation of it counts) and the split did not cut one drug's name in two; if a combination page is shown, it must be the product the name refers to. Otherwise error, with one kind: wrong_drug, split_broke_a_name, combination_page_wrong or other. Mark not_reviewable only if the trial record cannot be opened.",
+ "not_errors": [
+  "A drug given in the trial under another arm or schedule: the check is whether the name refers to the drug, not how the trial uses it.",
+  "A label page title in capitals or as a salt (for example DEXAMETHASONE SODIUM PHOSPHATE alongside DEXAMETHASONE): pages are per ingredient as coded."
+ ],
+ "rule": "Pass if at most 2 of the 80 counted parts are errors (78 of 80 gives a Clopper-Pearson two-sided 95% lower bound of 0.913; 3 errors give 0.894). Fail with 3 or more. Incomplete if fewer than 80 parts are reviewable among the 90 drawn.",
+ "on_pass": "Split matches are shown on the drug pages and the drug label pages as their own kind of link (method drug-aliases-split-v1), beside today's matches; partly matched names are listed as partly matched, not linked.",
+ "on_fail": "No split match is shown. The error kinds guide a new method version, which needs a new locked check on newly drawn parts.",
+ "record": "The completed review sheet is pinned as a data file; the check gets a dataset ledger use (checked_not_blind) and a findings line.",
+ "not_blind": "A dry run on cohort 1 on 15 December, before this plan, counted the names and studies: 107 names with every part matched (79 studies would gain a match with '/' as a separator, 70 without), 168 partly matched; 13 example names needing '/' were seen. The method and rule were fixed from it with the owner.",
+ "known_limits": [
+  "80 parts measure the method at a coarse level: a pass is compatible with an error rate up to about 9%.",
+  "Matching is exact; misspelt parts ('dexamethason') stay unmatched, and their names show as partly matched."
+ ],
+ "before_lock": [
+  "Every step run on made-up names (tests/test_name_splitting.py).",
+  "Today's matching pinned (tests/test_alias_matching_regression.py)."
+ ]
+}

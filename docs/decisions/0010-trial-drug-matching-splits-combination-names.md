@@ -30,3 +30,7 @@ Matching today is exact by design (`drug_aliases.py`, method drug-aliases-v1.2):
 - The first release is done (investigational drugs).
 - The splitting plan's sampled review fails.
 - The label pipeline's ingredient names leave a large part of group A without a page.
+
+## Plan locked, 15 December 2026
+
+A read-only dry run on cohort 1 (15 December) found fewer gains than the estimate above: of the 1,450 unmatched names, 977 have no separator (codes, cell therapies, procedures); 107 split into parts that all match and 168 into parts of which only some match. With every part required, 79 of the 838 unmatched studies would gain a match (70 without "/"). The owner chose: every part must match; "/" is a separator; partly matched names are shown, not linked; a fixed-combination product is also linked to its combination page. Matching targets are catalogue aliases, owner-reviewed names and, new, the label pages' ingredient and stated-moiety names. Method `drug-aliases-split-v1` (`intelligence_store/name_splitting.py`); check plan `data/trial_name_splitting_check_plan_v1.json` (80 parts drawn, pass with at most 2 errors; not blind); today's matching pinned by `tests/test_alias_matching_regression.py`.
