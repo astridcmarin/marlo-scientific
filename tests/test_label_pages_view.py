@@ -93,6 +93,30 @@ class LabelPagesViewTests(unittest.TestCase):
         self.assertEqual(v.display_name('Junel^(®) 21 Day\n(norethindrone acetate and ethinyl estradiol tablets)'), 'Junel® 21 Day')
         self.assertEqual(v.display_name(''), '')
 
+    def test_catalogue_label_sections_verbatim(self):
+        links = {'meto': [{'unii': 'TTTTTTTTTT', 'ingredient': 'METOPROLOL TARTRATE'}], 'none': [{'unii': 'XXXXXXXXXX', 'ingredient': 'X'}]}
+        ref = v.catalogue_label(self.pcon, self.lcon, 'meto', links)
+        self.assertEqual([p['title'] for p in ref['pages']], ['METOPROLOL TARTRATE'])
+        self.assertEqual((ref['label']['set_id'], ref['label']['brand'], ref['reference_in_release']), (tlp.sid(1), True, False))
+        chosen = v.catalogue_label(self.pcon, self.lcon, 'meto', links, reference_set_id=tlp.sid(3).upper())
+        self.assertEqual((chosen['label']['set_id'], chosen['label']['version'], chosen['reference_in_release']), (tlp.sid(3), 2, True))
+        elsewhere = v.catalogue_label(self.pcon, self.lcon, 'meto', links, reference_set_id=tlp.sid(2))  # on another page
+        self.assertEqual((elsewhere['label']['set_id'], elsewhere['reference_in_release']), (tlp.sid(1), False))
+        self.assertEqual([b['title'] for b in ref['sections']], ['Boxed warning', 'Drug interactions'])
+        self.assertEqual([[s['heading'] for s in b['sections']] for b in ref['sections']],
+                         [['WARNING: EXAMPLE'], ['7 DRUG INTERACTIONS', '7.1 Example']])
+        self.assertEqual(ref['sections'][1]['sections'][1]['text'], 'Subsection text.')
+        self.assertEqual(ref['missing'], ['Warnings and precautions'])
+        self.assertIsNone(v.catalogue_label(self.pcon, self.lcon, 'not-in-catalogue', links))
+        self.assertEqual(v.catalogue_label(self.pcon, self.lcon, 'none', links)['pages'], [])
+
+    def test_pinned_catalogue_links(self):
+        links = v.catalogue_links()
+        self.assertEqual(sorted(links), ['bortezomib', 'carfilzomib', 'cyclophosphamide', 'daratumumab', 'dexamethasone',
+                                         'fludarabine', 'ixazomib', 'lenalidomide', 'melphalan', 'pomalidomide'])
+        self.assertEqual(sum(len(p) for p in links.values()), 12)
+        self.assertEqual(v.catalogue_reference_overrides(), {'dexamethasone': '6b9cf32c-6d60-4853-bbfd-2304ffc2c129'})
+
     def test_unassigned(self):
         rows = v.unassigned(self.pcon, self.lcon)
         self.assertEqual([r['set_id'] for r in rows], [tlp.sid(8)])

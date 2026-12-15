@@ -25,7 +25,7 @@ def ing(unii, name, moiety=None, cls='ACTIB'):
 
 
 def spl(set_id, version=1, effective='20260101', category='NDA', application='NDA000001', ingredients=(), parts=(),
-        labeller='Example Pharma Inc.'):
+        labeller='Example Pharma Inc.', extra_sections=''):
     part_xml = ''.join(f'<part><quantity/><partProduct><name>Part</name>{"".join(p)}</partProduct></part>' for p in parts)
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <document xmlns="urn:hl7-org:v3">
@@ -47,7 +47,7 @@ def spl(set_id, version=1, effective='20260101', category='NDA', application='ND
       </manufacturedProduct></subject>
     </section></component>
     <component><section><code code="34067-9" codeSystem="2.16.840.1.113883.6.1"/><title>1 INDICATIONS</title>
-      <text><paragraph>Text.</paragraph></text></section></component>
+      <text><paragraph>Text.</paragraph></text></section></component>{extra_sections}
   </structuredBody></component>
 </document>'''.encode('utf-8')
 
@@ -57,9 +57,17 @@ def sid(i):
 
 
 METO = ('MMMMMMMMMM', 'METOPROLOL')
+BOXED_AND_INTERACTIONS = '''
+    <component><section><code code="34073-7" codeSystem="2.16.840.1.113883.6.1"/><title>7 DRUG INTERACTIONS</title>
+      <text><paragraph>Interaction text.</paragraph></text>
+      <component><section><code code="42229-5" codeSystem="2.16.840.1.113883.6.1"/><title>7.1 Example</title>
+        <text><paragraph>Subsection text.</paragraph></text></section></component></section></component>
+    <component><section><code code="34066-1" codeSystem="2.16.840.1.113883.6.1"/><title>WARNING: EXAMPLE</title>
+      <text><paragraph>Boxed text.</paragraph></text></section></component>'''
 LABELS = [
     # metoprolol tartrate, brand, application NDA000010, older label
-    spl(sid(1), effective='20240101', application='NDA000010', ingredients=[ing('TTTTTTTTTT', 'METOPROLOL TARTRATE', METO)]),
+    spl(sid(1), effective='20240101', application='NDA000010', ingredients=[ing('TTTTTTTTTT', 'METOPROLOL TARTRATE', METO)],
+        extra_sections=BOXED_AND_INTERACTIONS),
     # metoprolol succinate, brand, application NDA000020, newer label
     spl(sid(2), effective='20260301', application='NDA000020', ingredients=[ing('SSSSSSSSSS', 'METOPROLOL SUCCINATE', METO)]),
     # metoprolol tartrate generic, two versions in the release (v1 older, v2 newer)

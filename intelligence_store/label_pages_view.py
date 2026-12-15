@@ -24,6 +24,11 @@ CHECKS = ({'finding': 'label_pilot_spl_text_v1', 'report': 'docs/verification/la
           {'finding': 'label_kit_ingredients_v2', 'report': 'docs/verification/label_kit_check_review_v1.json',
            'text': 'Kit ingredients and page placement matched DailyMed in 20 of 20 sampled kits (95% lower bound 0.832; not blind).'})
 
+CATALOGUE_LINKS_PATH = __import__('pathlib').Path(__file__).parent / 'data' / 'catalogue_label_pages_v1.json'
+CATALOGUE_LINKS_SHA256 = 'cdf8eef149b2580738b9fbd32fda568f7abae67ed9544fff76bf79631e0c4a22'
+# Sections shown on a catalogue drug's page in place of its AI-written summaries (LOINC section codes, as in the labels).
+CATALOGUE_SECTIONS = (('34066-1', 'Boxed warning'), ('43685-7', 'Warnings and precautions'), ('34073-7', 'Drug interactions'))
+
 _verified = {}
 _lock = threading.Lock()
 
@@ -203,11 +208,79 @@ def unassigned(pcon, lcon):
              'marketing_categories': docs.get((s, v), {}).get('marketing_categories', [])} for s, v, r in rows]
 
 
+def catalogue_links(path=CATALOGUE_LINKS_PATH, expected=CATALOGUE_LINKS_SHA256):
+    raw = path.read_bytes()
+    if __import__('hashlib').sha256(raw).hexdigest() != expected:
+        raise ValueError('The catalogue to label pages file is missing or changed.')
+    return {e['entity_id']: e['pages'] for e in json.loads(raw)['entries']}
+
+
+def catalogue_reference_overrides(path=CATALOGUE_LINKS_PATH, expected=CATALOGUE_LINKS_SHA256):
+    """Reference set IDs recorded in the catalogue file where the catalogue's own cited set ID is not in the release."""
+    catalogue_links(path, expected)
+    return {e['entity_id']: e['reference_set_id'] for e in json.loads(path.read_bytes())['entries'] if e.get('reference_set_id')}
+
+
+def catalogue_label(pcon, lcon, entity_id, links=None, reference_set_id=None):
+    """For a catalogue drug: its label pages, and from its reference label the boxed warning, warnings and precautions,
+    and drug interactions sections with their subsections, verbatim. The reference label is the one the catalogue entry
+    already cites (reference_set_id), in its newest version in the release, when it is on one of the drug's pages;
+    otherwise the first label on the first page, and the result says so. None if the drug is not in the catalogue file."""
+    pages = (links or catalogue_links()).get(entity_id)
+    if pages is None:
+        return None
+    found = []
+    for p in pages:
+        row = pcon.execute('SELECT page_key, slug, title, n_labels FROM drug_page WHERE page_key=?', (p['unii'],)).fetchone()
+        if row:
+            found.append({'unii': row[0], 'slug': row[1], 'title': row[2], 'labels': row[3]})
+    out = {'pages': found, 'label': None, 'sections': [], 'missing': [], 'reference_in_release': False, 'review_state': lp.REVIEW_STATE, 'checks': CHECKS}
+    if not found:
+        return out
+    keys = [p['unii'] for p in found]
+    chosen = None
+    if reference_set_id:
+        chosen = pcon.execute('SELECT set_id, version, group_name FROM drug_page_label WHERE set_id=? AND page_key IN (%s)'
+                              % ','.join('?' * len(keys)), [reference_set_id.lower()] + keys).fetchone()
+    out['reference_in_release'] = chosen is not None
+    if chosen is None:
+        chosen = pcon.execute('SELECT set_id, version, group_name FROM drug_page_label WHERE page_key=? ORDER BY rank LIMIT 1',
+                              (keys[0],)).fetchone()
+    lab = label_view(pcon, lcon, chosen[0])
+    out['label'] = {k: lab[k] for k in ('set_id', 'version', 'name', 'labeller', 'date', 'source_url', 'application_numbers')}
+    out['label']['brand'] = chosen[2] == lp.BRAND
+    codes = {}
+    for o, c in lcon.execute('SELECT ord, code FROM label_section WHERE set_id=? AND version=? AND method_version=?',
+                             (lab['set_id'], lab['version'], READER_METHOD)):
+        codes[o] = c
+    wanted = dict(CATALOGUE_SECTIONS)
+    keep, top = set(), {}
+    for s in lab['sections']:  # sections come in document order, so a parent is seen before its subsections
+        if s['parent_ord'] is None and codes.get(s['ord']) in wanted:
+            keep.add(s['ord'])
+            top[s['ord']] = wanted[codes[s['ord']]]
+        elif s['parent_ord'] in keep:
+            keep.add(s['ord'])
+    titles = [t for _, t in CATALOGUE_SECTIONS]
+    for r in sorted(top, key=lambda o: (titles.index(top[o]), o)):
+        block = [s for s in lab['sections'] if s['ord'] in keep and _root(s, lab['sections']) == r]
+        out['sections'].append({'title': top[r], 'sections': block})
+    out['missing'] = [t for c, t in CATALOGUE_SECTIONS if t not in top.values()]
+    return out
+
+
+def _root(section, sections):
+    by_ord = {s['ord']: s for s in sections}
+    while section['parent_ord'] is not None:
+        section = by_ord[section['parent_ord']]
+    return section['ord']
+
+
 def build_summary(report=None):
     r = report or lp.load_build_report()
     return {'built_on': r['built_on'], 'labels': r['summary']['labels_read'], 'pages': r['summary']['pages'],
             'unassigned': r['summary']['labels_unassigned'], 'manifest_sha256': r['manifest']['sha256']}
 
 
-__all__ = ['LabelDataUnavailable', 'connect', 'index', 'drug_page', 'label_view', 'unassigned', 'build_summary',
+__all__ = ['LabelDataUnavailable', 'connect', 'catalogue_links', 'catalogue_label', 'index', 'drug_page', 'label_view', 'unassigned', 'build_summary',
            'PAGE_SIZE']
