@@ -1,0 +1,10 @@
+{% extends "landscape_base.html" %}
+{% block title %}Labels not on a page · Drug labels{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('landscape.label_index') }}">← All drug labels</a></p>
+<h1>Labels not on a drug page</h1>
+<p class="intro">{{ rows|length }} labels in the release name no active ingredient coded by UNII, in their products or kit parts, so they cannot be placed on a page by ingredient. Their text is still available.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Labels not on a page"><table class="drug-knowledge-table"><thead><tr><th>Label</th><th>Category</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('landscape.label_view', set_id=r.set_id) }}">{{ r.name or r.set_id }}</a></td><td>{{ r.marketing_categories|join(', ') or '—' }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

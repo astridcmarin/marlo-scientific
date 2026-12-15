@@ -1597,6 +1597,8 @@ from .validation_pages import register_validation_pages
 register_validation_pages(bp)
 from .drug_knowledge_pages import register_drug_knowledge_pages
 register_drug_knowledge_pages(bp, _protocol_cohort_id, _complete_cohorts)
+from .label_page_routes import register_label_pages
+register_label_pages(bp)
 
 
 from .patient_state_pages import register_patient_state_pages

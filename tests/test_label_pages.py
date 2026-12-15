@@ -25,7 +25,7 @@ def ing(unii, name, moiety=None, cls='ACTIB'):
 
 
 def spl(set_id, version=1, effective='20260101', category='NDA', application='NDA000001', ingredients=(), parts=(),
-        labeller='Example Pharma Inc.'):
+        labeller='Example Pharma Inc.', extra_sections=''):
     part_xml = ''.join(f'<part><quantity/><partProduct><name>Part</name>{"".join(p)}</partProduct></part>' for p in parts)
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <document xmlns="urn:hl7-org:v3">
@@ -47,7 +47,7 @@ def spl(set_id, version=1, effective='20260101', category='NDA', application='ND
       </manufacturedProduct></subject>
     </section></component>
     <component><section><code code="34067-9" codeSystem="2.16.840.1.113883.6.1"/><title>1 INDICATIONS</title>
-      <text><paragraph>Text.</paragraph></text></section></component>
+      <text><paragraph>Text.</paragraph></text></section></component>{extra_sections}
   </structuredBody></component>
 </document>'''.encode('utf-8')
 
@@ -57,9 +57,17 @@ def sid(i):
 
 
 METO = ('MMMMMMMMMM', 'METOPROLOL')
+BOXED_AND_INTERACTIONS = '''
+    <component><section><code code="34073-7" codeSystem="2.16.840.1.113883.6.1"/><title>7 DRUG INTERACTIONS</title>
+      <text><paragraph>Interaction text.</paragraph></text>
+      <component><section><code code="42229-5" codeSystem="2.16.840.1.113883.6.1"/><title>7.1 Example</title>
+        <text><paragraph>Subsection text.</paragraph></text></section></component></section></component>
+    <component><section><code code="34066-1" codeSystem="2.16.840.1.113883.6.1"/><title>WARNING: EXAMPLE</title>
+      <text><paragraph>Boxed text.</paragraph></text></section></component>'''
 LABELS = [
     # metoprolol tartrate, brand, application NDA000010, older label
-    spl(sid(1), effective='20240101', application='NDA000010', ingredients=[ing('TTTTTTTTTT', 'METOPROLOL TARTRATE', METO)]),
+    spl(sid(1), effective='20240101', application='NDA000010', ingredients=[ing('TTTTTTTTTT', 'METOPROLOL TARTRATE', METO)],
+        extra_sections=BOXED_AND_INTERACTIONS),
     # metoprolol succinate, brand, application NDA000020, newer label
     spl(sid(2), effective='20260301', application='NDA000020', ingredients=[ing('SSSSSSSSSS', 'METOPROLOL SUCCINATE', METO)]),
     # metoprolol tartrate generic, two versions in the release (v1 older, v2 newer)
@@ -196,12 +204,36 @@ class LabelPagesTests(unittest.TestCase):
         self.assertEqual(r['moieties_with_more_than_one_substance'], 1)
         self.assertEqual(r['pages_with_more_than_one_brand_application'], 1)
 
-    def test_pinned_build_report(self):
+    def test_pinned_build_reports(self):
         r = lp.load_build_report()
-        self.assertEqual((r['summary']['labels_read'], r['summary']['pages'], r['summary']['labels_placed'],
-                          r['summary']['labels_unassigned']), (55195, 2819, 52589, 297))
-        self.assertEqual(r['summary']['labels_placed'] + r['summary']['labels_unassigned'], 52886)  # set IDs in the release
+        self.assertEqual((r['index_version'], r['summary']['labels_read'], r['summary']['pages'], r['summary']['labels_placed'],
+                          r['summary']['labels_unassigned']), ('drug-page-index-v2', 55195, 3093, 52589, 297))
+        self.assertTrue(r['gates']['ingredient_rows_copied_identical']['identical'])
+        v1 = lp.load_build_report(lp.V1_BUILD_REPORT, lp.V1_BUILD_REPORT_SHA256, lp.V1_INDEX_DIGEST)
+        self.assertEqual(r['source_pages_database']['index_digest'], v1['index_digest'])
+        self.assertEqual((v1['summary']['pages'], v1['summary']['labels_placed'] + v1['summary']['labels_unassigned']), (2819, 52886))
         self.assertEqual(r['method_version'], lp.METHOD_VERSION)
+        with self.assertRaises(ValueError):
+            lp.load_build_report(lp.V1_BUILD_REPORT, lp.V1_BUILD_REPORT_SHA256)  # v1 is not the index in use
+
+    def test_substance_index_v2(self):
+        con = lp.copy_ingredients(self.pages_db, self.d / 'pages_v2.sqlite')
+        self.assertEqual(lp.ingredient_digest(con, self.keys()), lp.ingredient_digest(self.con, self.keys()))
+        digest = lp.build_index(con, self.label_db, unit='substance')
+        titles = [r[0] for r in con.execute('SELECT title FROM drug_page ORDER BY title')]
+        self.assertEqual(titles, ['HYDROCHLOROTHIAZIDE and METOPROLOL TARTRATE', 'ISOPROPYL ALCOHOL and METOPROLOL TARTRATE',
+                                  'KITAMAB', 'METOPROLOL SUCCINATE', 'METOPROLOL TARTRATE', 'NOMOIETYCAINE'])
+        self.assertEqual({r[0] for r in con.execute('SELECT DISTINCT index_version FROM drug_page')}, {'drug-page-index-v2'})
+        placed = con.execute('SELECT COUNT(*) FROM drug_page_label').fetchone()[0]
+        self.assertEqual(placed, self.con.execute('SELECT COUNT(*) FROM drug_page_label').fetchone()[0])
+        self.assertEqual(con.execute("SELECT page_key FROM drug_page_kit").fetchall(), [('TTTTTTTTTT',)])
+        again = lp.copy_ingredients(self.pages_db, self.d / 'pages_v2_again.sqlite')
+        self.assertEqual(lp.build_index(again, self.label_db, unit='substance'), digest)
+        self.assertNotEqual(digest, self.digest)
+        con.close(), again.close()
+
+    def keys(self):
+        return [tuple(r) for r in self.con.execute('SELECT set_id, version FROM label_labeller')]
 
     def test_group_rules(self):
         self.assertEqual(lp.page_group(['ANDA', 'NDA']), 'brand')

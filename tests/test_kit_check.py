@@ -3,20 +3,20 @@ import sqlite3
 import unittest
 
 from intelligence_store import kit_check as kc
-from test_label_pages import LabelPagesTests
+import test_label_pages as tlp
 
 
 class KitCheckTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        LabelPagesTests.setUpClass()
-        cls.pages = LabelPagesTests.con
-        cls.labels = sqlite3.connect(LabelPagesTests.label_db)
+        tlp.LabelPagesTests.setUpClass()
+        cls.pages = tlp.LabelPagesTests.con
+        cls.labels = sqlite3.connect(tlp.LabelPagesTests.label_db)
 
     @classmethod
     def tearDownClass(cls):
         cls.labels.close()
-        LabelPagesTests.tearDownClass()
+        tlp.LabelPagesTests.tearDownClass()
 
     def test_plan_is_locked_with_the_module_constants(self):
         plan = kc.load_plan()

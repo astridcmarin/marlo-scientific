@@ -123,5 +123,5 @@ The first release will show every US prescription label word for word (decisions
 - **Ingested:** the full DailyMed prescription release on 10 December: 55,195 labels, 2,947 active ingredients, kept on the owner's external drive (decision 0009, amended).
 - **Pages built:** 2,819 drug pages on 11 December, one per active moiety or fixed combination, salt forms together; kits read from their parts ([DRUG_PAGES_PLAN.md](DRUG_PAGES_PLAN.md)).
 - **Checked:** the kit ingredients. On 20 kits drawn from 1,168, the owner found the active ingredients, moieties and page placements matched DailyMed in all 20, and in all 30 drawn *(finding: label_kit_ingredients_v2)*. Not blind: the reader had been run on the kits before the plan. With 20 kits the 95% lower bound is 0.832.
-- **Next:** the pages in the app.
+- **In the app (11 to 15 December):** `/landscape/labels/`, one page per active ingredient as coded (3,093 pages; changed from one page per moiety on 14 December because labels state the moiety inconsistently). The ten catalogue drugs' pages show their reference labels' boxed warning, warnings and precautions, and drug interactions sections, verbatim, in place of the AI-written summaries.
 

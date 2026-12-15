@@ -26,29 +26,37 @@ from .label_store import sha256_file
 from .spl_labels import ACTIVE_CLASS_CODES, NS, UNII, V3, SplError, _attr, _clean, parse_xml, xml_from_zip
 
 METHOD_VERSION = 'spl-ingredients-v2'
-INDEX_VERSION = 'drug-page-index-v1'
+INDEX_VERSION = 'drug-page-index-v1'      # one page per active moiety as each label states it (built 11 December)
+INDEX_VERSION_V2 = 'drug-page-index-v2'   # one page per active ingredient as coded (owner's choice, 14 December)
+UNITS = {'moiety': ('moiety_unii', 'moiety_name', INDEX_VERSION), 'substance': ('unii', 'name', INDEX_VERSION_V2)}
 BRAND, AUTHORISED_GENERIC, GENERIC, OTHER = 'brand', 'authorised_generic', 'generic', 'other'
 GROUPS = (BRAND, AUTHORISED_GENERIC, GENERIC, OTHER)
 GROUP_TITLES = {BRAND: 'NDA and BLA labels', AUTHORISED_GENERIC: 'Authorised generics',
                 GENERIC: 'ANDA labels (generics)', OTHER: 'Other labels (unapproved, medical gases, export only and others)'}
 REVIEW_STATE = 'Taken from the label by script, not reviewed'
 
-# The page build of 11 December 2026 (owner's iMac). The report is pinned here; the pages database is on the MarloData
-# drive beside the label database and is identified by the index digest the report records.
-CURRENT_BUILD_REPORT = Path(__file__).parent / 'data' / 'drug_pages_build_report_2026-12-11_v1.json'
-CURRENT_BUILD_REPORT_SHA256 = 'b3265fc6cdd88e22d0939a729e3ccd0bced29bd1a11f43ce5b085900696e51e0'
-CURRENT_INDEX_DIGEST = 'c29e3bf41317668b2cd53af7dfa97085ad6c8cd93414539bea0adfe7b985bbe4'
+# The page index in use: v2 of 14 December 2026 (one page per active ingredient as coded), built in the Claude
+# workspace on the owner's iMac from the v1 database's ingredient rows. The report is pinned here; the pages database is
+# on the MarloData drive beside the label database and is identified by the index digest the report records.
+CURRENT_BUILD_REPORT = Path(__file__).parent / 'data' / 'drug_pages_build_report_2026-12-14_v2.json'
+CURRENT_BUILD_REPORT_SHA256 = 'ebefc9cf16728f9e16ef355beaf86da7111abf3f1f23089755d319cd6620c759'
+CURRENT_INDEX_DIGEST = 'f2157dcef6c29ce6afee046afbd3ee191a1b55502559332f59cb625f0766e6c3'
+V1_INDEX_DIGEST = 'c29e3bf41317668b2cd53af7dfa97085ad6c8cd93414539bea0adfe7b985bbe4'
+# Index v1 (one page per stated active moiety), kept as the source of the ingredient rows that index v2 copies.
+V1_BUILD_REPORT = Path(__file__).parent / 'data' / 'drug_pages_build_report_2026-12-11_v1.json'
+V1_BUILD_REPORT_SHA256 = 'b3265fc6cdd88e22d0939a729e3ccd0bced29bd1a11f43ce5b085900696e51e0'
 
 
-def load_build_report(path=CURRENT_BUILD_REPORT, expected=CURRENT_BUILD_REPORT_SHA256):
+def load_build_report(path=CURRENT_BUILD_REPORT, expected=CURRENT_BUILD_REPORT_SHA256, index_digest=None):
     raw = Path(path).read_bytes()
     if hashlib.sha256(raw).hexdigest() != expected:
         raise ValueError('The drug pages build report is missing or changed.')
     report = json.loads(raw)
     if report['manifest']['sha256'] != CURRENT_MANIFEST_SHA256:
         raise ValueError('The drug pages build report names a different release manifest.')
-    if report['index_digest'] != CURRENT_INDEX_DIGEST or report['gates']['v1_equality_failures'] \
-            or not report['gates']['sample_rebuild']['identical']:
+    copied = report['gates'].get('ingredient_rows_copied_identical', {'identical': True})['identical']
+    if report['index_digest'] != (index_digest or CURRENT_INDEX_DIGEST) or report['gates']['v1_equality_failures'] \
+            or not report['gates']['sample_rebuild']['identical'] or not copied:
         raise ValueError('The drug pages build report does not record a passed build.')
     return report
 
@@ -139,7 +147,7 @@ def read_ingredients(raw_xml):
 def create(db_path):
     if Path(db_path).exists():
         raise FileExistsError(f'{db_path} exists; a build never writes into an existing database.')
-    con = sqlite3.connect(db_path)
+    con = sqlite3.connect(str(db_path), uri=True)  # uri: lets copy_ingredients attach its source read-only
     con.executescript(SCHEMA + TRIGGERS)
     return con
 
@@ -236,9 +244,27 @@ def slugify(title, key):
     return f'{base}-{hashlib.sha256(key.encode()).hexdigest()[:8]}'
 
 
-def build_index(pages_con, label_db_path):
+def copy_ingredients(source_db, db_path):
+    """A new pages database holding the ingredient pass's rows copied unchanged from an earlier pages database, for an
+    index built another way. The source is opened read-only."""
+    con = create(db_path)
+    con.execute('ATTACH DATABASE ? AS src', (f'file:{source_db}?mode=ro',))
+    with con:
+        con.execute('INSERT INTO label_ingredient_v2 SELECT * FROM src.label_ingredient_v2')
+        con.execute('INSERT INTO label_labeller SELECT * FROM src.label_labeller')
+    con.execute('DETACH DATABASE src')
+    return con
+
+
+def build_index(pages_con, label_db_path, unit='moiety'):
     """Pages from the ingredient rows and the label documents. Only the newest version of each set ID is placed;
-    older versions in the release stay in the label database and are listed under it on the page."""
+    older versions in the release stay in the label database and are listed under it on the page.
+
+    unit 'moiety' (index v1): one page per active moiety or set of moieties as each label states them.
+    unit 'substance' (index v2): one page per active ingredient or set of ingredients as coded by UNII. Labels state
+    moieties inconsistently (cyclophosphamide given as 4-hydroxycyclophosphamide, amoxicillin as anhydrous or not), so
+    the owner chose the coded ingredient on 14 December 2026; forms sharing a stated moiety are linked by the pages."""
+    key_col, name_col, index_version = UNITS[unit]
     lcon = sqlite3.connect(f'file:{label_db_path}?mode=ro', uri=True)
     docs = {}
     for s, v, et, cats, apps in lcon.execute(
@@ -247,7 +273,7 @@ def build_index(pages_con, label_db_path):
             docs[s] = (v, et or '', json.loads(cats), json.loads(apps))
     lcon.close()
     moieties = {}
-    for s, v, mu, mn in pages_con.execute('SELECT set_id, version, moiety_unii, moiety_name FROM label_ingredient_v2'):
+    for s, v, mu, mn in pages_con.execute(f'SELECT set_id, version, {key_col}, {name_col} FROM label_ingredient_v2'):
         if s in docs and docs[s][0] == v:
             moieties.setdefault(s, {})[mu] = mn
     kits = {s for s, v in pages_con.execute('SELECT set_id, version FROM label_labeller WHERE is_kit = 1')
@@ -278,7 +304,7 @@ def build_index(pages_con, label_db_path):
             pages_con.execute('INSERT INTO drug_page VALUES (?,?,?,?,?,?,?)',
                               (key, slugify(title, key), title,
                                json.dumps([{'unii': m, 'name': title_of[m]} for m in sorted(ms, key=lambda m: title_of[m])]),
-                               len(ms), len(labels), INDEX_VERSION))
+                               len(ms), len(labels), index_version))
             # Groups in GROUPS order. Brand labels are kept together by application number, the application with the
             # newest label first; within an application, and in every other group, newest effective date first, then set ID.
             newest_app = {}
@@ -287,7 +313,7 @@ def build_index(pages_con, label_db_path):
                     newest_app[r[2]] = max(newest_app.get(r[2], ''), r[3])
             ordered = sorted(labels, key=lambda r: (r[0], r[2] is None, _desc(newest_app.get(r[2], '')), r[2] or '', _desc(r[3]), r[4]))
             pages_con.executemany('INSERT INTO drug_page_label VALUES (?,?,?,?,?,?,?)',
-                                  [(key, s, v, group, app, i, INDEX_VERSION)
+                                  [(key, s, v, group, app, i, index_version)
                                    for i, (_, group, app, _et, s, v) in enumerate(ordered)])
             if len(ms) > 1:
                 pages_con.executemany('INSERT INTO drug_page_contains VALUES (?,?)',
@@ -352,6 +378,6 @@ def report(con):
     }
 
 
-__all__ = ['METHOD_VERSION', 'INDEX_VERSION', 'GROUPS', 'GROUP_TITLES', 'REVIEW_STATE', 'read_ingredients',
+__all__ = ['METHOD_VERSION', 'INDEX_VERSION', 'INDEX_VERSION_V2', 'copy_ingredients', 'GROUPS', 'GROUP_TITLES', 'REVIEW_STATE', 'read_ingredients',
            'ingredient_pass', 'v1_equality_failures', 'build_index', 'index_digest', 'ingredient_digest',
            'page_group', 'brand_application', 'slugify', 'report', 'sample_keys']

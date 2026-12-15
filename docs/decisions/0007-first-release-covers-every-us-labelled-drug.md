@@ -46,3 +46,5 @@ Asked by the owner: once every label is on the platform verbatim, why review the
 ## Revisit when
 
 The first sampled check of script-extracted text fails its rule, or the owner narrows or widens the scope.
+
+**Done, 15 December 2026.** The ten catalogue drugs' pages no longer show the AI-written safety and interaction summaries; they show the boxed warning, warnings and precautions, and drug interactions sections of each drug's reference label, verbatim, with "Taken from the label by script, not reviewed" ([DRUG_PAGES_PLAN.md](../DRUG_PAGES_PLAN.md), step 5).

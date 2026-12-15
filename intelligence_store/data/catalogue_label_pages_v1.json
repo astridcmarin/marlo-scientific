@@ -1,0 +1,118 @@
+{
+  "schema_version": "catalogue-label-pages-v1",
+  "recorded_on": "2026-12-15",
+  "purpose": "Links each of the ten catalogue drugs to its single-ingredient drug label pages (index drug-page-index-v2), so the catalogue page shows the label's own sections in place of the AI-written safety and interaction summaries (decision 0007, amendment of 23 November; DRUG_PAGES_PLAN.md step 5).",
+  "method": "Each catalogue entry's ingredient codes were taken from the label data (single-ingredient pages of index v2 whose ingredient name is the drug or its salt), not from memory, and listed for the owner.",
+  "owner_check": "The owner checked each code on FDA's UNII search and replied \"codes are ok\" on 15 December 2026.",
+  "index": {
+    "version": "drug-page-index-v2",
+    "index_digest": "f2157dcef6c29ce6afee046afbd3ee191a1b55502559332f59cb625f0766e6c3"
+  },
+  "not_this": [
+    "Combination pages (for example daratumumab and hyaluronidase) are not linked here; the single-ingredient page links them.",
+    "The catalogue entries, their aliases and every value that feeds a calculation are unchanged."
+  ],
+  "entries": [
+    {
+      "entity_id": "bortezomib",
+      "pages": [
+        {
+          "unii": "69G8BD63PP",
+          "ingredient": "BORTEZOMIB"
+        }
+      ]
+    },
+    {
+      "entity_id": "carfilzomib",
+      "pages": [
+        {
+          "unii": "72X6E3J5AR",
+          "ingredient": "CARFILZOMIB"
+        }
+      ]
+    },
+    {
+      "entity_id": "cyclophosphamide",
+      "pages": [
+        {
+          "unii": "8N3DW7272P",
+          "ingredient": "CYCLOPHOSPHAMIDE"
+        },
+        {
+          "unii": "6UXW23996M",
+          "ingredient": "CYCLOPHOSPHAMIDE ANHYDROUS"
+        }
+      ]
+    },
+    {
+      "entity_id": "daratumumab",
+      "pages": [
+        {
+          "unii": "4Z63YK6E0E",
+          "ingredient": "DARATUMUMAB"
+        }
+      ]
+    },
+    {
+      "entity_id": "dexamethasone",
+      "pages": [
+        {
+          "unii": "7S5I7G3JQL",
+          "ingredient": "DEXAMETHASONE"
+        },
+        {
+          "unii": "AI9376Y64P",
+          "ingredient": "DEXAMETHASONE SODIUM PHOSPHATE"
+        }
+      ],
+      "reference_set_id": "6b9cf32c-6d60-4853-bbfd-2304ffc2c129",
+      "reference_note": "The catalogue cites HEMADY under set ID aec60743-f925-4d91-a865-064696a9f9e6, which is not in the 9 December release. HEMADY (NDA211379) is in the release under set ID 6b9cf32c-6d60-4853-bbfd-2304ffc2c129, on the DEXAMETHASONE page; the owner's own copy of the HEMADY label (rev 1-2026, supplemental-information) carries the same set ID."
+    },
+    {
+      "entity_id": "fludarabine",
+      "pages": [
+        {
+          "unii": "1X9VK9O1SC",
+          "ingredient": "FLUDARABINE PHOSPHATE"
+        }
+      ]
+    },
+    {
+      "entity_id": "ixazomib",
+      "pages": [
+        {
+          "unii": "46CWK97Z3K",
+          "ingredient": "ixazomib citrate"
+        }
+      ]
+    },
+    {
+      "entity_id": "lenalidomide",
+      "pages": [
+        {
+          "unii": "F0P408N6V4",
+          "ingredient": "LENALIDOMIDE"
+        }
+      ]
+    },
+    {
+      "entity_id": "melphalan",
+      "pages": [
+        {
+          "unii": "1VXP4V453T",
+          "ingredient": "MELPHALAN HYDROCHLORIDE"
+        }
+      ]
+    },
+    {
+      "entity_id": "pomalidomide",
+      "pages": [
+        {
+          "unii": "D2UX06XLB5",
+          "ingredient": "POMALIDOMIDE"
+        }
+      ]
+    }
+  ],
+  "reference_labels": "Sections are taken from the label the catalogue entry cites (its source URL), in its newest version in the release; reference_set_id, where given, replaces a cited set ID that is not in the release."
+}
