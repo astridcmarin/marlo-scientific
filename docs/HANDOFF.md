@@ -1,14 +1,59 @@
-# Handoff (20 November 2026)
+# Handoff (16 December 2026; rules below from 20 November)
 
 For the next AI session working on this repository, possibly from a different Claude account. Read `CLAUDE.md` first: its rules hold over anything here. Then this page, then [REGROUP_2026-11-20.md](REGROUP_2026-11-20.md), [STATUS_BY_DRUG.md](STATUS_BY_DRUG.md) and [REPOSITORY_CHECKPOINT.md](REPOSITORY_CHECKPOINT.md). The previous handoff (16 November, with the full eligibility and Track B set-up history) is in [history/HANDOFF_2026-11-16.md](history/HANDOFF_2026-11-16.md).
+
+## Where we stopped (16 December 2026)
+
+The owner is away from 17 December until the first week of January 2027. Work resumes here.
+
+**State of the repository**
+- `main` is at the merge of pull request #142 (batch 31): the full label ingest, the drug pages (3,093 pages, one per active ingredient as coded) and the ten catalogue drugs showing their labels' own sections are all merged.
+- `batch-32` is pushed (head `6692cbd`), **no pull request yet**. Three commits, in this order:
+  1. `f6324ad`: regression test pinning today's trial-to-drug matching (`tests/test_alias_matching_regression.py`).
+  2. `127b9bf`: **locked plan** for combination-name splitting (decision 0010): method `drug-aliases-split-v1` (`intelligence_store/name_splitting.py`), check `name_splitting_check.py`, plan `data/trial_name_splitting_check_plan_v1.json`, run script.
+  3. `6692cbd`: run on cohort 1 under the plan: 107 names fully matched, 168 partly matched, **79 of the 838 unmatched studies gain a match**, 1 combination page linked; 90 parts drawn (report and review sheet pinned in `data/`).
+
+**Waiting on the owner: the review of the 90 drawn parts.** Open `supplemental-information/trial-matching/trial_name_splitting_review.html` on the iMac, mark each part, press Download, and put `trial_name_splitting_review_record_v1.json` in the same folder. The first 80 reviewable parts count; pass with at most 2 errors. On 16 December the folder held only the review page: no answers had been recorded yet. Parts 7 (JCARH125, orvacabtagene autoleucel) and 87 (a spare, "Talazoparib (CLOSED TO ENROLLMENT)") rest on names the owner reviewed in October.
+
+**Next, in order, once the record is in:**
+1. **Result commit** on `batch-32`, after the plan and draw commits, never squashed. Steps:
+   - pin the record as a data file;
+   - evaluate it with `name_splitting_check.evaluate`;
+   - write `docs/verification/trial_name_splitting_review_v1.json`;
+   - add a new dataset ledger version (v25, role `checked_not_blind`) and findings v17, loading the previous versions by name in their tests, as for the kit check;
+   - add a test that reproduces the result.
+2. **If it passes:** show split matches on the drug pages and the drug label pages as their own kind of link (method `drug-aliases-split-v1`), beside today's matches; list partly matched names as partly matched, not linked. **If it fails:** nothing is shown; the error kinds guide a new method version and a new locked check.
+3. Open the batch-32 pull request (merge with "Create a merge commit").
+4. Then the agreed order:
+   - eligibility: the adjudicated reference, then the extractor revision on post-freeze trials (blind rules above);
+   - Simulation Lab: the read-only scan for posted PK results and the individual patient data applications first;
+   - evidence features: search across labels, change tracking between releases, Drugs@FDA approval history (which also names each application's holder), exports;
+   - later, decision 0008's blood-count bands.
+   - The owner's own items, not started: an independent reviewer, and an invite-only version.
+
+**Data on the MarloData drive (`marlo/`)**
+- `label-pages/`: pages database v1 (index digest `c29e3bf4…`, kept as the source of v2's rows) and v2 (`f2157dce…`, the index in use).
+- `trial-matching/`: the splitting run's report and review sheet; copies are pinned in the repository.
+- **Backup:** MarloBackup holds `dailymed`, `manifests`, `label-db` and `label-pages`, verified 15 December. Add `trial-matching` to the copy command next time:
+
+  ```
+  rsync -a /Volumes/MarloData/marlo/dailymed /Volumes/MarloData/marlo/manifests /Volumes/MarloData/marlo/label-db /Volumes/MarloData/marlo/label-pages /Volumes/MarloData/marlo/trial-matching /Volumes/MarloBackup/marlo/
+  ```
+
+**Working notes from December**
+- **Test baseline:** in the cloud without the database packages, `scripts/run_tests_without_db.py` gives 0 failures and 307 database-backed errors on `batch-32`. CI on the pull request runs the full suite.
+- **Testing on the iMac (Linux workspace):** `pip install --user -r requirements.txt` works there. Uncommitted code reached it as a small archive written to `~/Downloads` (the owner deletes it afterwards).
+- **SQLite on the drive from that workspace:** a save fails with "disk I/O error" because the workspace may not delete SQLite's journal file in a connected folder. Build databases in `$TMPDIR` and copy the finished file across. On 14 December a failed save left two broken files, which the owner deleted.
+- **What the labels say:** labels state the active moiety inconsistently (decided 14 December; see DRUG_PAGES_PLAN.md), so pages are per coded ingredient.
+- **HEMADY:** its set ID in the release (`6b9cf32c…`) differs from the one the catalogue cites; `data/catalogue_label_pages_v1.json` records it.
 
 ## Where things are kept
 
 | What | Where |
 |---|---|
-| Code, pinned data, reviews, plans, results | This repository (`astridcmarin/marlo-scientific`, public). `main` holds everything merged through PR #135 (batch 24); batch 25 (housekeeping) is open. |
+| Code, pinned data, reviews, plans, results | This repository (`astridcmarin/marlo-scientific`, public). `main` holds everything merged through PR #142 (batch 31); `batch-32` is pushed without a pull request (see above). |
 | Source PDFs, labels, registry records, supplements, correspondence, the 3D Atlas files | The owner's iMac: `~/Documents/ai-projects/ai-platforms/marlo-scientific/supplemental-information/` (git-ignored, never committed). `ARTICLES_INDEX.md` there lists every file, with original names in square brackets. |
-| Label pipeline data: DailyMed release files, manifests, label databases (decision 0009, amended 10 December) | The owner's external SSD, volume `MarloData`, folder `marlo/` (encrypted APFS), backed up to the `MarloBackup` drive (copy and check commands in LABEL_INGEST_PLAN.md; first verified 10 December). Code finds it through `MARLO_DATA_DIR`; in the iMac workspace it is mounted at `$HOME/mnt/MarloData`. |
+| Label pipeline data: DailyMed release files, manifests, label databases (decision 0009, amended 10 December) | The owner's external SSD, volume `MarloData`, folder `marlo/` (encrypted APFS): `dailymed/`, `manifests/`, `label-db/`, `label-pages/`, `trial-matching/`. Backed up to the `MarloBackup` drive (copy and check commands in LABEL_INGEST_PLAN.md; first verified 10 December, last 15 December). Code finds it through `MARLO_DATA_DIR`; in the iMac workspace it is mounted at `$HOME/mnt/MarloData`. |
 | AI collaboration files (briefs, outputs from the second account) | `supplemental-information/agent-collaborations/` on the iMac |
 | The owner's working annotation files | `instance/` in the iMac repository (git-ignored) |
 | Batch backups | Push the batch branch when its first commit exists; `supplemental-information/bundles/` holds older `git bundle` backups. |

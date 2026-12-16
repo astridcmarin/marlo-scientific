@@ -1093,7 +1093,7 @@ Documentation.
 | `docs/EVIDENCE_CONNECTIONS_PLAN.md` | Evidence connections: plan with acceptance criteria (11 November 2026) |
 | `docs/EVIDENCE_FIRST_PLAN.md` | Evidence first: what the evidence pages need |
 | `docs/EXTRACTION_REVIEW.md` | Owner review of AI-assisted extractions |
-| `docs/HANDOFF.md` | Handoff (20 November 2026) |
+| `docs/HANDOFF.md` | Handoff (16 December 2026; rules below from 20 November) |
 | `docs/LABEL_EXPOSURE_ENGINE.md` | Label-based exposure engine — evidence and design plan (Phase 3.1a) |
 | `docs/LABEL_INGEST_PLAN.md` | Full label ingest: plan |
 | `docs/MODEL_SCOPE.md` | Phase 2.5 — Enforceable model scope (context of use as rules) |
